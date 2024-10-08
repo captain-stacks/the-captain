@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Sun, 06 Oct 2024 22:49:57 +0000</dateCreated>
+    <dateCreated>Tue, 08 Oct 2024 04:30:14 +0000</dateCreated>
   </head>
   <body>
     <outline text="Uncategorized">
@@ -17,9 +17,7 @@
       <outline text="ck's /blog/" type="rss" xmlUrl="https://xn--z7x.xn--6frz82g/blog/rss/" htmlUrl="https://xn--z7x.xn--6frz82g/blog/rss/" description="low effort blogging for me, by me"/>
       <outline text="Confusion's Blog" type="rss" xmlUrl="https://confusion.codeberg.page/rss.xml" htmlUrl="https://confusion.codeberg.page/" description="The incoherent ramblings of a nutjob"/>
       <outline text="Consoom.Soy" type="rss" xmlUrl="https://www.consoom.soy/index.xml" htmlUrl="https://www.consoom.soy/" description="Recent content on Consoom.Soy"/>
-      <outline text="Cool-Website.XYZ" type="rss" xmlUrl="https://cool-website.xyz/rss.xml" htmlUrl="https://cool-website.xyz/"/>
       <outline text="CozyNet RSS feed" type="rss" xmlUrl="https://www.cozynet.org/feed/feed.xml" htmlUrl="https://www.cozynet.org/" description="The CozyNet blog feed"/>
-      <outline text="CPNK" type="rss" xmlUrl="https://seapunk.xyz/atom.xml" htmlUrl="https://seapunk.xyz/w/"/>
       <outline text="da blog" type="rss" xmlUrl="https://gapandfriends.neocities.org/blog/feed.rss" htmlUrl="https://gapandfriends.neocities.org/blog" description="da blog feed"/>
       <outline text="Diary" type="rss" xmlUrl="https://commodorian.org/rss.xml" htmlUrl="https://commodorian.org/blog/index.html" description="Diary"/>
       <outline text="Dig Deeper" type="rss" xmlUrl="https://digdeeper.club/atom.xml" htmlUrl="https://digdeeper.club/atom.xml"/>
@@ -43,12 +41,13 @@
       <outline text="Mad at the Internet" type="rss" xmlUrl="https://madattheinternet.substack.com/feed" htmlUrl="https://madattheinternet.substack.com/" description="Keeping a one-man enterprise online when it makes everyone Mad at the Internet."/>
       <outline text="maerk.xyz" type="rss" xmlUrl="https://maerk.xyz/index.xml" htmlUrl="http://maerk.xyz/" description="Recent content on maerk.xyz"/>
       <outline text="Melon's Thoughts" type="rss" xmlUrl="https://thoughts.melonking.net/rss/" htmlUrl="https://thoughts.melonking.net/" description="Uh oh Melon's been thinking!"/>
+      <outline text="Moizen Web Place" type="rss" xmlUrl="https://moizen.xyz/index.xml" htmlUrl="http://localhost/" description="Recent content in Moizen's web place on Moizen Web Place"/>
       <outline text="NavyJoeComics" type="rss" xmlUrl="https://navyjoecomics.neocities.org/rss.xml" htmlUrl="https://navyjoecomics.neocities.org/" description="Coming soon(tm)"/>
       <outline text="nergens bookmarks" type="rss" xmlUrl="https://nergen.net/links/index.xml" htmlUrl="https://nergen.net/links/" description="Recent content in nergens bookmarks on nergen.net"/>
       <outline text="Nick's Place" type="rss" xmlUrl="https://bass2nick.com/rss.xml" htmlUrl="https://bass2nick.com/" description="Nick's RSS feed"/>
       <outline text="Ninja Grandma" type="rss" xmlUrl="https://ninjagrandma.substack.com/feed" htmlUrl="https://ninjagrandma.substack.com/" description="Ideas"/>
       <outline text="orizuru" type="rss" xmlUrl="https://orizuru.neocities.org/atom.xml" htmlUrl="https://orizuru.neocities.org/"/>
-      <outline text="out there in space" type="rss" xmlUrl="https://dataswamp.org/~lich/atom.xml" htmlUrl="https://dataswamp.org/~lich"/>
+      <outline text="out there in space" type="rss" xmlUrl="https://journal.miso.town/atom?url=https%3A%2F%2Fdataswamp.org%2F~lich%2Fnow.html" htmlUrl="https://dataswamp.org/~lich"/>
       <outline text="Pinopticon.net" type="rss" xmlUrl="https://pinopticon.net/rss.xml" htmlUrl="https://pinopticon.net/" description="Photography &amp; Philosophy from Berwyn Powell"/>
       <outline text="ploeh blog" type="rss" xmlUrl="https://blog.ploeh.dk/rss.xml" htmlUrl="https://blog.ploeh.dk/" description="danish software design"/>
       <outline text="Psychcool" type="rss" xmlUrl="https://psychcool.neocities.org/index.xml" htmlUrl="https://psychcool.neocities.org/" description="Psychcool Blog Posts"/>
