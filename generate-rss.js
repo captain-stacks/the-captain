@@ -2,16 +2,17 @@ const fs = require('fs');
 const path = require('path');
 const RSS = require('rss');
 
-// List your blog posts here with metadata
+// List your blog posts here with metadata and file path
 const posts = [
   {
     title: "Unconventional Choices: common things I skip",
-    description: "A list of things I’ve chosen not to do, as an experiment in living differently.",
+    file: "don't.html",
     url: "https://thecaptain.dev/don't.html",
     date: "2024-07-14"
   }
 ];
 
+// Create RSS feed
 const feed = new RSS({
   title: "thecaptain.dev Blog",
   description: "Personal blog of The Captain",
@@ -21,14 +22,30 @@ const feed = new RSS({
   pubDate: new Date().toUTCString(),
 });
 
+// Add each post with full HTML content
 posts.forEach(post => {
+  const filePath = path.join(__dirname, post.file);
+  let fullContent = '';
+  // Read the post file synchronously
+  try {
+    fullContent = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    console.error(`Error reading file ${filePath}:`, err);
+    return;
+  }
+
+  // Add post to feed
   feed.item({
     title: post.title,
-    description: post.description,
+    description: fullContent,
     url: post.url,
+    guid: post.url,
     date: post.date,
   });
 });
 
-fs.writeFileSync(path.join(__dirname, 'rss.xml'), feed.xml({ indent: true }));
-console.log('RSS feed generated as rss.xml');
+// Write the RSS feed to a file
+const xml = feed.xml({ indent: true });
+const outputPath = path.join(__dirname, 'rss.xml');
+fs.writeFileSync(outputPath, xml, 'utf8');
+console.log(`RSS feed written to ${outputPath}`);
