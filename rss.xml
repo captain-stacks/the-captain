@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title><![CDATA[thecaptain.dev Blog]]></title>
+        <description><![CDATA[Personal blog of The Captain]]></description>
+        <link>https://thecaptain.dev</link>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Tue, 29 Jul 2025 00:42:04 GMT</lastBuildDate>
+        <atom:link href="https://thecaptain.dev/rss.xml" rel="self" type="application/rss+xml"/>
+        <pubDate>Tue, 29 Jul 2025 00:42:04 GMT</pubDate>
+        <language><![CDATA[en]]></language>
+        <item>
+            <title><![CDATA[Unconventional Choices: common things I skip]]></title>
+            <description><![CDATA[A list of things I’ve chosen not to do, as an experiment in living differently.]]></description>
+            <link>https://thecaptain.dev/don&apos;t.html</link>
+            <guid isPermaLink="true">https://thecaptain.dev/don&apos;t.html</guid>
+            <pubDate>Sun, 14 Jul 2024 00:00:00 GMT</pubDate>
+        </item>
+    </channel>
+</rss>
