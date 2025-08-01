@@ -14,7 +14,7 @@ const posts = [
 
 // Create RSS feed
 const feed = new RSS({
-  title: "thecaptain.dev Blog",
+  title: "The Captain's Blog",
   description: "Personal blog of The Captain",
   feed_url: "https://thecaptain.dev/rss.xml",
   site_url: "https://thecaptain.dev",
