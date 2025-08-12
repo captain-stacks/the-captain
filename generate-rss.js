@@ -6,17 +6,17 @@ const posts = [
   {
     title: "Unconventional Choices: common things I skip",
     file: "/blog/2025/june/don't.html",
-    date: "2024-07-14"
+    date: "June 25, 2025 4:45 PM"
   },
   {
     title: "Pulling the plug on social media",
     file: "/blog/2025/august/social-media.html",
-    date: "2024-07-01"
+    date: "August 10, 2025 8:24 AM"
   },
   {
     title: "Pulling the plug on AI",
     file: "/blog/2025/august/ai.html",
-    date: "2024-06-20"
+    date: "August 10, 2025 7:52 PM"
   }
 ]
 const feed = new RSS({
