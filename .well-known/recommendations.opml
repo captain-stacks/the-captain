@@ -6,67 +6,67 @@
   </head>
   <body>
     <outline text="Uncategorized">
-      <outline text="(=^‥^=)" type="rss" xmlUrl="https://catgirlvomit.blog.fc2.com/?xml" htmlUrl="https://catgirlvomit.blog.fc2.com/" description="sad girl on the net"/>
-      <outline text="0x19.org rss feed" type="rss" xmlUrl="https://www.0x19.org/posts/feed.php" htmlUrl="https://0x19.org/" description="0x19.org rss feed"/>
-      <outline text="Aldis Ruiz" type="rss" xmlUrl="https://aldisruiz.me/feed/" htmlUrl="https://aldisruiz.me/"/>
-      <outline text="Autistic As Fxxk" type="rss" xmlUrl="https://www.autisticasfxxk.com/index.xml" htmlUrl="https://www.autisticasfxxk.com/" description="Recent content on Autistic As Fxxk"/>
-      <outline text="A Working Library" type="rss" xmlUrl="https://aworkinglibrary.com/feed/index.xml" htmlUrl="https://aworkinglibrary.com/feed/index.xml" description="A working library is a blog about work, reading &amp; technology by Mandy Brown"/>
-      <outline text="Baldur Bjarnason's Notes on the Web" type="rss" xmlUrl="https://feedpress.me/baldurbjarnason" htmlUrl="https://www.baldurbjarnason.com/" description="Recent content on Baldur Bjarnason"/>
-      <outline text="Become Sovran" type="rss" xmlUrl="https://becomesovran.com/RSS.xml" htmlUrl="https://becomesovran.com/" description="Become Sovran a blog with a FOSS, Bitcoin and Self Hosting"/>
-      <outline text="Blogs - Torpus" type="rss" xmlUrl="https://torpus.info/index.xml" htmlUrl="https://torpus.info/" description="Torpus' blogs."/>
-      <outline text="ck's /blog/" type="rss" xmlUrl="https://xn--z7x.xn--6frz82g/blog/rss/" htmlUrl="https://xn--z7x.xn--6frz82g/blog/rss/" description="low effort blogging for me, by me"/>
-      <outline text="Confusion's Blog" type="rss" xmlUrl="https://confusion.codeberg.page/rss.xml" htmlUrl="https://confusion.codeberg.page/" description="The incoherent ramblings of a nutjob"/>
-      <outline text="Consoom.Soy" type="rss" xmlUrl="https://www.consoom.soy/index.xml" htmlUrl="https://www.consoom.soy/" description="Recent content on Consoom.Soy"/>
-      <outline text="CozyNet RSS feed" type="rss" xmlUrl="https://www.cozynet.org/feed/feed.xml" htmlUrl="https://www.cozynet.org/" description="The CozyNet blog feed"/>
-      <outline text="da blog" type="rss" xmlUrl="https://gapandfriends.neocities.org/blog/feed.rss" htmlUrl="https://gapandfriends.neocities.org/blog" description="da blog feed"/>
-      <outline text="Diary" type="rss" xmlUrl="https://commodorian.org/rss.xml" htmlUrl="https://commodorian.org/blog/index.html" description="Diary"/>
-      <outline text="Dig Deeper" type="rss" xmlUrl="https://digdeeper.club/atom.xml" htmlUrl="https://digdeeper.club/atom.xml"/>
-      <outline text="foreverliketh.is" type="rss" xmlUrl="https://foreverliketh.is/blog/index.xml" htmlUrl="https://foreverliketh.is/blog/" description="foreverliketh.is blog posts"/>
-      <outline text="gau7ilu.xyz" type="rss" xmlUrl="https://gau7ilu.xyz/atom.xml" htmlUrl="https://gau7ilu.xyz/atom.xml"/>
-      <outline text="getimiskon's space" type="rss" xmlUrl="https://getimiskon.xyz/rss.xml" htmlUrl="https://getimiskon.xyz/rss.xml" description="getimiskon's RSS feed"/>
-      <outline text="https://nergen.net/posts/index.xml" type="rss" xmlUrl="https://nergen.net/posts/index.xml" htmlUrl="https://nergen.net/posts/" description="Recent content on nergen.net"/>
-      <outline text="Ian Emnace | Thoughts on software and theory" type="rss" xmlUrl="https://ig.emnace.org/feed.xml" htmlUrl="https://ig.emnace.org/"/>
-      <outline text="Idelides - WebComics" type="rss" xmlUrl="https://www.idelides.xyz/rss/" htmlUrl="https://idelides.xyz/" description="The big list of all the webcomics I've read and thought were worth recommending. Click any comic to see my thoughts on it!"/>
-      <outline text="Jahan's stuff" type="rss" xmlUrl="https://jahanrashidi.com/rss/" htmlUrl="https://jahanrashidi.com/" description="Dreams and stuff."/>
-      <outline text="Jake's Thoughts" type="rss" xmlUrl="https://jakesthoughts.xyz/rss.xml" htmlUrl="https://jakesthoughts.xyz/rss.xml" description="Jake Thoughts' all posts!"/>
-      <outline text="Johan Bové" type="rss" xmlUrl="https://johanbove.info/feed.xml" htmlUrl="https://johanbove.info/" description="Captivating Online Matters"/>
-      <outline text="Karl Bartel's Website" type="rss" xmlUrl="https://www.karl.berlin/atom.xml" htmlUrl="https://www.karl.berlin/atom.xml"/>
-      <outline text="Kassy's website" type="rss" xmlUrl="https://kassy.neocities.org/miscfeed.xml" htmlUrl="https://kassy.neocities.org/" description="Shitposting by me."/>
-      <outline text="Kirillov's Musings" type="rss" xmlUrl="https://kirillov.neocities.org/feed.xml" htmlUrl="https://kirillov.neocities.org/feed.xml" description="A compendium of bleak thoughts from a bleak man"/>
-      <outline text="Lain.La Infrablog" type="rss" xmlUrl="https://infrablog.lain.la/rss.xml" htmlUrl="https://infrablog.lain.la/"/>
-      <outline text="LandChad.net" type="rss" xmlUrl="https://landchad.net/index.xml" htmlUrl="https://landchad.net/" description="Recent content on LandChad.net"/>
-      <outline text="Live Sensibly" type="rss" xmlUrl="https://livesensibly.substack.com/feed" htmlUrl="https://livesensibly.substack.com/" description="The internet is full of extremes, let's live sensibly instead. Musings on what that means and how to be a good human."/>
-      <outline text="localghost" type="rss" xmlUrl="https://localghost.dev/feed.xml" htmlUrl="https://localghost.dev/" description="Sophie builds fun things out of HTML, CSS &amp; JavaScript, and writes blog posts about tech and mental health."/>
-      <outline text="Luke Smith's Webpage on Luke's Webpage" type="rss" xmlUrl="https://lukesmith.xyz/index.xml" htmlUrl="https://lukesmith.xyz/" description="Recent content in Luke Smith's Webpage on Luke's Webpage"/>
-      <outline text="Mad at the Internet" type="rss" xmlUrl="https://madattheinternet.substack.com/feed" htmlUrl="https://madattheinternet.substack.com/" description="Keeping a one-man enterprise online when it makes everyone Mad at the Internet."/>
-      <outline text="maerk.xyz" type="rss" xmlUrl="https://maerk.xyz/index.xml" htmlUrl="http://maerk.xyz/" description="Recent content on maerk.xyz"/>
-      <outline text="Melon's Thoughts" type="rss" xmlUrl="https://thoughts.melonking.net/rss/" htmlUrl="https://thoughts.melonking.net/" description="Uh oh Melon's been thinking!"/>
-      <outline text="Moizen Web Place" type="rss" xmlUrl="https://moizen.xyz/index.xml" htmlUrl="http://localhost/" description="Recent content in Moizen's web place on Moizen Web Place"/>
-      <outline text="NavyJoeComics" type="rss" xmlUrl="https://navyjoecomics.neocities.org/rss.xml" htmlUrl="https://navyjoecomics.neocities.org/" description="Coming soon(tm)"/>
-      <outline text="nergens bookmarks" type="rss" xmlUrl="https://nergen.net/links/index.xml" htmlUrl="https://nergen.net/links/" description="Recent content in nergens bookmarks on nergen.net"/>
-      <outline text="Nick's Place" type="rss" xmlUrl="https://bass2nick.com/rss.xml" htmlUrl="https://bass2nick.com/" description="Nick's RSS feed"/>
-      <outline text="Ninja Grandma" type="rss" xmlUrl="https://ninjagrandma.substack.com/feed" htmlUrl="https://ninjagrandma.substack.com/" description="Ideas"/>
-      <outline text="orizuru" type="rss" xmlUrl="https://orizuru.neocities.org/atom.xml" htmlUrl="https://orizuru.neocities.org/"/>
-      <outline text="out there in space" type="rss" xmlUrl="https://journal.miso.town/atom?url=https%3A%2F%2Fdataswamp.org%2F~lich%2Fnow.html" htmlUrl="https://dataswamp.org/~lich"/>
-      <outline text="Pinopticon.net" type="rss" xmlUrl="https://pinopticon.net/rss.xml" htmlUrl="https://pinopticon.net/" description="Photography &amp; Philosophy from Berwyn Powell"/>
-      <outline text="ploeh blog" type="rss" xmlUrl="https://blog.ploeh.dk/rss.xml" htmlUrl="https://blog.ploeh.dk/" description="danish software design"/>
-      <outline text="Psychcool" type="rss" xmlUrl="https://psychcool.neocities.org/index.xml" htmlUrl="https://psychcool.neocities.org/" description="Psychcool Blog Posts"/>
-      <outline text="Ramblings of an Interloper" type="rss" xmlUrl="https://intr.cx/blog/rss" htmlUrl="https://intr.cx/blog" description="Ramblings and random thoughts."/>
-      <outline text="S-Config" type="rss" xmlUrl="https://www.s-config.com/feed/" htmlUrl="https://www.s-config.com/feed/" description="Artist, writer, and blogger"/>
-      <outline text="Sam's Blog" type="rss" xmlUrl="https://sam.pavot.ca/blog/rss.xml" htmlUrl="https://sam.pavot.ca/blog/rss.xml" description="I write things."/>
-      <outline text="Scriptorium library" type="rss" xmlUrl="https://scriptorium.eu.org/index.xml" htmlUrl="http://scriptorium.eu.org/" description="Newest book releases on Scriptorium library"/>
-      <outline text="shr4pnelblog !!" type="rss" xmlUrl="https://blog.shr4pnel.com/feed.xml" htmlUrl="https://blog.shr4pnel.com/" description="Ruminations on music, the world and whatever rubbish pops into my head delivered straight to you."/>
-      <outline text="sizeof(cat)" type="rss" xmlUrl="https://sizeof.cat/atom.xml" htmlUrl="https://sizeof.cat/"/>
-      <outline text="SizeOf.Life" type="rss" xmlUrl="https://sizeof.life/index.xml" htmlUrl="https://sizeof.life/" description="Recent content on SizeOf.Life"/>
-      <outline text="Slime-Net" type="rss" xmlUrl="https://skumsoft.ltd/slimenet/slimenet.rss" htmlUrl="https://skumsoft.ltd/slimenet/" description="Mindless Monologuing from skumsoft.ltd/slimenet"/>
-      <outline text="Slushbin" type="rss" xmlUrl="https://slushbin.net/feed.rss" htmlUrl="https://slushbin.net/" description="My ramblings"/>
-      <outline text="starbreaker.org: everything" type="rss" xmlUrl="https://starbreaker.org/feeds/everything.xml" htmlUrl="https://starbreaker.org/blog/everything.html" description="a full-text kitchen sink feed - no posts or fiction excluded"/>
-      <outline text="Testing &quot;Software&quot; Times" type="rss" xmlUrl="https://testingsoftwaretimes.blogspot.com/feeds/posts/default?alt=rss" htmlUrl="https://testingsoftwaretimes.blogspot.com/"/>
-      <outline text="vendell.online" type="rss" xmlUrl="https://vendell.online/blog/feed.xml" htmlUrl="https://vendell.online/blog" description="vendell.online blog"/>
-      <outline text="Voicedrew's Blog" type="rss" xmlUrl="https://voicedrew.xyz/rss.xml" htmlUrl="https://www.voicedrew.xyz/" description="Speratic, utterly deranged thoughts."/>
-      <outline text="witcher's blog on wiredspace.de" type="rss" xmlUrl="https://wiredspace.de/index.xml" htmlUrl="https://wiredspace.de/" description="Recent content in witcher's blog on wiredspace.de"/>
-      <outline text="Writings by SethThyer" type="rss" xmlUrl="https://seththyer.com/feed.xml" htmlUrl="http://github.com/dylang/node-rss" description="Updates on articles uploaded to seththyer.com"/>
-      <outline text="xkcd.com" type="rss" xmlUrl="https://xkcd.com/rss.xml" htmlUrl="https://xkcd.com/" description="xkcd.com: A webcomic of romance and math humor."/>
+      <outline text="(=^‥^=)" xmlUrl="https://catgirlvomit.blog.fc2.com/?xml"/>
+      <outline text="0x19.org rss feed" xmlUrl="https://www.0x19.org/posts/feed.php"/>
+      <outline text="Aldis Ruiz" xmlUrl="https://aldisruiz.me/feed/"/>
+      <outline text="Autistic As Fxxk" xmlUrl="https://www.autisticasfxxk.com/index.xml"/>
+      <outline text="A Working Library" xmlUrl="https://aworkinglibrary.com/feed/index.xml"/>
+      <outline text="Baldur Bjarnason's Notes on the Web" xmlUrl="https://feedpress.me/baldurbjarnason"/>
+      <outline text="Become Sovran" xmlUrl="https://becomesovran.com/RSS.xml"/>
+      <outline text="Blogs - Torpus" xmlUrl="https://torpus.info/index.xml"/>
+      <outline text="ck's /blog/" xmlUrl="https://xn--z7x.xn--6frz82g/blog/rss/"/>
+      <outline text="Confusion's Blog" xmlUrl="https://confusion.codeberg.page/rss.xml"/>
+      <outline text="Consoom.Soy" xmlUrl="https://www.consoom.soy/index.xml"/>
+      <outline text="CozyNet RSS feed" xmlUrl="https://www.cozynet.org/feed/feed.xml"/>
+      <outline text="da blog" xmlUrl="https://gapandfriends.neocities.org/blog/feed.rss"/>
+      <outline text="Diary" xmlUrl="https://commodorian.org/rss.xml"/>
+      <outline text="Dig Deeper" xmlUrl="https://digdeeper.club/atom.xml"/>
+      <outline text="foreverliketh.is" xmlUrl="https://foreverliketh.is/blog/index.xml"/>
+      <outline text="gau7ilu.xyz" xmlUrl="https://gau7ilu.xyz/atom.xml"/>
+      <outline text="getimiskon's space" xmlUrl="https://getimiskon.xyz/rss.xml"/>
+      <outline text="https://nergen.net/posts/index.xml" xmlUrl="https://nergen.net/posts/index.xml"/>
+      <outline text="Ian Emnace | Thoughts on software and theory" xmlUrl="https://ig.emnace.org/feed.xml"/>
+      <outline text="Idelides - WebComics" xmlUrl="https://www.idelides.xyz/rss/"/>
+      <outline text="Jahan's stuff" xmlUrl="https://jahanrashidi.com/rss/"/>
+      <outline text="Jake's Thoughts" xmlUrl="https://jakesthoughts.xyz/rss.xml"/>
+      <outline text="Johan Bové" xmlUrl="https://johanbove.info/feed.xml"/>
+      <outline text="Karl Bartel's Website" xmlUrl="https://www.karl.berlin/atom.xml"/>
+      <outline text="Kassy's website" xmlUrl="https://kassy.neocities.org/miscfeed.xml"/>
+      <outline text="Kirillov's Musings" xmlUrl="https://kirillov.neocities.org/feed.xml"/>
+      <outline text="Lain.La Infrablog" xmlUrl="https://infrablog.lain.la/rss.xml"/>
+      <outline text="LandChad.net" xmlUrl="https://landchad.net/index.xml"/>
+      <outline text="Live Sensibly" xmlUrl="https://livesensibly.substack.com/feed"/>
+      <outline text="localghost" xmlUrl="https://localghost.dev/feed.xml"/>
+      <outline text="Luke Smith's Webpage on Luke's Webpage" xmlUrl="https://lukesmith.xyz/index.xml"/>
+      <outline text="Mad at the Internet" xmlUrl="https://madattheinternet.substack.com/feed"/>
+      <outline text="maerk.xyz" xmlUrl="https://maerk.xyz/index.xml"/>
+      <outline text="Melon's Thoughts" xmlUrl="https://thoughts.melonking.net/rss/"/>
+      <outline text="Moizen Web Place" xmlUrl="https://moizen.xyz/index.xml"/>
+      <outline text="NavyJoeComics" xmlUrl="https://navyjoecomics.neocities.org/rss.xml"/>
+      <outline text="nergens bookmarks" xmlUrl="https://nergen.net/links/index.xml"/>
+      <outline text="Nick's Place" xmlUrl="https://bass2nick.com/rss.xml"/>
+      <outline text="Ninja Grandma" xmlUrl="https://ninjagrandma.substack.com/feed"/>
+      <outline text="orizuru" xmlUrl="https://orizuru.neocities.org/atom.xml"/>
+      <outline text="out there in space" xmlUrl="https://journal.miso.town/atom?url=https%3A%2F%2Fdataswamp.org%2F~lich%2Fnow.html"/>
+      <outline text="Pinopticon.net" xmlUrl="https://pinopticon.net/rss.xml"/>
+      <outline text="ploeh blog" xmlUrl="https://blog.ploeh.dk/rss.xml"/>
+      <outline text="Psychcool" xmlUrl="https://psychcool.neocities.org/index.xml"/>
+      <outline text="Ramblings of an Interloper" xmlUrl="https://intr.cx/blog/rss"/>
+      <outline text="S-Config" xmlUrl="https://www.s-config.com/feed/"/>
+      <outline text="Sam's Blog" xmlUrl="https://sam.pavot.ca/blog/rss.xml"/>
+      <outline text="Scriptorium library" xmlUrl="https://scriptorium.eu.org/index.xml"/>
+      <outline text="shr4pnelblog !!" xmlUrl="https://blog.shr4pnel.com/feed.xml"/>
+      <outline text="sizeof(cat)" xmlUrl="https://sizeof.cat/atom.xml"/>
+      <outline text="SizeOf.Life" xmlUrl="https://sizeof.life/index.xml"/>
+      <outline text="Slime-Net" xmlUrl="https://skumsoft.ltd/slimenet/slimenet.rss"/>
+      <outline text="Slushbin" xmlUrl="https://slushbin.net/feed.rss"/>
+      <outline text="starbreaker.org: everything" xmlUrl="https://starbreaker.org/feeds/everything.xml"/>
+      <outline text="Testing &quot;Software&quot; Times" xmlUrl="https://testingsoftwaretimes.blogspot.com/feeds/posts/default?alt=rss"/>
+      <outline text="vendell.online" xmlUrl="https://vendell.online/blog/feed.xml"/>
+      <outline text="Voicedrew's Blog" xmlUrl="https://voicedrew.xyz/rss.xml"/>
+      <outline text="witcher's blog on wiredspace.de" xmlUrl="https://wiredspace.de/index.xml"/>
+      <outline text="Writings by SethThyer" xmlUrl="https://seththyer.com/feed.xml"/>
+      <outline text="xkcd.com" xmlUrl="https://xkcd.com/rss.xml"/>
     </outline>
   </body>
 </opml>
