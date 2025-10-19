@@ -8,5 +8,12 @@
       "source": "/:path(.*)",
       "destination": ":path.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "permanent": true
+    }
   ]
 }
