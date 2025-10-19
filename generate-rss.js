@@ -17,6 +17,21 @@ const posts = [
     title: "Pulling the plug on AI",
     file: "/blog/2025/august/ai.html",
     date: "August 10, 2025 7:52 PM"
+  },
+  {
+    title: "Turning the page",
+    file: "/blog/2025/september/turning.html",
+    date: "September 7, 2025 4:27 PM"
+  },
+  {
+    title: "My approach to budgeting",
+    file: "/blog/2025/september/budget.html",
+    date: "September 21, 2025 9:06 AM"
+  },
+  {
+    title: "Ten pointless facts about me",
+    file: "/blog/2025/october/facts.html",
+    date: "October 19, 2025 4:25 AM"
   }
 ]
 const feed = new RSS({

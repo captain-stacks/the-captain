@@ -1,53 +1,38 @@
-## What I'm doing now
+# Now
+## What I’m doing now
+_(last updated September 28, 2025)_
 
-- Working in the financial industry as a software engineer. I'm also working on a few side projects, reading a lot, and trying to run more.
-- Phasing out social media
-- Thinking about moving
-- Hoping to spend less time in front of the computer
-- Planning to start a blog
+- Working a full time job with overtime at a cabinet shop. Started at the bottom as an assembler (drone wage slave work), almost reached breaking point and quit, but was recently promoted to CNC machine operator.
+- Working a gig job delivering wedding rentals (things like tables, benches, rugs, etc.) I take jobs when I want. They are usually short (around 2-3 hours), and the pay is good.
+- After a time of life characterized by much scrambling about, finally settling into my current place and routines.
+- Living sober. It’s not a lifelong commitment, but a current practice to refocus my energy where I need it. This includes no caffeine.
+- Practicing minimalism in multiple areas of life (digital, physical, etc.)
+## What I Use
+Below is a non-exhaustive list of the tools and technologies that I use regularly.
+### Hardware
+- **Laptop:** HP Victus laptop running MX Linux Xfce
+- **Smartphone:** Pixel 6 Pro running GrapheneOS
+### Software
 
-# What I Use
-
-Below is a non-exhaustive list of the tools and technologies that I utilize daily.
-
-## Hardware
-
-- **Laptop:** HP Victus laptop running Linux Mint 22 Cinnamon
-- **Smartphone:** Galaxy S8 running Android with minimalist launcher app
-
-## Software
-
-### Writing & Productivity
-
-- **Cloud File Storage:** Syncthing for my own personal cloud
+#### Writing & Productivity
+- **Cloud file storage:** Syncthing for my own personal cloud
 - **Notes:** Obsidian
-- **Tasks:** todo list in Obsidian
-- **Calendar:** don't use any calendar
-- **Contacts:** I don't use any app to manage contacts
+- **Tasks:** a todo list in Obsidian
+- **Calendar:** I don’t keep an actual calendar, digital or physical, just a list of upcoming events in Obsidian
+- **Contacts:** I don’t use any app to manage contacts
 - **Office suite:** LibreOffice
-- **Personal finance:** I don't use any app to manage my finances
+- **Personal finance:** I don’t use any app to manage my finances
 - **Passwords:** stored in Ungoogled Chromium
 - **IDE:** VS Code
 - **Version control:** GitHub
-
-### News & Socials
-
-- **Email:** Gmail
-- **Chat:** HexChat for IRC, Signal, and SimpleX
+#### News & Socials
+- **Email:** Claws, FairEmail
+- **Chat:** HexChat for IRC, Signal
 - **Internet browser:** Ungoogled Chromium
-- **Feeds:** FreshRSS
-
-### Media
-
-- **Photos:** coming soon
-- **Ebooks:** Kindle Paperwhite
-- **Music:** YouTube Music
-- **Podcasts:** AntennaPod, Fountain, and the RePod Nextcloud app
-
-### Self hosting
-
-- UmbrelOS
-- Nginx Proxy Manager
-- FreshRSS
+- **Feeds:** Fluent Reader, Feeder
+#### Media
+- **Ebooks:** Libby, Books Story
+- **Music:** RiMusic
+- **Podcasts:** AntennaPod
+#### Self hosting
 - Syncthing
-- Nextcloud
