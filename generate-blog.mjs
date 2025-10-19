@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'fs'
 import path from 'path'
 
-const directory = '/home/laptop/Downloads/the-captain/'
+const directory = '/home/laptop/Downloads/the-captain/public/'
 const blogDir = path.join(directory, 'blog')
 const outputFile = path.join(directory, 'blog.html')
 

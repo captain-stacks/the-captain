@@ -44,7 +44,7 @@ const feed = new RSS({
 })
 
 posts.forEach(post => {
-  const filePath = path.join(__dirname, post.file)
+  const filePath = path.join(__dirname, 'public', post.file)
   let fullContent = ''
   try {
     fullContent = fs.readFileSync(filePath, 'utf8')
@@ -68,6 +68,6 @@ posts.forEach(post => {
 })
 
 const xml = feed.xml({ indent: true })
-const outputPath = path.join(__dirname, 'rss.xml')
+const outputPath = path.join(__dirname, 'public', 'rss.xml')
 fs.writeFileSync(outputPath, xml, 'utf8')
 console.log(`RSS feed written to ${outputPath}`)
