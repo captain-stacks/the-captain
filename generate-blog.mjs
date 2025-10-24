@@ -123,6 +123,7 @@ const html = `<!DOCTYPE html>
         <li><a class="mute" href="/">Home</a></li>
         <li><a class="mute" href="now">Now</a></li>
         <li><a class="mute" href="about">About</a></li>
+        <li><a class="mute" href="follows">Follows</a></li>
         <li class="active">Blog</li>
       </ul>
     </nav>

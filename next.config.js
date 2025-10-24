@@ -7,12 +7,17 @@ const nextConfig = {
         destination: '/index.html',
       },
       {
-        source: '/:path*/',
-        destination: '/:path*.html',
-      },
-      {
         source: '/:path*',
         destination: '/:path*.html',
+      },
+    ]
+  },
+async redirects() {
+    return [
+      {
+        source: '/:path+/',
+        destination: '/:path+',
+        permanent: true,
       },
     ]
   },
