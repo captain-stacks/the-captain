@@ -4,12 +4,11 @@ import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync, statSy
 import path from 'path'
 
 const directory = '/home/laptop/Downloads/the-captain'
-const blogMdDir = path.join(directory, 'markdown', 'blog')
-const blogOutDir = path.join(directory, 'public', 'blog')
+const blogDir = path.join(directory, 'public', 'blog')
 
-// Ensure output directory exists
-if (!existsSync(blogOutDir)) {
-  mkdirSync(blogOutDir, { recursive: true })
+// Ensure blog directory exists
+if (!existsSync(blogDir)) {
+  mkdirSync(blogDir, { recursive: true })
 }
 
 // Extract title and date from markdown content
@@ -59,18 +58,10 @@ function buildHtml(title, content) {
 </html>`
 }
 
-// Get output path based on date and slug
-function getOutputPath(slug, date) {
-  const year = date.getFullYear().toString()
-  const month = date.toLocaleString('en', { month: 'long' }).toLowerCase()
-  const yearDir = path.join(blogOutDir, year)
-  const monthDir = path.join(yearDir, month)
-  
-  // Create directories if needed
-  mkdirSync(yearDir, { recursive: true })
-  mkdirSync(monthDir, { recursive: true })
-  
-  return path.join(monthDir, `${slug}.html`)
+// Get output path - generate HTML next to markdown
+function getOutputPath(mdPath) {
+  // Replace .md extension with .html
+  return mdPath.replace(/\.md$/, '.html')
 }
 
 // Find all markdown files recursively in the blog directory
@@ -92,7 +83,7 @@ function findMarkdownFiles(dir) {
 
 // Main
 async function main() {
-  const files = findMarkdownFiles(blogMdDir)
+  const files = findMarkdownFiles(blogDir)
   
   for (const mdPath of files) {
     console.log('Processing:', mdPath)
@@ -107,9 +98,8 @@ async function main() {
     const contentWithoutTitle = mdContent.replace(/^#\s+.*\n/, '')
     const htmlContent = marked(contentWithoutTitle)
     
-    // Generate output path
-    const slug = path.basename(mdPath, '.md')
-    const outPath = getOutputPath(slug, date)
+    // Generate output path next to markdown file
+    const outPath = getOutputPath(mdPath)
     
     // Write file directly
     writeFileSync(outPath, buildHtml(title, htmlContent))

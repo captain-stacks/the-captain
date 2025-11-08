@@ -1,13 +1,12 @@
+# My approach to budgeting
 I stopped keeping a budget of any kind for the past several years, but now I’m moving to a simpler way of budgeting. The tedious ritual of tracking every penny eventually feels meaningless. Perhaps a budget is like financial training wheels: useful in the beginning, but meant to come off eventually.
 
 Here were my reasons for letting go:
-
 - After years of budgeting, better spending choices become second nature. You know what a frivolous expense looks like and are used to delaying gratification. With these habits in place, the budget itself becomes an unnecessary formality.
 - If the purpose of budgeting is to reach stability, there comes a time when that stability is achieved and the tool has fulfilled its purpose.
 - Budgeting often comes with a scarcity mindset, where you risk being penny wise and pound foolish. Shifting toward abundance means taking calculated risks, investing in yourself, and learning generosity.
 
 I asked ChatGPT for other perspectives on quitting a budget as one matures:
-
 - Trust in disciplined instincts. Over time, spending patterns balance themselves without micromanagement.
 - Shift from scarcity to sufficiency. Maturity recognizes that resources ebb and flow.
 - Focus on value, not price. Buy what truly serves your life, not what fits a category.
@@ -20,7 +19,6 @@ I asked ChatGPT for other perspectives on quitting a budget as one matures:
 - Spiritual dimension. Trust in providence eases the need for control.
 
 I also asked for counterarguments, and the case for lifelong budgeting is strong:
-
 - Clarity prevents drift and keeps lifestyle creep in check.
 - Guard against self-deception; numbers reveal truths we might prefer to ignore.
 - Adaptation to change. Recessions, medical bills, dependents all shift the equation.

@@ -1,0 +1,26 @@
+views:
+  - type: table
+    name: Table
+    filters:
+      and:
+        - file.inFolder("follows")
+        - file.ext == "md"
+    order:
+      - file.name
+      - idle
+      - html
+      - rss
+      - share
+      - mobile only
+      - PC only
+    sort:
+      - property: idle
+        direction: ASC
+      - property: html
+        direction: ASC
+      - property: mobile only
+        direction: ASC
+      - property: PC only
+        direction: DESC
+      - property: share
+        direction: DESC

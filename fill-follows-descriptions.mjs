@@ -5,7 +5,7 @@ import http from 'http'
 import https from 'https'
 
 const root = '/home/laptop/Downloads/the-captain'
-const filePath = path.join(root, 'follows.html')
+const filePath = path.join(root, 'public', 'follows.html')
 
 function fetchUrl(url, timeout = 8000, redirects = 5) {
   return new Promise((resolve, reject) => {
