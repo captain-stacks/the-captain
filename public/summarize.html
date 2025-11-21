@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RSS Summarizer — Single Page</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;padding:20px;background:#f7f7f8;color:#111}
+    .container{max-width:880px;margin:0 auto}
+    textarea,input,select,button{width:100%;box-sizing:border-box;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:14px}
+    label{font-weight:600;margin-top:12px;display:block}
+    pre{white-space:pre-wrap;background:#fff;padding:12px;border-radius:6px;border:1px solid #e0e0e0}
+    .row{display:flex;gap:8px}
+    .row > *{flex:1}
+    .small{width:140px}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/readability/0.4.4/Readability.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <input id="articleUrl" placeholder="https://example.com/article" />
+    <input type="hidden" id="apiKey" value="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"/>
+
+    <pre id="result">(waiting)</pre>
+  </div>
+
+<script>
+const SYSTEM_PROMPT_TEMPLATE = [
+  "You are an assistant in an RSS reader app, summarizing article content.",
+  "Keep summaries up to 100 words, 3 paragraphs, with up to 3 bullet points per paragraph.",
+  "For readability use bullet points, titles, quotes and new lines using plain text only.",
+].join('\n');
+
+async function callOpenAI({apiKey, model, systemPrompt, userContent, maxTokens}){
+  const url = 'https://api.openai.com/v1/chat/completions';
+  const body = {
+    model: model,
+    messages: [
+      {role: 'system', content: systemPrompt},
+      {role: 'user', content: userContent}
+    ],
+    max_tokens: Number(maxTokens) || 800,
+    temperature: 0.2
+  };
+
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (!resp.ok) {
+    const txt = await resp.text();
+    throw new Error(`OpenAI error ${resp.status}: ${txt}`);
+  }
+  const data = await resp.json();
+  const choice = data.choices && data.choices[0];
+  return choice ? (choice.message && choice.message.content) || JSON.stringify(choice) : JSON.stringify(data);
+}
+
+async function summarizeArticle(){
+  const apiKey = document.getElementById('apiKey').value.trim();
+  const articleUrl = document.getElementById('articleUrl').value.trim();
+  const model = 'gpt-4o-mini';
+  const maxTokens = 800;
+  const resultEl = document.getElementById('result');
+
+  if (!apiKey) return alert('Enter your OpenAI API key');
+  if (!articleUrl) return alert('Enter article URL');
+
+  resultEl.textContent = 'Fetching article via proxy...';
+  try{
+    const proxyResp = await fetch('http://localhost:3000/api/proxy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: articleUrl })
+    });
+    const html = await proxyResp.text();
+
+    // Parse HTML with DOMParser and Readability
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    const reader = new Readability(doc);
+    const article = reader.parse();
+    const articleText = article.textContent;
+
+    resultEl.textContent = 'Generating summary...';
+    const systemPrompt = SYSTEM_PROMPT_TEMPLATE;
+    const content = `Article text:\n${articleText}\n\nInstructions: produce the summary only according to system prompt.`;
+
+    const responseText = await callOpenAI({apiKey, model, systemPrompt, userContent: content, maxTokens});
+    resultEl.textContent = responseText;
+  } catch (err){
+    resultEl.textContent = 'Error: ' + err.message;
+  }
+}
+
+const articleInput = document.getElementById('articleUrl');
+articleInput.addEventListener('focus', async () => {
+  articleInput.blur();
+  try {
+    const text = await navigator.clipboard.readText();
+    if (text) {
+      articleInput.value = text;
+      summarizeArticle();
+    }
+  } catch (err) {
+    console.warn('Clipboard access failed:', err);
+  }
+});
+
+</script>
+</body>
+</html>

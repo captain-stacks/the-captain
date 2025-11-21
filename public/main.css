@@ -31,6 +31,10 @@ h1, h2 {
   margin-bottom: 0.5em;
 }
 
+h3 {
+  margin: 0;
+}
+
 .section {
   margin-bottom: 2em;
 }
@@ -53,10 +57,14 @@ h1, h2 {
   margin-bottom: 1em;
 }
 
+ul {
+  margin: 0;
+  margin-bottom: 0.5em;
+}
+
 ul.no-bullets {
   list-style-type: none;
   padding: 0;
-  margin: 1em 0;
 }
 
 hr {
@@ -65,10 +73,6 @@ hr {
   margin-left: auto;
   margin-right: auto;
   display: block;
-}
-
-li {
-  margin-bottom: 0.75em;
 }
 
 .mute {
