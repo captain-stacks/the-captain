@@ -96,6 +96,12 @@ async function generatePages(verbose) {
     return 0
   }
 
+  // Collect blog entries about "now" page updates if generating now page
+  let nowPageUpdates = []
+  if (pageFiles.includes('now.md')) {
+    nowPageUpdates = await findNowPageUpdates(verbose)
+  }
+
   let count = 0
   for (const file of pageFiles) {
     const slug = path.basename(file, '.md')
@@ -105,7 +111,14 @@ async function generatePages(verbose) {
     const title = extractMarkdownTitle(md)
     const body = stripFirstHeading(md)
     const menu = buildMenu(slug, { absolute: false })
-    const htmlContent = marked.parse(body)
+    let htmlContent = marked.parse(body)
+    
+    // Add "Updates" section to now page if there are blog posts about it
+    if (slug === 'now' && nowPageUpdates.length > 0) {
+      const updatesSection = buildNowUpdatesSection(nowPageUpdates)
+      htmlContent += updatesSection
+    }
+    
     const html = wrapStaticPage(title, menu, htmlContent)
     await writeFile(htmlPath, html, 'utf8')
     count++
@@ -539,6 +552,89 @@ async function gatherHtmlFiles(dir, bucket) {
       bucket.push(fullPath)
     }
   }
+}
+
+async function gatherMdFiles(dir, bucket) {
+  if (!(await pathExists(dir))) return
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      await gatherMdFiles(fullPath, bucket)
+    } else if (entry.name.endsWith('.md')) {
+      bucket.push(fullPath)
+    }
+  }
+}
+
+async function findNowPageUpdates(verbose) {
+  if (!(await pathExists(BLOG_MARKDOWN_DIR))) {
+    return []
+  }
+
+  const mdFiles = []
+  await gatherMdFiles(BLOG_MARKDOWN_DIR, mdFiles)
+
+  const updates = []
+  for (const mdPath of mdFiles) {
+    try {
+      const content = await readFile(mdPath, 'utf8')
+      // Check if post links to /now or mentions "now page"
+      // Match markdown links: [text](/now) or [text](.../now) or [text](.../now#anchor)
+      // Match HTML links: href="/now" or href='/now' or href=".../now"
+      const hasNowLink = /\[.*?\]\([^)]*\/now[#)]?|href=["'][^"']*\/now/i.test(content)
+      const mentionsNowPage = /\bnow\s+page\b/i.test(content)
+      
+      if (hasNowLink || mentionsNowPage) {
+        const relPath = toPosix(path.relative(BLOG_MARKDOWN_DIR, mdPath))
+        const { year, monthKey } = parseYearMonth(`blog/${relPath}`)
+        const title = extractMarkdownTitle(content) || fallbackTitleFromPath(relPath)
+        const date = deriveDate(`blog/${relPath}`, new Date())
+        const href = `blog/${relPath.replace(/\.md$/, '')}`
+        
+        updates.push({
+          title,
+          href,
+          date,
+          year,
+          monthKey,
+        })
+      }
+    } catch (err) {
+      if (verbose) {
+        console.warn(`Error reading ${mdPath}: ${err.message}`)
+      }
+    }
+  }
+
+  // Sort by date (newest first)
+  updates.sort((a, b) => b.date.getTime() - a.date.getTime())
+
+  return updates
+}
+
+function buildNowUpdatesSection(updates) {
+  if (updates.length === 0) {
+    return ''
+  }
+
+  const items = updates.map(update => {
+    const dateStr = update.date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    })
+    return `    <li><a href="/${update.href}">${escapeHtml(update.title)}</a> <span style="color: #888; font-size: 0.9em;">(${dateStr})</span></li>`
+  }).join('\n')
+
+  return `
+## Updates
+Blog posts about changes to this page:
+
+<ul>
+${items}
+</ul>
+`
 }
 
 function groupEntries(entries) {
