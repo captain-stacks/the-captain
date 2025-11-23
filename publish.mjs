@@ -158,6 +158,30 @@ async function collectBlogEntries(verbose) {
     return []
   }
 
+  // Read existing RSS feed to get dates for ordering
+  const rssDates = new Map()
+  const rssPath = path.join(PUBLIC_DIR, 'rss.xml')
+  if (await pathExists(rssPath)) {
+    try {
+      const existingXml = await readFile(rssPath, 'utf8')
+      const parsed = await parseStringPromise(existingXml)
+      
+      if (parsed?.rss?.channel?.[0]?.item) {
+        for (const item of parsed.rss.channel[0].item) {
+          const guid = item.guid?.[0]?._ || item.guid?.[0] || item.link?.[0]
+          const pubDate = item.pubDate?.[0]
+          if (guid && pubDate) {
+            rssDates.set(guid, new Date(pubDate))
+          }
+        }
+      }
+    } catch (err) {
+      if (verbose) {
+        console.warn(`Could not parse existing RSS feed for dates: ${err.message}`)
+      }
+    }
+  }
+
   const files = []
   await gatherHtmlFiles(BLOG_PUBLIC_DIR, files)
 
@@ -181,11 +205,16 @@ async function collectBlogEntries(verbose) {
       // Fall back to HTML file mtime if markdown doesn't exist
     }
     
-    const date = deriveDate(relPath, new Date(mtime))
+    // Use RSS date if available, otherwise derive from path/mtime
+    const href = relPath.replace(/\.html$/, '')
+    const url = `${SITE_URL}/${href}`
+    const rssDate = rssDates.get(url)
+    const date = rssDate || deriveDate(relPath, new Date(mtime))
+    
     entries.push({
       title,
       relPath,
-      href: relPath.replace(/\.html$/, ''),
+      href,
       sectionHtml,
       excerptHtml,
       year,
@@ -264,9 +293,20 @@ async function writeRssFeed(entries, verbose) {
       const parsed = await parseStringPromise(existingXml)
       
       if (parsed?.rss?.channel?.[0]?.item) {
-        for (const item of parsed.rss.channel[0].item) {
-          const guid = item.guid?.[0]?._ || item.guid?.[0] || item.link?.[0]
-          const pubDate = item.pubDate?.[0]
+        const items = Array.isArray(parsed.rss.channel[0].item) 
+          ? parsed.rss.channel[0].item 
+          : [parsed.rss.channel[0].item]
+        for (const item of items) {
+          // GUID can be stored as text content or in _ property when it has attributes like isPermaLink
+          let guid = null
+          if (item.guid) {
+            const guidValue = Array.isArray(item.guid) ? item.guid[0] : item.guid
+            guid = (typeof guidValue === 'object' && guidValue._) ? guidValue._ : guidValue
+          }
+          if (!guid && item.link) {
+            guid = Array.isArray(item.link) ? item.link[0] : item.link
+          }
+          const pubDate = item.pubDate ? (Array.isArray(item.pubDate) ? item.pubDate[0] : item.pubDate) : null
           if (guid && pubDate) {
             existingDates.set(guid, new Date(pubDate))
           }
@@ -291,10 +331,23 @@ async function writeRssFeed(entries, verbose) {
   const latest = entries.slice(0, 20)
   const now = new Date()
   
-  latest.forEach(entry => {
+  // Create items with their dates, ensuring reverse chronological order
+  const items = latest.map(entry => {
     const url = `${SITE_URL}/${entry.href}`
     // Use existing date if available, otherwise use current time for new entries
     const pubDate = existingDates.get(url) || now
+    return {
+      entry,
+      url,
+      pubDate,
+    }
+  })
+  
+  // Sort by pubDate in reverse chronological order (newest first)
+  items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
+  
+  // Add items to feed in reverse chronological order
+  items.forEach(({ entry, url, pubDate }) => {
     feed.item({
       title: entry.title,
       description: entry.sectionHtml || entry.excerptHtml || '',
@@ -355,7 +408,7 @@ function wrapStaticPage(title, menu, content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>The Captain’s website</title>
+  <title>thecaptain.dev</title>
   <link rel="stylesheet" href="main.css">
 </head>
 <body>
@@ -379,7 +432,7 @@ function wrapBlogPost(title, menu, content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>${title} | The Captain's website</title>
+  <title>thecaptain.dev</title>
   <link rel="stylesheet" href="/main.css">
 </head>
 <body>
@@ -406,7 +459,7 @@ function wrapBlogIndex(content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Blog | The Captain's website</title>
+  <title>thecaptain.dev</title>
   <link rel="stylesheet" href="main.css">
 </head>
 <body>
@@ -672,7 +725,7 @@ function buildFollowsHtml(items) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Follows | The Captain's website</title>
+  <title>thecaptain.dev</title>
   <link rel="stylesheet" href="main.css">
   <style>
   /* inline styles for follows table */
