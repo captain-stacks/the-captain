@@ -5,3 +5,5 @@ share: true
 mobile only:
 PC only:
 ---
+
+description: A blog focused on profound ideas expressed with clarity. Aims to cut through noise to reveal what truly matters, exploring the philosophical core of transformative ideas.

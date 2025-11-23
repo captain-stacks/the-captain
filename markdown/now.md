@@ -5,7 +5,7 @@ _(last updated September 28, 2025)_
 - Working a full time job with overtime at a cabinet shop. Started at the bottom as an assembler (drone wage slave work), almost reached breaking point and quit, but was recently promoted to CNC machine operator.
 - Working a gig job delivering wedding rentals (things like tables, benches, rugs, etc.) I take jobs when I want. They are usually short (around 2-3 hours), and the pay is good.
 - After a time of life characterized by much scrambling about, finally settling into my current place and routines.
-- Living sober. It’s not a lifelong commitment, but a current practice to refocus my energy where I need it. This includes no caffeine.
+- Living sober. It’s not a lifelong commitment, but a current practice to refocus my energy where I need it. Caffeine is the only mind altering substance I consume regularly.
 - Practicing minimalism in multiple areas of life (digital, physical, etc.)
 ## What I Use
 Below is a non-exhaustive list of the tools and technologies that I use regularly.

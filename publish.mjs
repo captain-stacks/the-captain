@@ -16,14 +16,14 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
   { slug: 'index', label: 'Home' },
   { slug: 'now', label: 'Now' },
   { slug: 'about', label: 'About' },
-  { slug: 'follows', label: 'Follows' },
+  // { slug: 'follows', label: 'Follows' }, // Temporarily removed
   { slug: 'blog', label: 'Blog' },
 ]
 
@@ -45,6 +45,7 @@ export async function publishSite(options = {}) {
     pages: 0,
     blogPosts: 0,
     blogAssets: 0,
+    follows: 0,
   }
 
   if (tasks.includes('pages')) {
@@ -68,6 +69,10 @@ export async function publishSite(options = {}) {
 
   if (tasks.includes('rss')) {
     await writeRssFeed(blogEntries, verbose)
+  }
+
+  if (tasks.includes('follows')) {
+    summary.follows = await generateFollows(verbose)
   }
 
   if (verbose) {
@@ -321,14 +326,21 @@ async function convertMarkdownToBlog(srcPath, destPath, verbose) {
 
 function buildMenu(activeSlug, { absolute } = { absolute: false }) {
   const items = NAV_ITEMS.map(item => {
-    if (item.slug === activeSlug) {
-      return `<li class="active">${item.label}</li>`
-    }
     const href = item.slug === 'index'
       ? '/'
       : absolute
         ? `/${item.slug}`
         : item.slug
+    // Blog link: active on blog index page, but clickable (not active) on blog post pages
+    if (item.slug === activeSlug) {
+      if (item.slug === 'blog' && absolute) {
+        // On a blog post page: blog link is clickable but not active
+        return `<li><a class="mute" href="${href}">${item.label}</a></li>`
+      }
+      // On blog index or other pages: show as active
+      return `<li class="active">${item.label}</li>`
+    }
+    // All other items are clickable links
     return `<li><a class="mute" href="${href}">${item.label}</a></li>`
   })
   return `<nav>
@@ -541,6 +553,204 @@ function capitalize(value) {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
+const FOLLOWS_MARKDOWN_DIR = path.join(MARKDOWN_DIR, 'follows')
+
+async function generateFollows(verbose) {
+  if (!(await pathExists(FOLLOWS_MARKDOWN_DIR))) {
+    console.warn('Follows markdown directory missing, skipping follows generation.')
+    return 0
+  }
+
+  const files = await readdir(FOLLOWS_MARKDOWN_DIR)
+  const mdFiles = files.filter(f => f.endsWith('.md'))
+  
+  if (!mdFiles.length) {
+    return 0
+  }
+
+  const items = []
+  for (const file of mdFiles) {
+    const filePath = path.join(FOLLOWS_MARKDOWN_DIR, file)
+    const content = await readFile(filePath, 'utf8')
+    const parsed = parseFollowsFrontmatter(content, file)
+    if (parsed) {
+      items.push(parsed)
+    }
+  }
+
+  // Sort alphabetically by title
+  items.sort((a, b) => {
+    const titleA = (a.title || '').toLowerCase()
+    const titleB = (b.title || '').toLowerCase()
+    return titleA.localeCompare(titleB)
+  })
+
+  const html = buildFollowsHtml(items)
+  const outputPath = path.join(PUBLIC_DIR, 'follows.html')
+  await writeFile(outputPath, html, 'utf8')
+  
+  if (verbose) {
+    console.log(`• Generated follows page → ${relativeToRoot(outputPath)} (${items.length} items)`)
+  }
+
+  return items.length
+}
+
+function parseFollowsFrontmatter(content, filename) {
+  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/)
+  if (!frontmatterMatch) {
+    return null
+  }
+
+  const frontmatter = frontmatterMatch[1]
+  const htmlMatch = frontmatter.match(/^html:\s*(.+)$/m)
+  const rssMatch = frontmatter.match(/^rss:\s*(.+)$/m)
+  const shareMatch = frontmatter.match(/^share:\s*(.+)$/m)
+  // Description is after the frontmatter
+  const afterFrontmatter = content.slice(frontmatterMatch[0].length).trim()
+  const descMatch = afterFrontmatter.match(/^description:\s*(.+)$/m)
+
+  const html = htmlMatch ? htmlMatch[1].trim() : ''
+  const rss = rssMatch ? rssMatch[1].trim() : ''
+  const share = shareMatch ? shareMatch[1].trim().toLowerCase() === 'true' : false
+  const description = descMatch ? descMatch[1].trim() : ''
+
+  // Use filename (without .md) as title, or try to extract from HTML URL
+  let title = path.basename(filename, '.md')
+  try {
+    if (html) {
+      const url = new URL(html)
+      const hostname = url.hostname.replace(/^www\./, '')
+      if (hostname && hostname !== title) {
+        // Use hostname as fallback if it's different
+        title = hostname
+      }
+    }
+  } catch {
+    // Keep filename as title
+  }
+
+  return {
+    title,
+    html,
+    rss,
+    share,
+    description,
+  }
+}
+
+function buildFollowsHtml(items) {
+  const rows = items
+    .filter(item => item.share !== false) // Only include items with share: true or undefined
+    .map(item => {
+      let rssLabel = ''
+      try {
+        if (item.rss && /^https?:\/\//i.test(item.rss)) {
+          rssLabel = item.rss
+        } else if (item.html && /^https?:\/\//i.test(item.html)) {
+          rssLabel = new URL(item.html).pathname
+        }
+      } catch (err) {
+        rssLabel = item.rss || ''
+      }
+
+      const desc = item.description ? escapeHtml(item.description) : ' (no description provided) '
+      const siteHref = (item.html && /^https?:\/\//i.test(item.html)) 
+        ? item.html 
+        : (item.rss && /^https?:\/\//i.test(item.rss) ? item.rss : '#')
+      const rssHref = (item.rss && /^https?:\/\//i.test(item.rss)) 
+        ? item.rss 
+        : (item.html && /^https?:\/\//i.test(item.html) ? item.html : '#')
+
+      return `        <div class="row">\n          <div class="site"><a href="${siteHref}" target="_blank" rel="noopener">${escapeHtml(item.title || item.html)}</a></div>\n          <div class="rss"><a href="${rssHref}" target="_blank" rel="noopener">${escapeHtml(rssLabel)}</a></div>\n        </div>\n        <div class="row desc">${desc}</div>`
+    })
+    .join('\n\n')
+
+  const menu = buildMenu('follows', { absolute: false })
+  
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Follows | The Captain's website</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+  /* inline styles for follows table */
+  .follows-table { 
+    width: 100%; 
+    margin: 2rem 0; 
+  }
+  .follows-table .row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+    align-items: start; 
+    padding: 1rem 0.5rem; 
+    border-bottom: 1px solid rgba(225, 225, 225, 0.2); 
+  }
+  .follows-table .row:last-child {
+    border-bottom: none;
+  }
+  .follows-table .desc { 
+    grid-column: 1 / -1; 
+    padding: 0.75rem 0.5rem 1rem 0.5rem; 
+    color: #e1e1e1; 
+    font-size: 0.9rem; 
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+  .follows-table .site a { 
+    font-weight: 600; 
+    color: #e1e1e1; 
+    text-decoration: none; 
+  }
+  .follows-table .site a:hover,
+  .follows-table .site a:focus {
+    color: #2976d3;
+  }
+  .follows-table .rss a { 
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; 
+    color: #e1e1e1; 
+    text-decoration: none; 
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .follows-table .rss a:hover,
+  .follows-table .rss a:focus {
+    color: #2976d3;
+    opacity: 1;
+  }
+  .muted { 
+    color: #e1e1e1; 
+  }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Follows</h1>
+    ${menu}
+    <section>
+      <p>Feeds I follow (RSS / Atom). Site link on the left, feed link on the right. Every other row is a description spanning both columns.</p>
+
+      <div class="follows-table">
+
+${rows}
+
+      </div>
+
+    </section>
+  </main>
+  <footer>
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
+  </footer>
+</body>
+</html>`
+}
+
+function escapeHtml(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
 function parseCliTasks(argv) {
   if (!argv || !argv.length) return null
 
@@ -549,7 +759,7 @@ function parseCliTasks(argv) {
   }
 
   const singularFlags = argv
-    .filter(arg => /^--(pages|blog|index|rss)$/.test(arg))
+    .filter(arg => /^--(pages|blog|index|rss|follows)$/.test(arg))
     .map(arg => arg.slice(2))
 
   if (singularFlags.length) {

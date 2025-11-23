@@ -5,254 +5,611 @@
   <title>Follows | The Captain's website</title>
   <link rel="stylesheet" href="main.css">
   <style>
-  /* inline styles to ensure table looks correct even if main.css changes */
-  .follows-table { width: 100%; margin: 1rem 0; }
-  .follows-table .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; padding: 0.6rem 0.25rem; border-bottom: 1px solid var(--muted-border, #e6e6e6); }
-  .follows-table .desc { grid-column: 1 / -1; padding: 0.6rem 0.75rem; color: var(--muted, #555); font-size: 0.95rem; }
-  .follows-table .site a { font-weight: 600; color: inherit; text-decoration: none; }
-  .follows-table .rss a { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; color: var(--muted, #444); text-decoration: none; }
-  .muted { color: var(--muted, #666); }
+  /* inline styles for follows table */
+  .follows-table { 
+    width: 100%; 
+    margin: 2rem 0; 
+  }
+  .follows-table .row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+    align-items: start; 
+    padding: 1rem 0.5rem; 
+    border-bottom: 1px solid rgba(225, 225, 225, 0.2); 
+  }
+  .follows-table .row:last-child {
+    border-bottom: none;
+  }
+  .follows-table .desc { 
+    grid-column: 1 / -1; 
+    padding: 0.75rem 0.5rem 1rem 0.5rem; 
+    color: #e1e1e1; 
+    font-size: 0.9rem; 
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+  .follows-table .site a { 
+    font-weight: 600; 
+    color: #e1e1e1; 
+    text-decoration: none; 
+  }
+  .follows-table .site a:hover,
+  .follows-table .site a:focus {
+    color: #2976d3;
+  }
+  .follows-table .rss a { 
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; 
+    color: #e1e1e1; 
+    text-decoration: none; 
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+  .follows-table .rss a:hover,
+  .follows-table .rss a:focus {
+    color: #2976d3;
+    opacity: 1;
+  }
+  .muted { 
+    color: #e1e1e1; 
+  }
   </style>
 </head>
 <body>
   <main>
     <h1>Follows</h1>
     <nav>
-      <ul class="no-bullets">
-        <li><a class="mute" href="/">Home</a></li>
-        <li><a class="mute" href="now">Now</a></li>
-        <li><a class="mute" href="about">About</a></li>
-        <li class="active">Follows</li>
-        <li><a class="mute" href="blog">Blog</a></li>
-      </ul>
-    </nav>
+    <ul class="no-bullets">
+      <li><a class="mute" href="/">Home</a></li>
+      <li><a class="mute" href="now">Now</a></li>
+      <li><a class="mute" href="about">About</a></li>
+      <li><a class="mute" href="blog">Blog</a></li>
+    </ul>
+  </nav>
     <section>
       <p>Feeds I follow (RSS / Atom). Site link on the left, feed link on the right. Every other row is a description spanning both columns.</p>
 
       <div class="follows-table">
 
         <div class="row">
-          <div class="site"><a href="https://www.maaikebrinkhof.nl" target="_blank" rel="noopener">Live Sensibly</a></div>
-          <div class="rss"><a href="https://livesensibly.substack.com/feed" target="_blank" rel="noopener">https://livesensibly.substack.com/feed</a></div>
+          <div class="site"><a href="https://www.0x19.org" target="_blank" rel="noopener">0x19.org</a></div>
+          <div class="rss"><a href="https://www.0x19.org/posts/feed.php" target="_blank" rel="noopener">https://www.0x19.org/posts/feed.php</a></div>
         </div>
-        <div class="row desc muted">A thoughtful personal blog focusing on living sensibly in the modern world. Features well-written essays about healthy living, work-life balance, technology usage, and personal growth. Regular reflections on finding balance between extremes and making sustainable life choices.</div>
+        <div class="row desc">A personal website featuring blog posts, portfolio, picoblog entries, and resources. Focuses on privacy and security, with the owner considering transitioning to tor/i2p-only hosting. Includes gaming content and technical posts.</div>
 
         <div class="row">
-          <div class="site"><a href="https://thoughts.melonking.net" target="_blank" rel="noopener">Melon's Thoughts</a></div>
-          <div class="rss"><a href="https://thoughts.melonking.net/rss/" target="_blank" rel="noopener">https://thoughts.melonking.net/rss/</a></div>
+          <div class="site"><a href="https://aldisruiz.me" target="_blank" rel="noopener">aldisruiz.me</a></div>
+          <div class="rss"><a href="https://aldisruiz.me/feed/" target="_blank" rel="noopener">https://aldisruiz.me/feed/</a></div>
         </div>
-        <div class="row desc muted">A creative blog exploring digital art, web culture and the "Web Revival" movement. Features thoughtful essays about making the internet more personal and creative rather than corporate. Regular insights into web art, virtual worlds, and fostering online communities through artistic expression.</div>
+        <div class="row desc">A photography portfolio website by Aldis Ruiz, currently under construction. Features visual work including still life photography and artistic compositions.</div>
 
         <div class="row">
-          <div class="site"><a href="https://sizeof.life" target="_blank" rel="noopener">SizeOf.Life</a></div>
-          <div class="rss"><a href="https://sizeof.life/index.xml" target="_blank" rel="noopener">https://sizeof.life/index.xml</a></div>
+          <div class="site"><a href="https://alexandrawolfe.ca" target="_blank" rel="noopener">alexandrawolfe.ca</a></div>
+          <div class="rss"><a href="https://alexandrawolfe.ca/feed/" target="_blank" rel="noopener">https://alexandrawolfe.ca/feed/</a></div>
         </div>
-        <div class="row desc muted">A thought-provoking blog with philosophical essays exploring technology's impact on society. Features well-written critiques of surveillance capitalism, digital rights, and modern tech culture. Includes creative writing and reflections on privacy, economics and human nature in our digital age.</div>
+        <div class="row desc">A personal blog by Alexandra Wolfe featuring creative writing, journaling, and thoughtful reflections. Captures thoughts and ideas through writing and doodling, sharing musings on life, imagination, and creativity.</div>
 
         <div class="row">
-          <div class="site"><a href="https://intr.cx/blog" target="_blank" rel="noopener">Ramblings of an Interloper</a></div>
-          <div class="rss"><a href="https://intr.cx/blog/rss" target="_blank" rel="noopener">https://intr.cx/blog/rss</a></div>
+          <div class="site"><a href="https://alongtheray.com" target="_blank" rel="noopener">alongtheray.com</a></div>
+          <div class="rss"><a href="https://alongtheray.com/all-the-things-feed.rss" target="_blank" rel="noopener">https://alongtheray.com/all-the-things-feed.rss</a></div>
         </div>
-        <div class="row desc muted">A thoughtful blog advocating for digital minimalism, data sovereignty and self-hosting. Features detailed articles about local-first computing, minimalist software alternatives, web browsers, and maintaining independence from cloud services. Regular insights into privacy-focused computing and practical FOSS solutions.</div>
+        <div class="row desc">A nomadic travel blog documenting life on the road in a tiny camper. Features dispatches from travels, reflections on the mobile lifestyle, and adventures of living as a digital nomad.</div>
 
         <div class="row">
-          <div class="site"><a href="https://getimiskon.xyz" target="_blank" rel="noopener">getimiskon's space</a></div>
-          <div class="rss"><a href="https://getimiskon.xyz/rss.xml" target="_blank" rel="noopener">https://getimiskon.xyz/rss.xml</a></div>
+          <div class="site"><a href="https://www.autisticasfxxk.com" target="_blank" rel="noopener">autisticasfxxk.com</a></div>
+          <div class="rss"><a href="https://www.autisticasfxxk.com/index.xml" target="_blank" rel="noopener">https://www.autisticasfxxk.com/index.xml</a></div>
         </div>
-        <div class="row desc muted">A technical blog covering system administration, XMPP servers, BSD operating systems and web development. Features posts about minimalist software, radio streaming, self-hosting services and running community infrastructure. Written with clear technical depth while maintaining accessibility.</div>
+        <div class="row desc">A blog for autistic punks, rebels, and misfits challenging neuronormativity. Provides a space for neurodivergent voices and perspectives, celebrating authenticity and resistance to neurotypical expectations.</div>
 
         <div class="row">
-          <div class="site"><a href="https://dataswamp.org/~solene/" target="_blank" rel="noopener">Solene's Blog</a></div>
-          <div class="rss"><a href="https://dataswamp.org/~solene/rss.xml" target="_blank" rel="noopener">https://dataswamp.org/~solene/rss.xml</a></div>
+          <div class="site"><a href="https://aworkinglibrary.com" target="_blank" rel="noopener">aworkinglibrary.com</a></div>
+          <div class="rss"><a href="https://aworkinglibrary.com/feed/index.xml" target="_blank" rel="noopener">https://aworkinglibrary.com/feed/index.xml</a></div>
         </div>
-        <div class="row desc muted">A technical blog with deep expertise in Linux, BSD systems, and advanced security configurations like QubesOS. Features detailed guides, hardware reviews, and practical advice for system administrators. Regular posts about virtualization, networking, and modern computing security practices.</div>
+        <div class="row desc">A literary blog by Mandy Brown exploring the intersection of work, reading, and technology. Features thoughtful essays on books, writing, and ideas, with deep dives into literature, philosophy, and the practice of reading as a form of thinking.</div>
 
         <div class="row">
-          <div class="site"><a href="https://blog.ploeh.dk" target="_blank" rel="noopener">ploeh blog</a></div>
-          <div class="rss"><a href="https://blog.ploeh.dk/rss.xml" target="_blank" rel="noopener">https://blog.ploeh.dk/rss.xml</a></div>
+          <div class="site"><a href="https://basicbitch.software" target="_blank" rel="noopener">basicbitch.software</a></div>
+          <div class="rss"><a href="https://basicbitch.software/feed.xml" target="_blank" rel="noopener">https://basicbitch.software/feed.xml</a></div>
         </div>
-        <div class="row desc muted">An expert software development blog focused on functional programming, software architecture, and testing. Features detailed discussions of software design patterns, TDD, monads, and other advanced programming concepts with practical code examples.</div>
+        <div class="row desc">A technical blog focused on Bitcoin, Lightning Network, and cryptocurrency development. Features deep dives into blockchain technology, protocol analysis, and software engineering in the Bitcoin ecosystem.</div>
 
         <div class="row">
-          <div class="site"><a href="https://sizeof.cat" target="_blank" rel="noopener">sizeof(cat)</a></div>
-          <div class="rss"><a href="https://sizeof.cat/atom.xml" target="_blank" rel="noopener">https://sizeof.cat/atom.xml</a></div>
+          <div class="site"><a href="https://bass2nick.com" target="_blank" rel="noopener">bass2nick.com</a></div>
+          <div class="rss"><a href="https://bass2nick.com/rss.xml" target="_blank" rel="noopener">https://bass2nick.com/rss.xml</a></div>
         </div>
-        <div class="row desc muted">A cyberpunk-influenced tech blog covering retro hardware, Linux, privacy, and web development. Features detailed articles about hardware hacking, operating systems, self-hosting, and maintaining digital independence in modern times.</div>
+        <div class="row desc">A personal website by Nick (bass2nick) featuring articles, projects, poems, audio content, music, audiobooks, photos, and various creative works. Described as "You've found Nick's Place. You are welcome here."</div>
 
         <div class="row">
-          <div class="site"><a href="https://confusion.codeberg.page" target="_blank" rel="noopener">Confusion's Blog</a></div>
-          <div class="rss"><a href="https://confusion.codeberg.page/rss.xml" target="_blank" rel="noopener">https://confusion.codeberg.page/rss.xml</a></div>
+          <div class="site"><a href="https://becomesovran.com" target="_blank" rel="noopener">becomesovran.com</a></div>
+          <div class="rss"><a href="https://becomesovran.com/RSS.xml" target="_blank" rel="noopener">https://becomesovran.com/RSS.xml</a></div>
         </div>
-        <div class="row desc muted">A blog featuring insightful analysis of technology, politics and economics. Regular articles examining social structures, liberty, and the impact of technology on society. Written with careful consideration and well-researched arguments.</div>
+        <div class="row desc">A privacy-focused blog advocating for digital sovereignty and data independence. Features writings on alternative software, privacy tools, and resources to help users take control of their data and reduce reliance on large corporations. Available on clearnet, Tor, and I2P.</div>
 
         <div class="row">
-          <div class="site"><a href="https://commodorian.org/" target="_blank" rel="noopener">Diary</a></div>
+          <div class="site"><a href="https://bellasblog.bearblog.dev" target="_blank" rel="noopener">bellasblog.bearblog.dev</a></div>
+          <div class="rss"><a href="https://bellasblog.bearblog.dev/feed/" target="_blank" rel="noopener">https://bellasblog.bearblog.dev/feed/</a></div>
+        </div>
+        <div class="row desc">A personal blog by Isabella featuring notes, lists, and reflections. Describes herself as plurally passionate, an enthusiastic experimenter, existentialist, emerging monotasker, and believer in self-education.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://bemorewithless.com" target="_blank" rel="noopener">bemorewithless.com</a></div>
+          <div class="rss"><a href="https://bemorewithless.com/feed/" target="_blank" rel="noopener">https://bemorewithless.com/feed/</a></div>
+        </div>
+        <div class="row desc">A blog about minimalism and simplifying your life. Offers practical advice, guides, and resources for living with less and focusing on what truly matters.</div>
+
+        <div class="row">
+          <div class="site"><a href="http://ben-evans.com" target="_blank" rel="noopener">ben-evans.com</a></div>
+          <div class="rss"><a href="http://ben-evans.com/benedictevans?format=rss" target="_blank" rel="noopener">http://ben-evans.com/benedictevans?format=rss</a></div>
+        </div>
+        <div class="row desc">Essays by Benedict Evans, a technology industry analyst. Features thoughtful analysis of what matters in tech, stepping back from the noise to understand what's really happening and what it means.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://blog.jjakke.com" target="_blank" rel="noopener">blog.jjakke.com</a></div>
+          <div class="rss"><a href="https://blog.jjakke.com/rss2025.xml" target="_blank" rel="noopener">https://blog.jjakke.com/rss2025.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by Jake featuring thoughts, posts, and reflections on various topics.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://blog.meadowhawk.xyz" target="_blank" rel="noopener">blog.meadowhawk.xyz</a></div>
+          <div class="rss"><a href="https://blog.meadowhawk.xyz/feeds/rss.xml" target="_blank" rel="noopener">https://blog.meadowhawk.xyz/feeds/rss.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by Meadowhawk featuring posts on life, digital life, mental health, and various reflections. Includes sections for ephemera, bookshelf, and guestbook.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://blog.shr4pnel.com" target="_blank" rel="noopener">blog.shr4pnel.com</a></div>
+          <div class="rss"><a href="https://blog.shr4pnel.com/feed.xml" target="_blank" rel="noopener">https://blog.shr4pnel.com/feed.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by shr4pnel featuring posts and updates with an energetic, exclamation-filled style.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://buttondown.com" target="_blank" rel="noopener">buttondown.com</a></div>
+          <div class="rss"><a href="https://buttondown.com/cassidoo/rss" target="_blank" rel="noopener">https://buttondown.com/cassidoo/rss</a></div>
+        </div>
+        <div class="row desc">A newsletter by Cassidy Williams (cassidoo) hosted on Buttondown. Features updates, thoughts, and content from the software engineer and developer.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://carlbarenbrug.com" target="_blank" rel="noopener">carlbarenbrug.com</a></div>
+          <div class="rss"><a href="https://carlbarenbrug.com/feed/rss" target="_blank" rel="noopener">https://carlbarenbrug.com/feed/rss</a></div>
+        </div>
+        <div class="row desc">A blog by Carl Barenbrug focusing on product design and creative direction. Features research, design work, and personal reflections on design and creativity.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://cassidoo.co" target="_blank" rel="noopener">cassidoo.co</a></div>
+          <div class="rss"><a href="https://cassidoo.co/rss.xml" target="_blank" rel="noopener">https://cassidoo.co/rss.xml</a></div>
+        </div>
+        <div class="row desc">A blog by Cassidy Williams, a software engineer in Chicago. Features posts about software development, memes, and tech industry insights.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://catgirlvomit.blog.fc2.com" target="_blank" rel="noopener">catgirlvomit.blog.fc2.com</a></div>
+          <div class="rss"><a href="https://catgirlvomit.blog.fc2.com/?xml" target="_blank" rel="noopener">https://catgirlvomit.blog.fc2.com/?xml</a></div>
+        </div>
+        <div class="row desc">A personal blog journal with a catgirl aesthetic, documenting daily life, technology projects, and college experiences. Features candid emotional reflections and personal entries, with content spanning daily observations, technical projects, and introspective thoughts.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://chimaera.w0.am" target="_blank" rel="noopener">chimaera.w0.am</a></div>
+          <div class="rss"><a href="https://chimaera.w0.am/feed.xml" target="_blank" rel="noopener">https://chimaera.w0.am/feed.xml</a></div>
+        </div>
+        <div class="row desc">A website called "The Chimaera Dimension" featuring writings, videos, links, and misc content. Includes information about the creator's setup using free software like Slackware, XFCE, and various open-source tools.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://commodorian.org" target="_blank" rel="noopener">commodorian.org</a></div>
           <div class="rss"><a href="https://commodorian.org/rss.xml" target="_blank" rel="noopener">https://commodorian.org/rss.xml</a></div>
         </div>
-        <div class="row desc muted">A personal blog covering web development, tech projects, and life updates. Includes detailed discussions of webcomic site optimization, system administration, and personal fitness journey with a focus on practical solutions and honest reflection.</div>
+        <div class="row desc">A personal website and blog at commodorian.org featuring a mix of content including philosophy, software, music, and various interesting things. Describes itself with a lean philosophy approach.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.consoom.soy" target="_blank" rel="noopener">consoom.soy</a></div>
+          <div class="rss"><a href="https://www.consoom.soy/index.xml" target="_blank" rel="noopener">https://www.consoom.soy/index.xml</a></div>
+        </div>
+        <div class="row desc">A blog about consumption culture and product reviews. Features reflections on consumerism, product analysis, and thoughts on modern consumption habits.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.cozynet.org" target="_blank" rel="noopener">cozynet.org</a></div>
+          <div class="rss"><a href="https://www.cozynet.org/feed/feed.xml" target="_blank" rel="noopener">https://www.cozynet.org/feed/feed.xml</a></div>
+        </div>
+        <div class="row desc">The CozyNet blog featuring updates, posts, and community content. Covers general updates, community happenings, and various topics of interest to the CozyNet community.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://danluu.com" target="_blank" rel="noopener">danluu.com</a></div>
+          <div class="rss"><a href="https://danluu.com/atom.xml" target="_blank" rel="noopener">https://danluu.com/atom.xml</a></div>
+        </div>
+        <div class="row desc">A blog by Dan Luu featuring in-depth technical analysis, software engineering insights, and commentary on technology, business, and industry trends. Known for detailed, well-researched posts.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.dannybarreto.com" target="_blank" rel="noopener">dannybarreto.com</a></div>
+          <div class="rss"><a href="https://www.dannybarreto.com/1/feed" target="_blank" rel="noopener">https://www.dannybarreto.com/1/feed</a></div>
+        </div>
+        <div class="row desc">A personal blog by Daniel Barreto, an engineer. Features posts about work, projects, and personal updates, along with resources like Notion templates.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://dorian.substack.com" target="_blank" rel="noopener">dorian.substack.com</a></div>
+          <div class="rss"><a href="https://dorian.substack.com/feed" target="_blank" rel="noopener">https://dorian.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack newsletter by Dorian Taylor cataloging world events and thoughts that inspire more durable projects. A semi-contemporaneous record of ideas and observations.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://essentialthinker.com" target="_blank" rel="noopener">essentialthinker.com</a></div>
+          <div class="rss"><a href="https://essentialthinker.com/feed/" target="_blank" rel="noopener">https://essentialthinker.com/feed/</a></div>
+        </div>
+        <div class="row desc">A blog focused on profound ideas expressed with clarity. Aims to cut through noise to reveal what truly matters, exploring the philosophical core of transformative ideas.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://feedpress.me" target="_blank" rel="noopener">feedpress.me</a></div>
+          <div class="rss"><a href="https://feedpress.me/baldurbjarnason" target="_blank" rel="noopener">https://feedpress.me/baldurbjarnason</a></div>
+        </div>
+        <div class="row desc">A blog by Baldur Bjarnason focusing on web design, technology, and digital product development. Features thoughtful analysis of web technologies, design principles, and the state of the modern web.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://foreverliketh.is" target="_blank" rel="noopener">foreverliketh.is</a></div>
+          <div class="rss"><a href="https://foreverliketh.is/blog/index.xml" target="_blank" rel="noopener">https://foreverliketh.is/blog/index.xml</a></div>
+        </div>
+        <div class="row desc">A digital garden and blog featuring posts, uses page, and various content. Describes itself as being on the "dark web" with a focus on personal expression and non-commercial use.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://forkingmad.blog" target="_blank" rel="noopener">forkingmad.blog</a></div>
+          <div class="rss"><a href="https://forkingmad.blog/feed/" target="_blank" rel="noopener">https://forkingmad.blog/feed/</a></div>
+        </div>
+        <div class="row desc">A personal blog described as "an uncoordinated ramble through life's adventures." Features extra posts and musings on various topics and experiences.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://fs.blog" target="_blank" rel="noopener">fs.blog</a></div>
+          <div class="rss"><a href="https://fs.blog/feed/" target="_blank" rel="noopener">https://fs.blog/feed/</a></div>
+        </div>
+        <div class="row desc">Farnam Street blog focused on improving thinking and decision-making. Features articles on mental models, learning, and wisdom to help readers think better and make better decisions.</div>
 
         <div class="row">
           <div class="site"><a href="https://gabe.rocks" target="_blank" rel="noopener">gabe.rocks</a></div>
           <div class="rss"><a href="https://gabe.rocks/rss" target="_blank" rel="noopener">https://gabe.rocks/rss</a></div>
         </div>
-        <div class="row desc muted">A personal site documenting the author's health journey, tech experiments, and thoughts on digital freedom. Features detailed posts about weight loss progress, self-hosting solutions, and advocacy for RSS and decentralized web technologies.</div>
+        <div class="row desc">A personal blog by Gabe featuring posts and updates.</div>
 
         <div class="row">
-          <div class="site"><a href="https://jahanrashidi.com" target="_blank" rel="noopener">Jahan's stuff</a></div>
-          <div class="rss"><a href="https://jahanrashidi.com/rss/" target="_blank" rel="noopener">https://jahanrashidi.com/rss/</a></div>
-        </div>
-        <div class="row desc muted">A personal blog featuring dream logs, philosophical musings, and artistic photography. Explores themes of identity, consciousness, and creative expression through a mix of introspective writing and visual art.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://maerk.xyz" target="_blank" rel="noopener">maerk.xyz</a></div>
-          <div class="rss"><a href="https://maerk.xyz/index.xml" target="_blank" rel="noopener">https://maerk.xyz/index.xml</a></div>
-        </div>
-        <div class="row desc muted">An actively maintained blog about arcade gaming, retro hardware, and web technology. Features detailed posts about arcade cabinet restoration, gaming culture, and advocacy for personal websites and self-hosting. Written with strong technical knowledge and clear opinions about digital independence.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://basicbitch.software" target="_blank" rel="noopener">Basic Bitch Software</a></div>
-          <div class="rss"><a href="https://basicbitch.software/feed.xml" target="_blank" rel="noopener">https://basicbitch.software/feed.xml</a></div>
-        </div>
-        <div class="row desc muted">A technical blog focused on software basics and fundamentals, written in an accessible style. Covers topics like NixOS, system configuration, and software development with a clear, straightforward approach.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://blog.meadowhawk.xyz/" target="_blank" rel="noopener">Meadowhawk Blog</a></div>
-          <div class="rss"><a href="https://blog.meadowhawk.xyz/feeds/rss.xml" target="_blank" rel="noopener">https://blog.meadowhawk.xyz/feeds/rss.xml</a></div>
-        </div>
-        <div class="row desc muted">A maker/hacker blog documenting projects like Linux setups, 3D printing, electronics, and personal tech adventures. Features posts about hacker conferences, DIY projects, digital life philosophy, and the IndieWeb movement.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://bass2nick.com/" target="_blank" rel="noopener">Nick's Place</a></div>
-          <div class="rss"><a href="https://bass2nick.com/rss.xml" target="_blank" rel="noopener">https://bass2nick.com/rss.xml</a></div>
-        </div>
-        <div class="row desc muted">A multi-faceted personal site featuring original musical compositions, vocal performances, poetry, tech projects, and tutorials. Includes audio recordings, photo restoration work, and detailed guides on topics from guitar modifications to server setup.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://blog.shr4pnel.com/feed.xml" target="_blank" rel="noopener">shr4pnelblog !!</a></div>
-          <div class="rss"><a href="https://blog.shr4pnel.com/feed.xml" target="_blank" rel="noopener">https://blog.shr4pnel.com/feed.xml</a></div>
-        </div>
-        <div class="row desc muted">A technical and cultural blog covering topics from Linux gaming and server management to music reviews and art history. Features detailed guides on GPG/SSH setup, thoughtful essays on digital privacy, and personal reflections on tech and society.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://catgirlvomit.blog.fc2.com/?xml" target="_blank" rel="noopener">(=^‥^=)</a></div>
-          <div class="rss"><a href="https://catgirlvomit.blog.fc2.com/?xml" target="_blank" rel="noopener">https://catgirlvomit.blog.fc2.com/?xml</a></div>
-        </div>
-        <div class="row desc muted">A raw and intimate personal blog that shares candid reflections on mental health, gender identity, disability, and daily struggles. Written in an immediate, diary-style format that captures the author's unfiltered experiences and emotions.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://www.0x19.org/posts/feed.php" target="_blank" rel="noopener">0x19.org rss feed</a></div>
-          <div class="rss"><a href="https://www.0x19.org/posts/feed.php" target="_blank" rel="noopener">https://www.0x19.org/posts/feed.php</a></div>
-        </div>
-        <div class="row desc muted">Technical blog focused on UNIX systems, self-hosting, software minimalism, and open source projects. Features detailed tutorials, guides, and philosophical discussions about computing and privacy.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://aworkinglibrary.com/feed/index.xml" target="_blank" rel="noopener">A Working Library</a></div>
-          <div class="rss"><a href="https://aworkinglibrary.com/feed/index.xml" target="_blank" rel="noopener">https://aworkinglibrary.com/feed/index.xml</a></div>
-        </div>
-        <div class="row desc muted">Thoughtful essays exploring the intersection of work, reading, technology, and creativity. A blend of literary criticism, cultural commentary, and personal reflection with a focus on how we live and work in the digital age.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://aldisruiz.me/feed/" target="_blank" rel="noopener">Aldis Ruiz</a></div>
-          <div class="rss"><a href="https://aldisruiz.me/feed/" target="_blank" rel="noopener">https://aldisruiz.me/feed/</a></div>
-        </div>
-        <div class="row desc muted">A personal site showcasing photography, design, and creative work. Recently launched with plans to share projects and artistic endeavors.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://alongtheray.com/all-the-things-feed.rss" target="_blank" rel="noopener">Along the Ray</a></div>
-          <div class="rss"><a href="https://alongtheray.com/all-the-things-feed.rss" target="_blank" rel="noopener">https://alongtheray.com/all-the-things-feed.rss</a></div>
-        </div>
-        <div class="row desc muted">A travel and personal journal documenting life on the road, camping adventures, and a journey toward analog creativity. Features photography, reflections on nature, and explorations of minimalist living.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://www.autisticasfxxk.com/index.xml" target="_blank" rel="noopener">Autistic As Fxxk</a></div>
-          <div class="rss"><a href="https://www.autisticasfxxk.com/index.xml" target="_blank" rel="noopener">https://www.autisticasfxxk.com/index.xml</a></div>
-        </div>
-        <div class="row desc muted">A personal blog chronicling the author's experiences as an Autistic person in Singapore, discussing autism advocacy, punk music, self-discovery, and challenging societal norms around neurodiversity.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://lukesmith.xyz" target="_blank" rel="noopener">Luke Smith's Website</a></div>
-          <div class="rss"><a href="https://lukesmith.xyz/index.xml" target="_blank" rel="noopener">https://lukesmith.xyz/index.xml</a></div>
-        </div>
-        <div class="row desc muted">A technical blog with deep expertise in Linux, computing, privacy and technology ethics. Features detailed articles about software freedom, system administration, language learning and independent computing. Regular posts analyzing tech trends and advocating for digital sovereignty.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://www.s-config.com" target="_blank" rel="noopener">S-Config</a></div>
-          <div class="rss"><a href="https://www.s-config.com/feed/" target="_blank" rel="noopener">https://www.s-config.com/feed/</a></div>
-        </div>
-        <div class="row desc muted">A hardware hacking and tech blog focused on practical projects like thermal printers, retro PCs, and hardware modifications. Features detailed guides on repairing and modifying electronics, setting up alternative networks, and exploring vintage computing. Regular updates about hands-on tech adventures.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://pinopticon.net/" target="_blank" rel="noopener">Pinopticon</a></div>
-          <div class="rss"><a href="https://pinopticon.net/rss.xml" target="_blank" rel="noopener">https://pinopticon.net/rss.xml</a></div>
-        </div>
-        <div class="row desc muted">A technical blog focused on web development, performance optimization and sustainability. Features detailed articles about web accessibility, minimizing carbon footprint, and creating fast, efficient websites. Regular insights into practical front-end development and environmental impact considerations.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://feedpress.me/baldurbjarnason" target="_blank" rel="noopener">Baldur Bjarnason's Notes on the Web</a></div>
-          <div class="rss"><a href="https://feedpress.me/baldurbjarnason" target="_blank" rel="noopener">https://feedpress.me/baldurbjarnason</a></div>
-        </div>
-        <div class="row desc muted">Technology critic and author focusing on the societal impact of software, AI, and digital media. Known for critical analysis of tech industry trends and the book "The Intelligence Illusion."</div>
-
-        <div class="row">
-          <div class="site"><a href="https://becomesovran.com/RSS.xml" target="_blank" rel="noopener">Become Sovran</a></div>
-          <div class="rss"><a href="https://becomesovran.com/RSS.xml" target="_blank" rel="noopener">https://becomesovran.com/RSS.xml</a></div>
-        </div>
-        <div class="row desc muted">A blog focused on digital sovereignty, FOSS (Free and Open Source Software), Bitcoin, and self-hosting, with guides and discussions about privacy and personal data control.</div>
-
-        <div class="row">
-          <div class="site"><a href="https://gapandfriends.neocities.org/blog/feed.rss" target="_blank" rel="noopener">Gap and Friends</a></div>
+          <div class="site"><a href="https://gapandfriends.neocities.org" target="_blank" rel="noopener">gapandfriends.neocities.org</a></div>
           <div class="rss"><a href="https://gapandfriends.neocities.org/blog/feed.rss" target="_blank" rel="noopener">https://gapandfriends.neocities.org/blog/feed.rss</a></div>
         </div>
-        <div class="row desc muted">A personal blog featuring thoughtful essays on society, human nature, and critical analysis of modern systems, written in a casual but insightful style.</div>
+        <div class="row desc">A personal blog by gap hosted on Neocities. Features a simple, JavaScript-free design with blog posts and personal content.</div>
 
         <div class="row">
           <div class="site"><a href="https://gau7ilu.xyz" target="_blank" rel="noopener">gau7ilu.xyz</a></div>
           <div class="rss"><a href="https://gau7ilu.xyz/atom.xml" target="_blank" rel="noopener">https://gau7ilu.xyz/atom.xml</a></div>
         </div>
-        <div class="row desc muted">A technical and creative blog exploring topics like decentralized web technologies, webring implementations, and media analysis. Features thoughtful articles about web standards, manga reviews, and digital culture.</div>
+        <div class="row desc">A personal website by Gau7ilu featuring writings and projects. Describes writings as sometimes spontaneous urges to write, and other times heated arguments that don't fit in tweets or YouTube comments. Projects include work-in-progress items.</div>
 
         <div class="row">
-          <div class="site"><a href="https://ig.emnace.org" target="_blank" rel="noopener">Ian Emnace</a></div>
+          <div class="site"><a href="https://getimiskon.xyz" target="_blank" rel="noopener">getimiskon.xyz</a></div>
+          <div class="rss"><a href="https://getimiskon.xyz/rss.xml" target="_blank" rel="noopener">https://getimiskon.xyz/rss.xml</a></div>
+        </div>
+        <div class="row desc">A personal website by gettie (getimiskon) featuring posts, projects, and contact information. Features a JavaScript-free design with a minimalist aesthetic.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://herman.bearblog.dev" target="_blank" rel="noopener">herman.bearblog.dev</a></div>
+          <div class="rss"><a href="https://herman.bearblog.dev/feed/" target="_blank" rel="noopener">https://herman.bearblog.dev/feed/</a></div>
+        </div>
+        <div class="row desc">A personal blog by Herman Martinus featuring writing, projects, and updates. Describes himself as someone who writes words, rides bikes, climbs mountains, and makes things.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.idelides.xyz" target="_blank" rel="noopener">idelides.xyz</a></div>
+          <div class="rss"><a href="https://www.idelides.xyz/rss/" target="_blank" rel="noopener">https://www.idelides.xyz/rss/</a></div>
+        </div>
+        <div class="row desc">A website featuring webcomics by Idelides. Includes comics, guestbook, and webring connections, with a poetic and artistic aesthetic.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://ig.emnace.org" target="_blank" rel="noopener">ig.emnace.org</a></div>
           <div class="rss"><a href="https://ig.emnace.org/feed.xml" target="_blank" rel="noopener">https://ig.emnace.org/feed.xml</a></div>
         </div>
-        <div class="row desc muted">A software development blog with detailed articles about Vim configuration, command-line tools, and web development fundamentals. Emphasizes elegant simplicity in both technical writing and web design.</div>
+        <div class="row desc">A blog by Ian Emnace featuring thoughts on software development and theory. Includes articles on programming, tools like Vim, web design philosophy, and technical insights.</div>
 
         <div class="row">
-          <div class="site"><a href="https://landchad.net" target="_blank" rel="noopener">LandChad.net</a></div>
+          <div class="site"><a href="https://infrablog.lain.la" target="_blank" rel="noopener">infrablog.lain.la</a></div>
           <div class="rss"><a href="https://infrablog.lain.la/rss.xml" target="_blank" rel="noopener">https://infrablog.lain.la/rss.xml</a></div>
         </div>
-        <div class="row desc muted">A deep technical blog about infrastructure and systems engineering, focusing on self-hosted services, network architecture, and infrastructure design. Features detailed articles about server configurations, networking challenges, and maintaining reliable distributed systems.</div>
+        <div class="row desc">An infrastructure blog documenting how the Lain.La infrastructure was built. Features technical posts about server setup, infrastructure decisions, and the "series of tubes" that make up the site.</div>
 
         <div class="row">
-          <div class="site"><a href="https://www.karl.berlin" target="_blank" rel="noopener">Karl Bartel's Website</a></div>
+          <div class="site"><a href="https://interconnected.org" target="_blank" rel="noopener">interconnected.org</a></div>
+          <div class="rss"><a href="https://interconnected.org/home/feed" target="_blank" rel="noopener">https://interconnected.org/home/feed</a></div>
+        </div>
+        <div class="row desc">A blog by Matt Webb featuring thoughts on technology, design, and interconnected systems. Includes posts on various topics related to technology and society.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://intr.cx" target="_blank" rel="noopener">intr.cx</a></div>
+          <div class="rss"><a href="https://intr.cx/blog/rss" target="_blank" rel="noopener">https://intr.cx/blog/rss</a></div>
+        </div>
+        <div class="row desc">A blog featuring ramblings and thoughts from an interloper. Personal reflections and musings on various topics.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://jahanrashidi.com" target="_blank" rel="noopener">jahanrashidi.com</a></div>
+          <div class="rss"><a href="https://jahanrashidi.com/rss/" target="_blank" rel="noopener">https://jahanrashidi.com/rss/</a></div>
+        </div>
+        <div class="row desc">A personal website and blog by Jahan featuring posts and updates.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://jeffwozer.com" target="_blank" rel="noopener">jeffwozer.com</a></div>
+          <div class="rss"><a href="https://jeffwozer.com/feed/" target="_blank" rel="noopener">https://jeffwozer.com/feed/</a></div>
+        </div>
+        <div class="row desc">A blog by Jeff Wozer, a corporate comedian and keynote speaker from Colorado. Focuses on digital balance, unplugging from technology, and managing digital distraction in modern life.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://josephhamrick.substack.com" target="_blank" rel="noopener">josephhamrick.substack.com</a></div>
+          <div class="rss"><a href="https://josephhamrick.substack.com/feed" target="_blank" rel="noopener">https://josephhamrick.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A weekly Substack column by Joseph Hamrick featuring curated thoughts, things read, places visited, memories, and experiences worth considering. A collection of reflections and observations.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://journal.miso.town" target="_blank" rel="noopener">journal.miso.town</a></div>
+          <div class="rss"><a href="https://journal.miso.town/atom?url=https%3A%2F%2Fdataswamp.org%2F~lich%2Fnow.html" target="_blank" rel="noopener">https://journal.miso.town/atom?url=https%3A%2F%2Fdataswamp.org%2F~lich%2Fnow.html</a></div>
+        </div>
+        <div class="row desc">An HTML Journal website featuring tools and resources for creating journal.html pages. Focuses on simple HTML-based journaling and blogging formats.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://juraj.bednar.io" target="_blank" rel="noopener">juraj.bednar.io</a></div>
+          <div class="rss"><a href="https://juraj.bednar.io/en/feed/" target="_blank" rel="noopener">https://juraj.bednar.io/en/feed/</a></div>
+        </div>
+        <div class="row desc">A blog by Juraj Bednar featuring ramblings on life, cryptocurrency, books, courses, and projects. Includes content in Slovak and English about Bitcoin, Lightning Network, and personal development.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.karl.berlin" target="_blank" rel="noopener">karl.berlin</a></div>
           <div class="rss"><a href="https://www.karl.berlin/atom.xml" target="_blank" rel="noopener">https://www.karl.berlin/atom.xml</a></div>
         </div>
-        <div class="row desc muted">A thoughtful programming blog focusing on simplicity and minimalism in software development. Features in-depth articles about C programming, markdown parsers, static site generation, and exploring alternative programming tools like Tcl. Regular insights into practical software design and development approaches.</div>
+        <div class="row desc">A website by Karl Bartel, a software developer in Berlin, Germany. Features projects and posts about free software, open data, and keeping things simple.</div>
 
         <div class="row">
-          <div class="site"><a href="https://landchad.net" target="_blank" rel="noopener">LandChad.net</a></div>        <div class="row">
+          <div class="site"><a href="https://kassy.neocities.org" target="_blank" rel="noopener">kassy.neocities.org</a></div>
+          <div class="rss"><a href="https://kassy.neocities.org/miscfeed.xml" target="_blank" rel="noopener">https://kassy.neocities.org/miscfeed.xml</a></div>
+        </div>
+        <div class="row desc">A personal website by Kassy hosted on Neocities, featuring misc posts, photos, notes, and webring connections. Includes reflections on social media and various personal content.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://kirillov.neocities.org" target="_blank" rel="noopener">kirillov.neocities.org</a></div>
+          <div class="rss"><a href="https://kirillov.neocities.org/feed.xml" target="_blank" rel="noopener">https://kirillov.neocities.org/feed.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by Kirillov hosted on Neocities, described as "a compendium of bleak thoughts from a bleak man." Features musings and reflections on various topics.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://landchad.net" target="_blank" rel="noopener">landchad.net</a></div>
+          <div class="rss"><a href="https://landchad.net/index.xml" target="_blank" rel="noopener">https://landchad.net/index.xml</a></div>
+        </div>
+        <div class="row desc">A tutorial site dedicated to helping people become "Internet Landlords" by learning to set up their own websites, email servers, chat servers, and other self-hosted services. Aims to show that starting a website can be done in an afternoon for pocket change.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://linesandlabors.substack.com" target="_blank" rel="noopener">linesandlabors.substack.com</a></div>
+          <div class="rss"><a href="https://linesandlabors.substack.com/feed" target="_blank" rel="noopener">https://linesandlabors.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A personal Substack blog by Shreeda Segan featuring posts and reflections on various topics.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://livesensibly.substack.com" target="_blank" rel="noopener">livesensibly.substack.com</a></div>
+          <div class="rss"><a href="https://livesensibly.substack.com/feed" target="_blank" rel="noopener">https://livesensibly.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack blog by Maaike Brinkhof advocating for sensible living in a world of extremes. Features musings on what it means to live sensibly and how to be a good human.</div>
+
+        <div class="row">
           <div class="site"><a href="https://localghost.dev" target="_blank" rel="noopener">localghost.dev</a></div>
           <div class="rss"><a href="https://localghost.dev/feed.xml" target="_blank" rel="noopener">https://localghost.dev/feed.xml</a></div>
         </div>
-        <div class="row desc muted">A thoughtful tech blog covering web development, accessibility, personal websites, and digital creativity. Features reflections on conference speaking, coding projects, and the importance of maintaining a human touch in web development.</div>
+        <div class="row desc">A website by Sophie (localghost) featuring blog posts about tech, mental health, and things she loves. Builds fun things with HTML, CSS, and JavaScript, and gives conference talks. Features multiple theme options.</div>
 
         <div class="row">
-          <div class="site"><a href="https://jakesthoughts.xyz" target="_blank" rel="noopener">Jake's Thoughts</a></div>
-          <div class="rss"><a href="https://jakesthoughts.xyz/rss.xml" target="_blank" rel="noopener">https://jakesthoughts.xyz/rss.xml</a></div>
+          <div class="site"><a href="https://lukesmith.xyz" target="_blank" rel="noopener">lukesmith.xyz</a></div>
+          <div class="rss"><a href="https://lukesmith.xyz/index.xml" target="_blank" rel="noopener">https://lukesmith.xyz/index.xml</a></div>
         </div>
-        <div class="row desc muted">A technical blog covering Linux systems, privacy tools, self-hosting and system administration. Features detailed guides on topics like firewalls, SSH configuration, DNS setup, and web server deployment. Written with clear technical depth and hands-on experience.</div>
+        <div class="row desc">A personal website and blog by Luke Smith featuring posts on Linux, free software, privacy, and various technical topics. Known for advocating simplicity and self-hosting.</div>
 
         <div class="row">
-          <div class="site"><a href="https://blog.cassidoo.co" target="_blank" rel="noopener">Cassidy Williams</a></div>
-          <div class="rss"><a href="https://blog.cassidoo.co/feed.xml" target="_blank" rel="noopener">https://blog.cassidoo.co/feed.xml</a></div>
+          <div class="site"><a href="https://www.maaikebrinkhof.nl" target="_blank" rel="noopener">maaikebrinkhof.nl</a></div>
+          <div class="rss"><a href="https://www.maaikebrinkhof.nl/tag/it/rss/" target="_blank" rel="noopener">https://www.maaikebrinkhof.nl/tag/it/rss/</a></div>
         </div>
-        <div class="row desc muted">Software engineer and developer advocate sharing technical posts, career advice, and personal musings. Regular content about web development, tech industry insights, and creative coding projects.</div>
+        <div class="row desc">A blog by Maaike Brinkhof focusing on IT topics and life reflections. Features posts about technology, quality, engineering, and personal experiences.</div>
 
         <div class="row">
-          <div class="site"><a href="https://css-irl.info" target="_blank" rel="noopener">CSS { In Real Life }</a></div>
-          <div class="rss"><a href="https://css-irl.info/rss.xml" target="_blank" rel="noopener">https://css-irl.info/rss.xml</a></div>
+          <div class="site"><a href="https://www.maaikebrinkhof.nl" target="_blank" rel="noopener">maaikebrinkhof.nl</a></div>
+          <div class="rss"><a href="https://www.maaikebrinkhof.nl/tag/life/rss/" target="_blank" rel="noopener">https://www.maaikebrinkhof.nl/tag/life/rss/</a></div>
         </div>
-        <div class="row desc muted">A blog focused on real-world CSS and front-end development techniques. Features practical tutorials, deep dives into CSS features, and explorations of modern web development practices.</div>
+        <div class="row desc">A blog by Maaike Brinkhof focusing on life topics and personal reflections. Features posts about quality, experiences, and various aspects of daily life.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://madattheinternet.substack.com" target="_blank" rel="noopener">madattheinternet.substack.com</a></div>
+          <div class="rss"><a href="https://madattheinternet.substack.com/feed" target="_blank" rel="noopener">https://madattheinternet.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack blog by Joshua Moon featuring commentary and thoughts on internet culture, technology, and various topics. The title suggests a critical perspective on modern internet issues.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://maerk.xyz" target="_blank" rel="noopener">maerk.xyz</a></div>
+          <div class="rss"><a href="https://maerk.xyz/index.xml" target="_blank" rel="noopener">https://maerk.xyz/index.xml</a></div>
+        </div>
+        <div class="row desc">A website by Mark featuring blog posts about Sega arcade machines, video games, and various thoughts. Includes gallery, reviews, links, high scores, rankings, and arcade machine logs.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.mehulkar.com" target="_blank" rel="noopener">mehulkar.com</a></div>
+          <div class="rss"><a href="https://www.mehulkar.com/feed.xml" target="_blank" rel="noopener">https://www.mehulkar.com/feed.xml</a></div>
+        </div>
+        <div class="row desc">A blog by Mehul Kar, a software engineer at Vercel (formerly at Apple). Features posts about software engineering, technology, and professional experiences.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://navyjoecomics.neocities.org" target="_blank" rel="noopener">navyjoecomics.neocities.org</a></div>
+          <div class="rss"><a href="https://navyjoecomics.neocities.org/rss.xml" target="_blank" rel="noopener">https://navyjoecomics.neocities.org/rss.xml</a></div>
+        </div>
+        <div class="row desc">A website by Navy Joe featuring comics and stories. Hosted on Neocities, showcasing original comic art and written narratives.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://news.nononsenseapps.com" target="_blank" rel="noopener">news.nononsenseapps.com</a></div>
+          <div class="rss"><a href="https://news.nononsenseapps.com/index.atom" target="_blank" rel="noopener">https://news.nononsenseapps.com/index.atom</a></div>
+        </div>
+        <div class="row desc">News and updates about Feeder, an RSS Reader app for Android. Features release notes, bug fixes, new features, and translation updates for the app.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://nwnn.thecaptain.dev" target="_blank" rel="noopener">nwnn.thecaptain.dev</a></div>
+          <div class="rss"><a href="https://nwnn.thecaptain.dev/feed.xml" target="_blank" rel="noopener">https://nwnn.thecaptain.dev/feed.xml</a></div>
+        </div>
+        <div class="row desc">A news aggregation feed featuring curated links to news articles, tech updates, and various online content. Appears to be a filtered news network.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://oldcoinbad.com" target="_blank" rel="noopener">oldcoinbad.com</a></div>
+          <div class="rss"><a href="https://oldcoinbad.com/feed" target="_blank" rel="noopener">https://oldcoinbad.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack newsletter by jez featuring "assorted Extremely Online ramblings." The title suggests commentary on cryptocurrency and online culture, with over 3,000 subscribers.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://orizuru.neocities.org" target="_blank" rel="noopener">orizuru.neocities.org</a></div>
+          <div class="rss"><a href="https://orizuru.neocities.org/atom.xml" target="_blank" rel="noopener">https://orizuru.neocities.org/atom.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by orizuru hosted on Neocities, featuring blog posts and content with a minimalist design.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://osteophage.dreamwidth.org" target="_blank" rel="noopener">osteophage.dreamwidth.org</a></div>
+          <div class="rss"><a href="https://osteophage.dreamwidth.org/data/rss" target="_blank" rel="noopener">https://osteophage.dreamwidth.org/data/rss</a></div>
+        </div>
+        <div class="row desc">A Dreamwidth blog by Coyote featuring media analysis and cultural commentary. Includes thoughtful examinations of films and media through various analytical lenses.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://pimoore.ca" target="_blank" rel="noopener">pimoore.ca</a></div>
+          <div class="rss"><a href="https://pimoore.ca/posts_feed" target="_blank" rel="noopener">https://pimoore.ca/posts_feed</a></div>
+        </div>
+        <div class="row desc">A blog by P.I. Moore described as "a syzygy of coffee and assorted geekery." Features posts combining coffee culture with geeky topics and interests.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://pinopticon.net" target="_blank" rel="noopener">pinopticon.net</a></div>
+          <div class="rss"><a href="https://pinopticon.net/rss.xml" target="_blank" rel="noopener">https://pinopticon.net/rss.xml</a></div>
+        </div>
+        <div class="row desc">A website by Bez featuring blog posts, library content, photography, and illustration work. Includes professional services and portfolio content.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://reginainthewild.substack.com" target="_blank" rel="noopener">reginainthewild.substack.com</a></div>
+          <div class="rss"><a href="https://reginainthewild.substack.com/feed" target="_blank" rel="noopener">https://reginainthewild.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack newsletter by Regina featuring reflections on travel, mindfulness, love, and life. A relatively new publication launched a few months ago.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://romanzipp.com" target="_blank" rel="noopener">romanzipp.com</a></div>
+          <div class="rss"><a href="https://romanzipp.com/rss" target="_blank" rel="noopener">https://romanzipp.com/rss</a></div>
+        </div>
+        <div class="row desc">A website by Roman Zipp, a software engineer and photographer. Features blog posts, photography portfolio, and content combining technical and creative perspectives.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://rscottjones.com" target="_blank" rel="noopener">rscottjones.com</a></div>
+          <div class="rss"><a href="https://rscottjones.com/feed/" target="_blank" rel="noopener">https://rscottjones.com/feed/</a></div>
+        </div>
+        <div class="row desc">A personal website by Scott (rscottjones) featuring blog posts, about page, interests, appearances, and uses page. Includes information about meeting up and personal updates.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://rsjon.es" target="_blank" rel="noopener">rsjon.es</a></div>
+          <div class="rss"><a href="https://rsjon.es/feed.xml" target="_blank" rel="noopener">https://rsjon.es/feed.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by rscottjones featuring coffeeneuring, photos, longer posts, random thoughts, and various updates. Active on micro.blog with over 1000 posts, focusing on personal website ownership and indie web principles.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://www.s-config.com" target="_blank" rel="noopener">s-config.com</a></div>
+          <div class="rss"><a href="https://www.s-config.com/feed/" target="_blank" rel="noopener">https://www.s-config.com/feed/</a></div>
+        </div>
+        <div class="row desc">A website by S-Config, an artist, writer, and blogger. Features artwork, music, sketches, stories, blog posts, guides, and various creative content. Described as "A blog of the lost."</div>
+
+        <div class="row">
+          <div class="site"><a href="https://sam.pavot.ca" target="_blank" rel="noopener">sam.pavot.ca</a></div>
+          <div class="rss"><a href="https://sam.pavot.ca/blog/rss.xml" target="_blank" rel="noopener">https://sam.pavot.ca/blog/rss.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog by Sam Pavot featuring posts and updates. Includes contact information and presence on various communication platforms including XMPP, Matrix, and the fediverse.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://scriptorium.eu.org" target="_blank" rel="noopener">scriptorium.eu.org</a></div>
+          <div class="rss"><a href="https://scriptorium.eu.org/index.xml" target="_blank" rel="noopener">https://scriptorium.eu.org/index.xml</a></div>
+        </div>
+        <div class="row desc">A library website called Scriptorium featuring content and resources. Appears to be a collection or archive of materials.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://shreeda.substack.com" target="_blank" rel="noopener">shreeda.substack.com</a></div>
+          <div class="rss"><a href="https://shreeda.substack.com/feed" target="_blank" rel="noopener">https://shreeda.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack newsletter by Shreeda Segan called "thesis building" with the tagline "Refactoring Until You Make It." Features posts on various topics, launched 6 years ago.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://sizeof.life" target="_blank" rel="noopener">sizeof.life</a></div>
+          <div class="rss"><a href="https://sizeof.life/index.xml" target="_blank" rel="noopener">https://sizeof.life/index.xml</a></div>
+        </div>
+        <div class="row desc">A blog featuring philosophical reflections, quotes, and short posts on life, society, and human nature. Includes thoughtful commentary on various topics with a minimalist aesthetic.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://skumsoft.ltd" target="_blank" rel="noopener">skumsoft.ltd</a></div>
+          <div class="rss"><a href="https://skumsoft.ltd/slimenet/slimenet.rss" target="_blank" rel="noopener">https://skumsoft.ltd/slimenet/slimenet.rss</a></div>
+        </div>
+        <div class="row desc">A website for SKUMSOFT network featuring IRC channel information and network resources. Includes community connections and technical content.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://slushbin.net" target="_blank" rel="noopener">slushbin.net</a></div>
+          <div class="rss"><a href="https://slushbin.net/feed.rss" target="_blank" rel="noopener">https://slushbin.net/feed.rss</a></div>
+        </div>
+        <div class="row desc">A personal website called Slushbin featuring blog posts, art, pictures, guestbook, and webring connections. Described as "a site to host whatever I feel like hosting."</div>
+
+        <div class="row">
+          <div class="site"><a href="https://starbreaker.org" target="_blank" rel="noopener">starbreaker.org</a></div>
+          <div class="rss"><a href="https://starbreaker.org/follow/everything.xml" target="_blank" rel="noopener">https://starbreaker.org/follow/everything.xml</a></div>
+        </div>
+        <div class="row desc">A website by Matthew Cambion featuring "rock operatic science fantasy (and more)." Includes creative works, stories, and content combining music, science fiction, and fantasy elements.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://testingsoftwaretimes.blogspot.com" target="_blank" rel="noopener">testingsoftwaretimes.blogspot.com</a></div>
+          <div class="rss"><a href="https://testingsoftwaretimes.blogspot.com/feeds/posts/default?alt=rss" target="_blank" rel="noopener">https://testingsoftwaretimes.blogspot.com/feeds/posts/default?alt=rss</a></div>
+        </div>
+        <div class="row desc">A blog focused on software testing, quality assurance, and software development practices. Features posts about testing frameworks, methodologies, and industry insights.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://thecaptain.dev" target="_blank" rel="noopener">thecaptain.dev</a></div>
+          <div class="rss"><a href="https://thecaptain.dev/rss.xml" target="_blank" rel="noopener">https://thecaptain.dev/rss.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog and website by The Captain featuring posts on technology, privacy, digital sovereignty, and personal reflections. Advocates for the open web and moving away from social media silos.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://thechipletter.substack.com" target="_blank" rel="noopener">thechipletter.substack.com</a></div>
+          <div class="rss"><a href="https://thechipletter.substack.com/feed" target="_blank" rel="noopener">https://thechipletter.substack.com/feed</a></div>
+        </div>
+        <div class="row desc">A Substack newsletter by Babbage focused on computer history and architecture, particularly semiconductor and chip history. Features in-depth analysis of computer hardware and industry history.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://thoughts.melonking.net" target="_blank" rel="noopener">thoughts.melonking.net</a></div>
+          <div class="rss"><a href="https://thoughts.melonking.net/rss/" target="_blank" rel="noopener">https://thoughts.melonking.net/rss/</a></div>
+        </div>
+        <div class="row desc">A personal blog by Melon featuring thoughts, diary entries, guidebooks, recipes, and various musings. Described as "Uh oh Melon's been thinking."</div>
+
+        <div class="row">
+          <div class="site"><a href="https://thu-le.com" target="_blank" rel="noopener">thu-le.com</a></div>
+          <div class="rss"><a href="https://thu-le.com/feed.xml" target="_blank" rel="noopener">https://thu-le.com/feed.xml</a></div>
+        </div>
+        <div class="row desc">A blog by Thu Le, a product designer, tinkerer, and writer. Features posts on design, tools, productivity, running, personal development, and various interests.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://torpus.info" target="_blank" rel="noopener">torpus.info</a></div>
+          <div class="rss"><a href="https://torpus.info/index.xml" target="_blank" rel="noopener">https://torpus.info/index.xml</a></div>
+        </div>
+        <div class="row desc">A personal blog called "The Bunker" by Torpus, featuring ramblings and thoughts. Describes itself as a loner's space for sharing thoughts and reflections.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://treadingmyownpath.com" target="_blank" rel="noopener">treadingmyownpath.com</a></div>
+          <div class="rss"><a href="https://treadingmyownpath.com/feed" target="_blank" rel="noopener">https://treadingmyownpath.com/feed</a></div>
+        </div>
+        <div class="row desc">A blog focused on sustainable living, minimalism, zero waste, and plastic-free living. Features resources, recipes, tips, and guidance for living with less waste and less stuff.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://upgradedragon.com" target="_blank" rel="noopener">upgradedragon.com</a></div>
+          <div class="rss"><a href="https://upgradedragon.com/feed/" target="_blank" rel="noopener">https://upgradedragon.com/feed/</a></div>
+        </div>
+        <div class="row desc">A website focused on self-improvement, productivity, and skill development. Features content on books, motivation, online business, productivity, science, technology, history, and personal development.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://vendell.online" target="_blank" rel="noopener">vendell.online</a></div>
+          <div class="rss"><a href="https://vendell.online/blog/feed.xml" target="_blank" rel="noopener">https://vendell.online/blog/feed.xml</a></div>
+        </div>
+        <div class="row desc">A personal website by Vendell featuring photography, homelab content, blog posts, and webring connections. Currently working on archiving old electronics magazines.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://wiredspace.de" target="_blank" rel="noopener">wiredspace.de</a></div>
+          <div class="rss"><a href="https://wiredspace.de/index.xml" target="_blank" rel="noopener">https://wiredspace.de/index.xml</a></div>
+        </div>
+        <div class="row desc">A blog by witcher on wiredspace.de featuring posts about self-hosting, homeservers, privacy, technology choices, and leaving centralized platforms. Includes microblog and longer-form posts on technical topics.</div>
+
+        <div class="row">
+          <div class="site"><a href="https://xn--z7x.xn--6frz82g" target="_blank" rel="noopener">xn--z7x.xn--6frz82g</a></div>
+          <div class="rss"><a href="https://xn--z7x.xn--6frz82g/blog/rss/" target="_blank" rel="noopener">https://xn--z7x.xn--6frz82g/blog/rss/</a></div>
+        </div>
+        <div class="row desc">A personal blog by ck with a terminal/command-line aesthetic. Features blog posts, links, and webring connections with a minimalist design.</div>
 
       </div>
 
