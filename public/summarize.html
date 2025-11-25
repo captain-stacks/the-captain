@@ -18,11 +18,7 @@
 </head>
 <body>
   <div class="container">
-    <div id="apiKeyContainer" style="display: none;">
-      <input type="password" id="apiKey" placeholder="OpenAI API Key (stored in localStorage)" />
-      <button type="button" id="hideApiKey" style="width: auto; margin-left: 8px; padding: 10px 20px;">Hide</button>
-    </div>
-    <button type="button" id="showApiKey" style="display: none; width: auto; margin-bottom: 8px; padding: 10px 20px;">Change API Key</button>
+    <input type="password" id="apiKey" placeholder="OpenAI API Key (stored in localStorage)" style="display: none;" />
     <input id="articleUrl" placeholder="https://example.com/article" />
     <pre id="result">(waiting)</pre>
   </div>
@@ -66,36 +62,16 @@ async function callOpenAI({apiKey, model, systemPrompt, userContent, maxTokens})
 
 // Initialize API key from localStorage
 const apiKeyInput = document.getElementById('apiKey');
-const apiKeyContainer = document.getElementById('apiKeyContainer');
-const showApiKeyBtn = document.getElementById('showApiKey');
-const hideApiKeyBtn = document.getElementById('hideApiKey');
 const storedKey = localStorage.getItem('openai_api_key');
 
 if (storedKey) {
   apiKeyInput.value = storedKey;
   // Hide the input if key is already stored
-  apiKeyContainer.style.display = 'none';
-  showApiKeyBtn.style.display = 'block';
+  apiKeyInput.style.display = 'none';
 } else {
   // Show the input if no key is stored
-  apiKeyContainer.style.display = 'flex';
-  apiKeyContainer.style.alignItems = 'center';
-  showApiKeyBtn.style.display = 'none';
+  apiKeyInput.style.display = 'block';
 }
-
-// Show API key input when "Change API Key" is clicked
-showApiKeyBtn.addEventListener('click', () => {
-  apiKeyContainer.style.display = 'flex';
-  apiKeyContainer.style.alignItems = 'center';
-  showApiKeyBtn.style.display = 'none';
-  apiKeyInput.focus();
-});
-
-// Hide API key input when "Hide" is clicked
-hideApiKeyBtn.addEventListener('click', () => {
-  apiKeyContainer.style.display = 'none';
-  showApiKeyBtn.style.display = 'block';
-});
 
 // Save API key to localStorage when it changes (debounced)
 let saveTimeout;
@@ -107,8 +83,7 @@ apiKeyInput.addEventListener('input', (e) => {
       localStorage.setItem('openai_api_key', key);
       // Auto-hide after saving if key is valid
       if (key.length > 10) {
-        apiKeyContainer.style.display = 'none';
-        showApiKeyBtn.style.display = 'block';
+        apiKeyInput.style.display = 'none';
       }
     } else {
       localStorage.removeItem('openai_api_key');
