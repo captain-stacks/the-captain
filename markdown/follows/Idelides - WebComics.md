@@ -3,5 +3,4 @@ html: https://www.idelides.xyz
 rss: https://www.idelides.xyz/rss/
 share: true
 ---
-
-description: A website featuring webcomics by Idelides. Includes comics, guestbook, and webring connections, with a poetic and artistic aesthetic.
+A website featuring webcomics by Idelides. Includes comics, guestbook, and webring connections, with a poetic and artistic aesthetic.

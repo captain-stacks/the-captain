@@ -5,5 +5,4 @@ share: false
 mobile only:
 PC only:
 ---
-
-description: A Substack blog by Kenneth B. exploring the journey of becoming Orthodox Christian. Features personal reflections, theological discussions, and writings on faith and spirituality.
+A Substack blog by Kenneth B. exploring the journey of becoming Orthodox Christian. Features personal reflections, theological discussions, and writings on faith and spirituality.

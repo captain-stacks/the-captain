@@ -1,0 +1,6 @@
+---
+html: https://journal.james-zhan.com/
+rss: https://journal.james-zhan.com/feed/
+share: false
+---
+James Zhan’s personal blog where he shares opinion pieces, thoughts and other stuff he finds interesting.

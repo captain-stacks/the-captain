@@ -3,5 +3,4 @@ html: https://infrablog.lain.la
 rss: https://infrablog.lain.la/rss.xml
 share: true
 ---
-
-description: An infrastructure blog documenting how the Lain.La infrastructure was built. Features technical posts about server setup, infrastructure decisions, and the "series of tubes" that make up the site.
+An infrastructure blog documenting how the Lain.La infrastructure was built. Features technical posts about server setup, infrastructure decisions, and the "series of tubes" that make up the site.

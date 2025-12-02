@@ -3,5 +3,4 @@ html: https://news.nononsenseapps.com
 rss: https://news.nononsenseapps.com/index.atom
 share: true
 ---
-
-description: News and updates about Feeder, an RSS Reader app for Android. Features release notes, bug fixes, new features, and translation updates for the app.
+News and updates about Feeder, an RSS Reader app for Android. Features release notes, bug fixes, new features, and translation updates for the app.

@@ -1,0 +1,6 @@
+---
+html: https://lostletters.neocities.org/
+rss: https://lostletters.neocities.org/feed.xml
+share: false
+---
+A personal site home to the Afternoon Tea Pixel Club

@@ -3,5 +3,4 @@ html: https://oldcoinbad.com
 rss: https://oldcoinbad.com/feed
 share: true
 ---
-
-description: A Substack newsletter by jez featuring "assorted Extremely Online ramblings." The title suggests commentary on cryptocurrency and online culture, with over 3,000 subscribers.
+A Substack newsletter by jez featuring "assorted Extremely Online ramblings." The title suggests commentary on cryptocurrency and online culture, with over 3,000 subscribers.
