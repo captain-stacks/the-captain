@@ -361,9 +361,22 @@ async function writeRssFeed(entries, verbose) {
   
   // Add items to feed in reverse chronological order
   items.forEach(({ entry, url, pubDate }) => {
+    const contentHtml = entry.sectionHtml || entry.excerptHtml || '';
+    const absoluteContentHtml = contentHtml.replace(/src="([^"]*)"/g, (match, src) => {
+      if (!src || src.startsWith('http') || src.startsWith('//') || src.startsWith('data:')) {
+        return match;
+      }
+      try {
+        const imageUrl = new URL(src, url).href;
+        return `src="${imageUrl}"`;
+      } catch (e) {
+        return match; // if URL parsing fails, better to keep original
+      }
+    });
+
     feed.item({
       title: entry.title,
-      description: entry.sectionHtml || entry.excerptHtml || '',
+      description: absoluteContentHtml,
       url,
       guid: url,
       date: pubDate,
@@ -382,7 +395,30 @@ async function convertMarkdownToBlog(srcPath, destPath, verbose) {
   const title = extractMarkdownTitle(md)
   const body = stripFirstHeading(md)
   const menu = buildMenu('blog', { absolute: true })
-  const htmlContent = marked.parse(body)
+
+  const renderer = new marked.Renderer()
+  renderer.image = function(href, title, text) {
+    let realHref = href;
+    let realTitle = title;
+    let realText = text;
+
+    if (typeof href === 'object' && href !== null) {
+      realHref = href.href;
+      realTitle = href.title;
+      realText = href.text;
+    }
+
+    const style = 'width: 100%;';
+    const altText = realText || '';
+    let out = `<img src="${realHref || ''}" alt="${altText}" style="${style}"`;
+    if (realTitle) {
+      out += ` title="${realTitle}"`;
+    }
+    out += '>';
+    return out;
+  }
+
+  const htmlContent = marked.parse(body, { renderer })
   const html = wrapBlogPost(title, menu, htmlContent)
   await writeFile(destPath, html, 'utf8')
   if (verbose) {
