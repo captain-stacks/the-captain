@@ -16,13 +16,14 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows', 'bookshelf']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
   { slug: 'index', label: 'Home' },
   { slug: 'now', label: 'Now' },
   { slug: 'about', label: 'About' },
+  { slug: 'bookshelf', label: 'Bookshelf' },
   // { slug: 'follows', label: 'Follows' }, // Temporarily removed
   { slug: 'blog', label: 'Blog' },
 ]
@@ -46,6 +47,7 @@ export async function publishSite(options = {}) {
     blogPosts: 0,
     blogAssets: 0,
     follows: 0,
+    bookshelf: 0,
   }
 
   if (tasks.includes('pages')) {
@@ -73,6 +75,10 @@ export async function publishSite(options = {}) {
 
   if (tasks.includes('follows')) {
     summary.follows = await generateFollows(verbose)
+  }
+
+  if (tasks.includes('bookshelf')) {
+    summary.bookshelf = await generateBookshelf(verbose)
   }
 
   if (verbose) {
@@ -114,10 +120,12 @@ async function generatePages(verbose) {
     let htmlContent = marked.parse(body)
     
     // Add "Updates" section to now page if there are blog posts about it
+    /*
     if (slug === 'now' && nowPageUpdates.length > 0) {
       const updatesSection = buildNowUpdatesSection(nowPageUpdates)
       htmlContent += updatesSection
     }
+    */
     
     const html = wrapStaticPage(title, menu, htmlContent)
     await writeFile(htmlPath, html, 'utf8')
@@ -739,6 +747,47 @@ function capitalize(value) {
 }
 
 const FOLLOWS_MARKDOWN_DIR = path.join(MARKDOWN_DIR, 'follows')
+const BOOKSHELF_RSS = path.join(ROOT_DIR, 'bookshelf.rss')
+
+async function generateBookshelf(verbose) {
+  if (!(await pathExists(BOOKSHELF_RSS))) {
+    console.warn('Bookshelf RSS missing, skipping bookshelf generation.')
+    return 0
+  }
+
+  const xml = await readFile(BOOKSHELF_RSS, 'utf8')
+  const parsed = await parseStringPromise(xml)
+  const items = parsed.rss.channel[0].item.map(item => ({
+    title: item.title[0],
+    author: item.author_name[0],
+    imageUrl: item.book_large_image_url[0],
+    link: item.link[0],
+    rating: item.user_rating[0],
+    readAt: item.user_read_at[0],
+    addedAt: item.user_date_added[0],
+    bookId: item.book_id[0],
+  })).filter(item => item.rating === '5')
+
+  // Sort by readAt date (newest first), with addedAt as fallback
+  items.sort((a, b) => {
+    const dateA = a.readAt ? new Date(a.readAt) : (a.addedAt ? new Date(a.addedAt) : 0)
+    const dateB = b.readAt ? new Date(b.readAt) : (b.addedAt ? new Date(b.addedAt) : 0)
+    if (dateB !== dateA) {
+      return dateB - dateA
+    }
+    return 0
+  })
+
+  const html = buildBookshelfHtml(items)
+  const outputPath = path.join(PUBLIC_DIR, 'bookshelf.html')
+  await writeFile(outputPath, html, 'utf8')
+
+  if (verbose) {
+    console.log(`• Generated bookshelf page → ${relativeToRoot(outputPath)} (${items.length} items)`)
+  }
+
+  return items.length
+}
 
 async function generateFollows(verbose) {
   if (!(await pathExists(FOLLOWS_MARKDOWN_DIR))) {
@@ -927,6 +976,88 @@ ${rows}
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
+    Hosted by <a href="https://vercel.com">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+  </footer>
+</body>
+</html>`
+}
+
+function buildBookshelfHtml(items) {
+  const books = items
+    .map(item => {
+      const bookUrl = `https://www.goodreads.com/book/show/${item.bookId}`
+      return `
+        <div class="book">
+          <a href="${bookUrl}" target="_blank" rel="noopener">
+            <img src="${item.imageUrl}" alt="${escapeHtml(item.title)}">
+          </a>
+          <div class="book-info">
+            <h3><a href="${bookUrl}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
+            <p>by ${escapeHtml(item.author)}</p>
+          </div>
+        </div>
+      `
+    })
+    .join('\n')
+
+  return wrapBookshelfPage(books)
+}
+
+function wrapBookshelfPage(content) {
+  const menu = buildMenu('bookshelf', { absolute: false })
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>thecaptain.dev</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.5rem;
+    }
+    .book {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .book img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .book-info {
+      text-align: center;
+    }
+    .book-info h3 {
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+    .book-info p {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bookshelf</h1>
+    ${menu}
+    <section>
+      <div class="books-grid">
+        ${content}
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
+    Hosted by <a href="https://vercel.com">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
   </footer>
 </body>
 </html>`
