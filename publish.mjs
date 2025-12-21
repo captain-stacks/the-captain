@@ -3,7 +3,7 @@ import path from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { marked } from 'marked'
 import RSS from 'rss'
-import { parseStringPromise } from 'xml2js'
+import { parseStringPromise, Builder } from 'xml2js'
 import { promises as fs } from 'fs'
 
 const { readdir, readFile, writeFile, mkdir, copyFile, stat } = fs
@@ -16,7 +16,7 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows', 'bookshelf']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows', 'bookshelf', 'blogroll']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
@@ -24,6 +24,7 @@ const NAV_ITEMS = [
   { slug: 'now', label: 'Now' },
   { slug: 'about', label: 'About' },
   { slug: 'bookshelf', label: 'Bookshelf' },
+  { slug: 'blogroll', label: 'Blogroll' },
   // { slug: 'follows', label: 'Follows' }, // Temporarily removed
   { slug: 'blog', label: 'Blog' },
 ]
@@ -48,6 +49,7 @@ export async function publishSite(options = {}) {
     blogAssets: 0,
     follows: 0,
     bookshelf: 0,
+    blogroll: 0,
   }
 
   if (tasks.includes('pages')) {
@@ -79,6 +81,10 @@ export async function publishSite(options = {}) {
 
   if (tasks.includes('bookshelf')) {
     summary.bookshelf = await generateBookshelf(verbose)
+  }
+
+  if (tasks.includes('blogroll')) {
+    summary.blogroll = await generateBlogroll(verbose)
   }
 
   if (verbose) {
@@ -341,8 +347,8 @@ async function writeRssFeed(entries, verbose) {
   }
   
   const feed = new RSS({
-    title: "The Captain's Blog",
-    description: 'Personal blog of The Captain',
+    title: "Captain’s blog",
+    description: 'Captain’s personal blog',
     feed_url: `${SITE_URL}/rss.xml`,
     site_url: SITE_URL,
     language: 'en',
@@ -524,6 +530,7 @@ function wrapBlogIndex(content) {
     <h1>Blog</h1>
     ${menu}
     <section>
+      <p><a href="https://aboutfeeds.com/">Web feeds</a> (RSS/Atom) let you follow blogs and websites without visiting each one. You get updates in one place, control what you see, and avoid algorithm-driven feeds. To follow this blog, add <a href="${SITE_URL}/rss.xml">${SITE_URL}/rss.xml</a> to your feed reader.</p>
       ${content}
     </section>
   </main>
@@ -830,6 +837,44 @@ async function generateFollows(verbose) {
   return items.length
 }
 
+async function generateBlogroll(verbose) {
+  if (!(await pathExists(FOLLOWS_MARKDOWN_DIR))) {
+    console.warn('Follows markdown directory missing, skipping blogroll generation.')
+    return 0
+  }
+
+  const files = await readdir(FOLLOWS_MARKDOWN_DIR)
+  const mdFiles = files.filter(f => f.endsWith('.md'))
+  
+  if (!mdFiles.length) {
+    return 0
+  }
+
+  const items = []
+  for (const file of mdFiles) {
+    const filePath = path.join(FOLLOWS_MARKDOWN_DIR, file)
+    const content = await readFile(filePath, 'utf8')
+    const parsed = parseFollowsFrontmatter(content, file)
+    if (parsed) {
+      items.push(parsed)
+    }
+  }
+
+  const html = buildBlogrollHtml(items)
+  const outputPath = path.join(PUBLIC_DIR, 'blogroll.html')
+  await writeFile(outputPath, html, 'utf8')
+  
+  const sharedItems = items.filter(item => item.share === true)
+  if (verbose) {
+    console.log(`• Generated blogroll page → ${relativeToRoot(outputPath)} (${sharedItems.length} items)`)
+  }
+
+  // Generate OPML file for blogroll items
+  await generateBlogrollOpml(sharedItems, verbose)
+
+  return sharedItems.length
+}
+
 function parseFollowsFrontmatter(content, filename) {
   const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/)
   if (!frontmatterMatch) {
@@ -837,31 +882,35 @@ function parseFollowsFrontmatter(content, filename) {
   }
 
   const frontmatter = frontmatterMatch[1]
+  const titleMatch = frontmatter.match(/^title:\s*(.+)$/m)
   const htmlMatch = frontmatter.match(/^html:\s*(.+)$/m)
   const rssMatch = frontmatter.match(/^rss:\s*(.+)$/m)
   const shareMatch = frontmatter.match(/^share:\s*(.+)$/m)
-  // Description is after the frontmatter
+  // Description is the text content after the frontmatter
   const afterFrontmatter = content.slice(frontmatterMatch[0].length).trim()
-  const descMatch = afterFrontmatter.match(/^description:\s*(.+)$/m)
+  const description = afterFrontmatter || ''
 
   const html = htmlMatch ? htmlMatch[1].trim() : ''
   const rss = rssMatch ? rssMatch[1].trim() : ''
   const share = shareMatch ? shareMatch[1].trim().toLowerCase() === 'true' : false
-  const description = descMatch ? descMatch[1].trim() : ''
 
-  // Use filename (without .md) as title, or try to extract from HTML URL
-  let title = path.basename(filename, '.md')
+  // Use title from frontmatter if available, otherwise filename, otherwise hostname
+  let title = titleMatch ? titleMatch[1].trim() : path.basename(filename, '.md')
+  // Remove quotes from titles (quotes affect alphabetical sorting)
+  if (title) {
+    title = title.replace(/^["']+|["']+$/g, '')
+  }
   try {
-    if (html) {
+    if (!titleMatch && html) {
       const url = new URL(html)
       const hostname = url.hostname.replace(/^www\./, '')
       if (hostname && hostname !== title) {
-        // Use hostname as fallback if it's different
+        // Use hostname as fallback if no title in frontmatter and it's different
         title = hostname
       }
     }
   } catch {
-    // Keep filename as title
+    // Keep current title
   }
 
   return {
@@ -965,6 +1014,202 @@ function buildFollowsHtml(items) {
     ${menu}
     <section>
       <p>Feeds I follow (RSS / Atom). Site link on the left, feed link on the right. Every other row is a description spanning both columns.</p>
+
+      <div class="follows-table">
+
+${rows}
+
+      </div>
+
+    </section>
+  </main>
+  <footer>
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
+    Hosted by <a href="https://vercel.com">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+  </footer>
+</body>
+</html>`
+}
+
+async function generateBlogrollOpml(items, verbose) {
+  // Filter items that have RSS feeds
+  const feeds = items.filter(item => item.rss && item.rss.trim())
+  
+  if (feeds.length === 0) {
+    return
+  }
+
+  // Sort feeds alphabetically by title
+  feeds.sort((a, b) => {
+    const titleA = (a.title || '').toLowerCase().trim()
+    const titleB = (b.title || '').toLowerCase().trim()
+    if (titleA < titleB) return -1
+    if (titleA > titleB) return 1
+    return 0
+  })
+
+  // Create OPML structure
+  const builder = new Builder({ 
+    headless: false, 
+    xmldec: { version: '1.0', encoding: 'UTF-8' },
+    renderOpts: { pretty: true, indent: '  ', newline: '\n' }
+  })
+
+  const opmlObject = {
+    opml: {
+      $: { version: '2.0' },
+      head: {
+        title: 'Blogroll Recommendations',
+        dateCreated: new Date().toUTCString()
+      },
+      body: {
+        outline: feeds.map(feed => ({
+          $: {
+            xmlUrl: feed.rss,
+            htmlUrl: feed.html || feed.rss
+          }
+        }))
+      }
+    }
+  }
+
+  const opmlXml = builder.buildObject(opmlObject)
+
+  // Write OPML file
+  const opmlPath = path.join(PUBLIC_DIR, 'recommendations.opml')
+  await writeFile(opmlPath, opmlXml, 'utf8')
+
+  if (verbose) {
+    console.log(`• Generated OPML file → ${relativeToRoot(opmlPath)} (${feeds.length} feeds)`)
+  }
+}
+
+function buildBlogrollHtml(items) {
+  const rows = items
+    .filter(item => item.share === true) // Only include items with share: true
+    .sort((a, b) => {
+      const titleA = (a.title || '').toLowerCase().trim()
+      const titleB = (b.title || '').toLowerCase().trim()
+      if (titleA < titleB) return -1
+      if (titleA > titleB) return 1
+      return 0
+    })
+    .map(item => {
+      let rssLabel = ''
+      try {
+        if (item.rss && /^https?:\/\//i.test(item.rss)) {
+          rssLabel = item.rss.replace(/\/$/, '')
+        } else if (item.html && /^https?:\/\//i.test(item.html)) {
+          const url = new URL(item.html)
+          rssLabel = url.hostname + url.pathname.replace(/\/$/, '')
+        }
+      } catch (err) {
+        rssLabel = item.rss ? item.rss.replace(/\/$/, '') : ''
+      }
+
+      const desc = item.description ? escapeHtml(item.description) : ' (no description provided) '
+      const siteHref = (item.html && /^https?:\/\//i.test(item.html)) 
+        ? item.html 
+        : (item.rss && /^https?:\/\//i.test(item.rss) ? item.rss : '#')
+      const rssHref = (item.rss && /^https?:\/\//i.test(item.rss)) 
+        ? item.rss 
+        : (item.html && /^https?:\/\//i.test(item.html) ? item.html : '#')
+      
+      let siteLabel = item.title
+      let siteUrlLabel = ''
+      try {
+        if (item.html && /^https?:\/\//i.test(item.html)) {
+          const url = new URL(item.html)
+          siteUrlLabel = url.hostname + url.pathname.replace(/\/$/, '')
+        } else if (item.rss && /^https?:\/\//i.test(item.rss)) {
+          const url = new URL(item.rss)
+          siteUrlLabel = url.hostname + url.pathname.replace(/\/$/, '')
+        }
+        if (!siteLabel) {
+          siteLabel = siteUrlLabel || item.html || ''
+        }
+      } catch (err) {
+        if (!siteLabel) {
+          siteLabel = item.html || ''
+        }
+      }
+      
+      // Remove quotes from titles that contain apostrophes
+      if (siteLabel && /'/.test(siteLabel)) {
+        siteLabel = siteLabel.replace(/^["']+|["']+$/g, '')
+      }
+
+      return `        <div class="blog-entry">\n          <div class="row">\n            <div class="site">\n              <a href="${siteHref}" target="_blank" rel="noopener">${escapeHtml(siteLabel)}</a>\n              ${siteUrlLabel ? `<div class="site-url">${escapeHtml(siteUrlLabel)}</div>` : ''}\n            </div>\n            <div class="rss"><a href="${rssHref}" target="_blank" rel="noopener">${escapeHtml(rssLabel)}</a></div>\n          </div>\n          <div class="row desc">${desc}</div>\n        </div>`
+    })
+    .join('\n\n')
+
+  const menu = buildMenu('blogroll', { absolute: false })
+  
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>thecaptain.dev</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+  /* inline styles for blogroll table */
+  .follows-table { 
+    width: 100%; 
+    margin: 1.5rem 0; 
+  }
+  .follows-table .blog-entry {
+    margin-bottom: 0;
+  }
+  .follows-table .blog-entry:nth-child(odd) {
+    background-color: #e5e5e5;
+  }
+  .follows-table .blog-entry:nth-child(even) {
+    background-color: #f5f5f5;
+  }
+  .follows-table .row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+    align-items: center; 
+    padding: 0.5rem 0.75rem; 
+  }
+  .follows-table .row.desc { 
+    display: block;
+    grid-template-columns: none;
+    padding: 0 0.75rem 0.5rem 0.75rem; 
+    line-height: 1.5;
+    margin-top: -0.25rem;
+  }
+  .follows-table .site a { 
+    font-weight: 600; 
+    text-decoration: none; 
+    display: block;
+  }
+  .follows-table .site a:hover,
+  .follows-table .site a:focus {
+    color: #2976d3;
+  }
+  .follows-table .rss { 
+    text-align: right;
+  }
+  .follows-table .rss a { 
+    text-decoration: none; 
+    color: #000;
+  }
+  .follows-table .rss a:hover,
+  .follows-table .rss a:focus {
+    color: #2976d3;
+  }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Blogroll</h1>
+    ${menu}
+    <section>
+      <p>This is my curated collection of blogs, newsletters, and websites I follow and recommend. These are the voices and perspectives that shape my thinking and keep me informed. If you'd like to subscribe to all of these feeds at once, you can download my <a href="recommendations.opml">recommendations</a> and import them into your feed reader.</p>
 
       <div class="follows-table">
 
