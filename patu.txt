@@ -1,7 +1,0 @@
-software
-nostr
-developer
-
-https://bass2nick.com
-https://www.cozynet.org
-https://commodorian.org
