@@ -1209,7 +1209,7 @@ function buildBlogrollHtml(items) {
     <h1>Blogroll</h1>
     ${menu}
     <section>
-      <p>This is my curated collection of blogs, newsletters, and websites I follow and recommend. These are the voices and perspectives that shape my thinking and keep me informed. If you'd like to subscribe to all of these feeds at once, you can download my <a href="recommendations.opml">recommendations</a> and import them into your feed reader.</p>
+      <p>This is my curated collection of blogs, newsletters, and websites I follow and recommend. These are the voices and perspectives that shape my thinking and keep me informed. If you’d like to subscribe to all of these feeds at once, you can download my <a href="recommendations.opml">recommendations</a> and import them into your feed reader.</p>
 
       <div class="follows-table">
 

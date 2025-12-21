@@ -1,5 +1,5 @@
 ---
-title: Captain’s Blog
+title: Captain’s blog
 html: https://thecaptain.dev
 rss: https://thecaptain.dev/rss.xml
 share: true
