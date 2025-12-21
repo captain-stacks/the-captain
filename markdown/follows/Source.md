@@ -1,6 +1,9 @@
 ---
-html: https://danluu.com
-rss: https://danluu.com/atom.xml
-share: true
+title: Source
+html: https://adviks.in/feed.xml
+rss: https://adviks.in/feed.xml
+share: false
+favorite: false
+delete: true
 ---
-A blog by Dan Luu featuring in-depth technical analysis, software engineering insights, and commentary on technology, business, and industry trends. Known for detailed, well-researched posts.
+

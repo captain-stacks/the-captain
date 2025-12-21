@@ -1,4 +1,5 @@
 ---
+title: Indieseek.xyz Indie Web Directory
 html: https://indieseek.xyz/
 rss: https://indieseek.xyz/feed/
 share: false

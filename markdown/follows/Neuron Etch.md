@@ -1,6 +1,8 @@
 ---
-html: https://www.neuronetch.com/
-rss: https://www.neuronetch.com/feed/
-share: false
+title: Neuron Etch
+html: https://neuronetch.com
+rss: https://neuronetch.com/feed/
+share: true
+favorite: true
 ---
-Thanks for stopping by this gloriously simple blog! &#13;&#10;&#13;&#10;My name is Khem. I
+A gloriously simple blog by Khem featuring personal reflections on technology, Linux, data privacy, and digital minimalism. Posts explore topics like the Linux journey from beginner to daily driver, protecting personal data in an age of corporate harvesting, and finding calm spaces on the internet away from advertisement-filled zones. Features thoughtful commentary on privacy, open source software, and maintaining a simple, meaningful online presence.

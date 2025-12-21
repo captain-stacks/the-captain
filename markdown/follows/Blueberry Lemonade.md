@@ -1,6 +1,8 @@
 ---
-html: https://blueberrylemonade.pika.page/
+title: Blueberry Lemonade
+html: https://blueberrylemonade.pika.page
 rss: https://blueberrylemonade.pika.page/posts_feed
-share: false
+share: true
+favorite: true
 ---
-
+Personal blog by Blueberry Lemonade featuring blog posts, archive, tags, about page, book recommendations, Hourly Comic Day entries, links, guestbook, and RSS feed. Covers various personal interests and creative content.

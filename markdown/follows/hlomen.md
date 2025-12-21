@@ -1,6 +1,8 @@
 ---
-html: https://hlomen.bearblog.dev/
+title: hlomen
+html: https://hlomen.bearblog.dev
 rss: https://hlomen.bearblog.dev/feed/
-share: false
+share: true
+favorite: true
 ---
-Hi (´∀｀)ノ. This is my home on the internet. It is mainly my microblog but you’ll find some other stuff.&#13;&#10;&#13;&#10;You’ll find 📆 Week Notes plus posts about:&lt;br&gt;&#13;...
+Personal microblog by hlomen featuring week notes and posts on various topics. Posts explore topics like AI and work-life balance, daily rituals, and personal reflections. Features thoughtful writing about technology, productivity, and finding balance in work and life.

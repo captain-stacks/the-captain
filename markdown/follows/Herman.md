@@ -1,6 +1,9 @@
 ---
-html: https://herman.bearblog.dev/
+title: Herman
+html: https://herman.bearblog.dev
 rss: https://herman.bearblog.dev/feed/
-share: true
+share: false
+favorite: false
+delete: true
 ---
 Hi I

@@ -1,6 +1,9 @@
 ---
-html: https://kassy.neocities.org/
+title: Kassy
+html: https://kassy.neocities.org
 rss: https://kassy.neocities.org/miscfeed.xml
-share: true
+share: false
+favorite: false
+delete: true
 ---
 Shitposting by me.

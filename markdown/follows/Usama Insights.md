@@ -1,4 +1,5 @@
 ---
+title: Usama Insights
 html: https://usamainsights.com/
 rss: https://usamainsights.com/feed/
 share: false

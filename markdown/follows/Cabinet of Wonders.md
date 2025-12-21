@@ -1,6 +1,8 @@
 ---
-html: https://arbesman.substack.com/
+title: Cabinet of Wonders
+html: https://arbesman.substack.com
 rss: https://arbesman.substack.com/feed
-share: false
+share: true
+favorite: true
 ---
-Be prepared for radical interdisciplinarity: science + technology + complexity + humanities + wonder.
+Substack newsletter by Samuel Arbesman featuring radical interdisciplinary content covering science, technology, complexity, humanities, and wonder. Explores connections between different fields of knowledge and thought-provoking topics.

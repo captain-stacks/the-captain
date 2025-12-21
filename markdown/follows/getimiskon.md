@@ -1,6 +1,9 @@
 ---
-html: https://getimiskon.xyz/
+title: getimiskon
+html: https://getimiskon.xyz
 rss: https://getimiskon.xyz/rss.xml
-share: true
+share: false
+favorite: false
+delete: true
 ---
 gettie

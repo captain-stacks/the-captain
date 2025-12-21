@@ -11,11 +11,13 @@ views:
       - html
       - rss
       - share
-      - mobile only
-      - PC only
+      - delete
+      - favorite
     sort:
-      - property: file.name
-        direction: ASC
+      - property: delete
+        direction: DESC
+      - property: favorite
+        direction: DESC
       - property: html
         direction: ASC
       - property: mobile only
@@ -24,3 +26,5 @@ views:
         direction: DESC
       - property: share
         direction: DESC
+    columnSize:
+      file.name: 236

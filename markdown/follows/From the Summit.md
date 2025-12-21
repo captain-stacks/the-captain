@@ -1,4 +1,5 @@
 ---
+title: From the Summit
 html: https://buttondown.com/fromthesummit
 rss: https://buttondown.com/fromthesummit/rss
 share: false

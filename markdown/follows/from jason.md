@@ -1,4 +1,5 @@
 ---
+title: from jason
 html: https://fromjason.xyz/
 rss: https://www.fromjason.xyz/feed/feed.xml
 share: false

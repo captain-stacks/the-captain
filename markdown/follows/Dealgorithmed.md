@@ -1,4 +1,5 @@
 ---
+title: Dealgorithmed
 html: https://buttondown.com/dealgorithmed
 rss: https://buttondown.com/dealgorithmed/rss
 share: false

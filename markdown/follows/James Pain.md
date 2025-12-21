@@ -1,4 +1,5 @@
 ---
+title: James Pain
 html: https://jpain.io/
 rss: https://jpain.io/feed/
 share: false

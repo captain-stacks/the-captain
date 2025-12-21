@@ -1,4 +1,5 @@
 ---
+title: Lost Letters
 html: https://lostletters.neocities.org/
 rss: https://lostletters.neocities.org/feed.xml
 share: false

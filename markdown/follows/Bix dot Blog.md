@@ -1,4 +1,5 @@
 ---
+title: Bix dot Blog
 html: https://bix.blog/
 rss: https://bix.blog/rss.xml
 share: false

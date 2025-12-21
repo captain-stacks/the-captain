@@ -1,7 +1,8 @@
 ---
+title: da blog
 html: https://gapandfriends.neocities.org
 rss: https://gapandfriends.neocities.org/blog/feed.rss
-share: true
-idle: true
+share: false
+favorite: false
 ---
-A personal blog by gap hosted on Neocities. Features a simple, JavaScript-free design with blog posts and personal content.
+Personal website of gap on Neocities featuring blog (the naugus cave), art gallery (paint tool sai supremacy), music section, about page, and webring links. Includes donation options and various badges supporting free software, Palestine, and indie web values.

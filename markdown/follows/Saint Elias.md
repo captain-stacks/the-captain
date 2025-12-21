@@ -1,6 +1,8 @@
 ---
-html: https://www.youtube.com/channel/UCv1_-abyLj2eGIAGdlyvr2w
-rss: https://www.youtube.com/feeds/videos.xml?channel_id=UCv1_-abyLj2eGIAGdlyvr2w
+title: Saint Elias
+html: https://youtube.com/channel/UCv1_-abyLj2eGIAGdlyvr2w
+rss: https://youtube.com/feeds/videos.xml
 share: false
+favorite: true
 ---
 

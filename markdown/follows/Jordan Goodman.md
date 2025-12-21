@@ -1,4 +1,5 @@
 ---
+title: Jordan Goodman
 html: https://jordangoodman.bearblog.dev/
 rss: https://jordangoodman.bearblog.dev/feed/
 share: false

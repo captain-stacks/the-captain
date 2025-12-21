@@ -1,4 +1,5 @@
 ---
+title: The Extramundane
 html: http://extramundane.xyz/
 rss: https://extramundane.xyz/index.xml
 share: false

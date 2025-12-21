@@ -1,4 +1,5 @@
 ---
+title: James Zhan in real life.
 html: https://journal.james-zhan.com/
 rss: https://journal.james-zhan.com/feed/
 share: false

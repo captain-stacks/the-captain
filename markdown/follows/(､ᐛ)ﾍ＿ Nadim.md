@@ -1,4 +1,5 @@
 ---
+title: (､ᐛ)ﾍ＿ Nadim
 html: https://nadz.xyz/
 rss: https://nadz.xyz/feed/
 share: false

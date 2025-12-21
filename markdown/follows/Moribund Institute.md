@@ -1,4 +1,5 @@
 ---
+title: Moribund Institute
 html: https://moribundinstitute.bearblog.dev/
 rss: https://moribundinstitute.bearblog.dev/feed/
 share: false

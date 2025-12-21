@@ -1,4 +1,5 @@
 ---
+title: Freya Vie
 html: https://freyavie.blog/
 rss: https://freyavie.blog/feed/
 share: false

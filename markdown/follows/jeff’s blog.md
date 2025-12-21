@@ -1,6 +1,8 @@
 ---
-html: https://jeffdelp.bearblog.dev/
+title: "jeff’s blog"
+html: https://jeffdelp.bearblog.dev
 rss: https://jeffdelp.bearblog.dev/feed/
-share: false
+share: true
+favorite: true
 ---
-…random thoughts, personal processing, fish tales, and other misadventures &#13;&#10;&#13;&#10;&#13;&#10;&#10;{{ posts|limit:5 }}&#13;&#10;&#10;Nothing yet, but maybe someday ;)&#13;&#10;&#10;&#10;&#13;&#10;For now,  beca...
+Personal blog by Jeff featuring random thoughts, personal processing, fish tales, and other misadventures. Posts explore topics like the power of words, kindness, facing forward in life, minimalism (less > more), technology and phone ownership, and personal reflections. Features thoughtful, concise writing about life observations and personal growth.

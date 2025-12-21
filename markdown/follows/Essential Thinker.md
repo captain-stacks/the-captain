@@ -1,7 +1,8 @@
 ---
+title: Essential Thinker
 html: https://essentialthinker.com
 rss: https://essentialthinker.com/feed/
-share: true
+share: false
 mobile only:
 PC only:
 ---

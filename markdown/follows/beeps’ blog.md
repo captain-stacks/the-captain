@@ -1,6 +1,9 @@
 ---
-html: https://beeps.website/
+title: beeps’ blog
+html: https://beeps.website
 rss: https://beeps.website/feed.xml
 share: false
+favorite: false
+delete: true
 ---
-The inane ramblings of beeps.
+

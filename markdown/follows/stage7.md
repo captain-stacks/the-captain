@@ -1,4 +1,5 @@
 ---
+title: stage7
 html: https://stage7.net/
 rss: https://stage7.net/rss/rss.xml
 share: false

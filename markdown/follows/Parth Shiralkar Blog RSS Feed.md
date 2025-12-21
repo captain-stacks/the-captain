@@ -1,4 +1,5 @@
 ---
+title: Parth Shiralkar Blog RSS Feed
 html: https://parth.ninja/
 rss: https://parth.ninja/feed.xml
 share: false

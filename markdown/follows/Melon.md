@@ -1,6 +1,9 @@
 ---
-html: https://thoughts.melonking.net/
+title: Melon
+html: https://thoughts.melonking.net
 rss: https://thoughts.melonking.net/rss/
-share: true
+share: false
+favorite: false
+delete: true
 ---
 Uh oh Melon

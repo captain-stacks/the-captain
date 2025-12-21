@@ -1,4 +1,5 @@
 ---
+title: Heather Buchel
 html: https://heather-buchel.com/
 rss: https://heather-buchel.com/feed/feed.xml
 share: false

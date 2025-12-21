@@ -1,6 +1,9 @@
 ---
-html: https://jahanrashidi.com/
+title: Jahan
+html: https://jahanrashidi.com
 rss: https://jahanrashidi.com/rss/
-share: true
+share: false
+favorite: false
+delete: true
 ---
 Dreams and stuff.
