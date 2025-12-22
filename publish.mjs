@@ -1061,8 +1061,7 @@ async function generateBlogrollOpml(items, verbose) {
     opml: {
       $: { version: '2.0' },
       head: {
-        title: 'Blogroll Recommendations',
-        dateCreated: new Date().toUTCString()
+        title: 'Blogroll Recommendations'
       },
       body: {
         outline: feeds.map(feed => ({
