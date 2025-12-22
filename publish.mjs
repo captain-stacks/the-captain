@@ -1204,10 +1204,10 @@ function buildBlogrollHtml(items) {
   }
   @media (prefers-color-scheme: dark) {
     .follows-table .blog-entry:nth-child(odd) {
-      background-color: #0e0e0e;
+      background-color: #222;
     }
     .follows-table .blog-entry:nth-child(even) {
-      background-color: #222;
+      background-color: #0e0e0e;
     }
     .follows-table .rss a {
       color: #e1e1e1;
