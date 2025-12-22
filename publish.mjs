@@ -1202,6 +1202,32 @@ function buildBlogrollHtml(items) {
   .follows-table .rss a:focus {
     color: #2976d3;
   }
+  @media (prefers-color-scheme: dark) {
+    .follows-table .blog-entry:nth-child(odd) {
+      background-color: #0e0e0e;
+    }
+    .follows-table .blog-entry:nth-child(even) {
+      background-color: #222;
+    }
+    .follows-table .rss a {
+      color: #e1e1e1;
+    }
+    .follows-table .rss a:hover,
+    .follows-table .rss a:focus {
+      color: #2976d3;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    .follows-table .blog-entry:nth-child(odd) {
+      background-color: #e5e5e5;
+    }
+    .follows-table .blog-entry:nth-child(even) {
+      background-color: #f5f5f5;
+    }
+    .follows-table .rss a {
+      color: #000;
+    }
+  }
   </style>
 </head>
 <body>
