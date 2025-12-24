@@ -245,17 +245,6 @@ nav a.mute:focus {
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    padding: 1em;
-  }
-
-  h1, h2 {
-    margin-block-start: 0;
-    margin-top: 0;
-  }
-}
-
 /* Add system color scheme support */
 @media (prefers-color-scheme: dark) {
   html {
@@ -302,5 +291,14 @@ nav a.mute:focus {
     nav a.mute:active {
       color: #497ef2;
     }
+  }
+}
+
+@media (max-width: 864px) {
+  html {
+    background-color: transparent;
+  }
+  body {
+    padding: 2em 1em;
   }
 }
