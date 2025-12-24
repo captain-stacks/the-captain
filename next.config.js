@@ -2,13 +2,13 @@
 const nextConfig = {
   async rewrites() {
     return [
-    {
-        source: '/',
-        destination: '/index.html',
-      },
       {
         source: '/rss.xml',
         destination: '/api/rss',
+      },
+      {
+        source: '/',
+        destination: '/index.html',
       },
       {
         source: '/:path*',
