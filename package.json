@@ -6,7 +6,6 @@
     "publish:blog": "node publish.mjs --blog-only"
   },
   "dependencies": {
-    "abort-controller": "^3.0.0",
     "jsdom": "^27.1.0",
     "marked": "^16.2.1",
     "next": "^15.5.6",
