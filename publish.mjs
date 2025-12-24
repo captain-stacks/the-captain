@@ -473,7 +473,8 @@ function wrapStaticPage(title, menu, content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
 </head>
 <body>
@@ -497,7 +498,8 @@ function wrapBlogPost(title, menu, content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="/main.css">
 </head>
 <body>
@@ -524,7 +526,8 @@ function wrapBlogIndex(content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
 </head>
 <body>
@@ -956,7 +959,8 @@ function buildFollowsHtml(items) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
   <style>
   /* inline styles for follows table */
@@ -1151,7 +1155,8 @@ function buildBlogrollHtml(items) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
   <style>
   /* inline styles for blogroll table */
@@ -1281,7 +1286,8 @@ function wrapBookshelfPage(content) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Captain’s website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
   <style>
     .books-grid {
