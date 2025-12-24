@@ -244,7 +244,7 @@ nav a.mute:focus {
 
 /* Add system color scheme support */
 @media (prefers-color-scheme: dark) {
-  html, body {
+  html {
     background-color: #1c1636;
   }
   body {
@@ -271,11 +271,11 @@ nav a.mute:focus {
 }
 
 @media (prefers-color-scheme: light) {
-  html, body {
+  html {
     background-color: #dbdbf0;
   }
   body {
-    color: #222;
+    color: #000;
     background-color: #fff;
   }
   a {
