@@ -532,8 +532,7 @@ function wrapBlogIndex(content) {
     <h1>Blog</h1>
     ${menu}
     <section>
-      <p><a href="https://aboutfeeds.com/">Web feeds</a> (RSS/Atom) let you follow blogs and websites without visiting each one. You get updates in one place, control what you see, and avoid algorithm-driven feeds. To follow this blog, add <a href="${SITE_URL}/rss.xml">${SITE_URL}/rss.xml</a> to your feed reader.</p>
-      ${content}
+      <p>This blog has moved to <a href="https://blog.thecaptain.dev">https://blog.thecaptain.dev</a>.</p>
     </section>
   </main>
   <footer>
