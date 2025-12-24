@@ -243,6 +243,8 @@ nav a.mute:focus {
     display: inline;
     padding: 0;
     flex: none;
+    color: #172d86;
+    text-decoration: underline;
   }
   nav ul.no-bullets li:last-child {
     padding-right: 0;
@@ -250,11 +252,13 @@ nav a.mute:focus {
   nav ul.no-bullets li.active {
     background: none;
     box-shadow: none;
+    color: inherit;
   }
   nav a.mute:hover,
   nav a.mute:focus,
   nav a.mute:active {
     color: #497ef2;
+    text-decoration: underline;
   }
 }
 
