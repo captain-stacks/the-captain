@@ -168,16 +168,12 @@ nav ul.no-bullets li.active {
 nav ul.no-bullets li.active {
   background: #172d86;
   color: #fff;
-  box-shadow: 0 2px 16px rgba(41, 118, 211, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
   cursor: default;
   border-radius: 0;
   padding: 0 1em;
   display: flex;
   align-items: center;
   height: 100%;
-  position: relative;
-  z-index: 1;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 nav a.mute,
@@ -195,13 +191,12 @@ nav a.mute {
   display: flex;
   align-items: center;
   height: 100%;
-  position: relative;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 nav a.mute:hover,
 nav a.mute:focus {
   color: #172d86;
+  background-color: #fff;
   text-decoration: none;
 }
 
@@ -231,7 +226,7 @@ nav a.mute:focus {
     display: inline;
     padding: 0;
     flex: none;
-    color: #172d86;
+    color: #000;
     text-decoration: underline;
   }
   nav ul.no-bullets li:last-child {
@@ -239,7 +234,6 @@ nav a.mute:focus {
   }
   nav ul.no-bullets li.active {
     background: none;
-    box-shadow: none;
     color: inherit;
   }
   nav a.mute:hover,
@@ -247,6 +241,7 @@ nav a.mute:focus {
   nav a.mute:active {
     color: #497ef2;
     text-decoration: underline;
+    background-color: transparent;
   }
 }
 
@@ -291,7 +286,6 @@ nav a.mute:focus {
   }
   nav {
     background: linear-gradient(90deg, #1f1035 0%, #16213e 50%, #1e3a8a 100%);
-    box-shadow: 0 4px 20px rgba(31, 16, 53, 0.3);
   }
   nav a.mute {
     color: #fff;
@@ -299,13 +293,9 @@ nav a.mute:focus {
   @media (max-width: 600px) {
     nav {
       background: none;
-      box-shadow: none;
     }
-    nav a.mute {
+    nav a.mute, nav a.mute:visited {
       color: #e1e1e1;
-    }
-    nav a.mute:visited {
-      color: #8b6fcb;
     }
     nav ul.no-bullets li a.mute:focus,
     nav a.mute:hover,
