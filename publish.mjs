@@ -444,9 +444,11 @@ function buildMenu(activeSlug, { absolute } = { absolute: false }) {
   const items = NAV_ITEMS.map(item => {
     const href = item.slug === 'index'
       ? '/'
-      : absolute
-        ? `/${item.slug}`
-        : item.slug
+      : item.slug === 'blog'
+        ? 'https://blog.thecaptain.dev/blog/'
+        : absolute
+          ? `/${item.slug}`
+          : item.slug
     // Blog link: active on blog index page, but clickable (not active) on blog post pages
     if (item.slug === activeSlug) {
       if (item.slug === 'blog' && absolute) {

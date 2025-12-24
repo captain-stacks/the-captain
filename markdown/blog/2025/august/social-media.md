@@ -11,4 +11,3 @@ The truth is, the problem isn’t just corporate control. It’s the medium itse
 So maybe the answer isn’t to “fix” social media at all. Maybe it’s to walk away from it, at least the part of it that tries to mimic human relationships while hollowing them out. That doesn’t mean abandoning the internet. There are better ways to use it: long-form discussion boards, private group chats, direct one-on-one messages, even old-fashioned email. These may not have the same addictive pull, but that’s exactly the point.
 
 If we’re serious about real connection, we have to pull the plug on the cheap substitute. Social media, whether centralized or decentralized, keeps us in the fast-food version of human interaction. The longer we stay there, the more we forget what real community even tastes like.
-
