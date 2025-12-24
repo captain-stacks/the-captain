@@ -7,6 +7,10 @@ const nextConfig = {
         destination: '/index.html',
       },
       {
+        source: '/rss.xml',
+        destination: '/api/rss',
+      },
+      {
         source: '/:path*',
         destination: '/:path*.html',
       },
