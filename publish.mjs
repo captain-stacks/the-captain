@@ -445,7 +445,7 @@ function buildMenu(activeSlug, { absolute } = { absolute: false }) {
     const href = item.slug === 'index'
       ? '/'
       : item.slug === 'blog'
-        ? 'https://blog.thecaptain.dev/blog/'
+        ? 'https://blog.thecaptain.dev'
         : absolute
           ? `/${item.slug}`
           : item.slug

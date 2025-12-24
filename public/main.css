@@ -1,12 +1,12 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #1c1636;
+  background-color: #dbdbf0;
 }
 
 body {
-  color: #e1e1e1;
-  background-color: #000;
+  color: #000;
+  background-color: #fff;
   max-width: 800px;
   margin: 0 auto;
   font-family: sans-serif;
@@ -15,7 +15,11 @@ body {
 }
 
 a {
-  color: #e1e1e1;
+  color: #172d86;
+}
+
+a:visited {
+  color: #8b6fcb;
 }
 
 a:hover .title, a:focus .title {
@@ -23,7 +27,7 @@ a:hover .title, a:focus .title {
 }
 
 a:hover, a:focus {
-  color: #172d86;
+  color: #497ef2;
 }
 
 h1 {
@@ -79,7 +83,7 @@ ul.no-bullets {
 
 hr {
   width: 50%;
-  border: 1px solid #fff;
+  border: 1px solid #000;
   margin-left: auto;
   margin-right: auto;
   display: block;
@@ -251,6 +255,12 @@ nav a.mute:focus {
     color: #e1e1e1;
     background-color: #000;
   }
+  a {
+    color: #e1e1e1;
+  }
+  a:hover, a:focus {
+    color: #497ef2;
+  }
   button {
     background-color: #e1e1e1;
   }
@@ -267,24 +277,5 @@ nav a.mute:focus {
   }
   nav a.mute {
     color: #fff;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  html {
-    background-color: #dbdbf0;
-  }
-  body {
-    color: #000;
-    background-color: #fff;
-  }
-  a {
-    color: #172d86;
-  }
-  a:hover, a:focus {
-    color: #497ef2;
-  }
-  hr {
-    border: 1px solid #222;
   }
 }

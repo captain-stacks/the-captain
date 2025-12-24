@@ -1,4 +1,4 @@
-# The Captain’s website
+# Captain’s website
 
 > “The more you enter, the more you become locked in. Your social-networking site becomes a central platform – a closed silo of content, and one that does not give you full control over your information in it. The more this kind of architecture gains widespread use, the more the Web becomes fragmented, and the less we enjoy a single, universal information space.”
 
