@@ -22,10 +22,6 @@ a:visited {
   color: #8b6fcb;
 }
 
-a:hover .title, a:focus .title {
-  color: #172d86;
-}
-
 a:hover, a:focus {
   color: #497ef2;
 }
@@ -209,14 +205,6 @@ nav a.mute:focus {
   text-decoration: none;
 }
 
-@media (min-width: 601px) {
-  nav a.mute:hover,
-  nav a.mute:focus {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
-    box-shadow: 0 2px 12px rgba(41, 118, 211, 0.3);
-  }
-}
-
 /* Responsive: plain text links on small screens */
 @media (max-width: 600px) {
   nav {
@@ -319,8 +307,8 @@ nav a.mute:focus {
     nav a.mute:visited {
       color: #8b6fcb;
     }
+    nav ul.no-bullets li a.mute:focus,
     nav a.mute:hover,
-    nav a.mute:focus,
     nav a.mute:active {
       color: #497ef2;
     }
