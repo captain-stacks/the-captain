@@ -1,10 +1,6 @@
 // /pages/api/rss.js
 import fetch from 'node-fetch';
 
-export const config = {
-  runtime: 'nodejs',
-};
-
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', ['GET']);
