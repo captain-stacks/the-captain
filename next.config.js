@@ -2,11 +2,7 @@
 const nextConfig = {
   async rewrites() {
     return [
-      {
-        source: '/rss.xml',
-        destination: '/api/rss',
-      },
-      {
+    {
         source: '/',
         destination: '/index.html',
       },
