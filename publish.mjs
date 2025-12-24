@@ -483,10 +483,10 @@ function wrapStaticPage(title, menu, content) {
     ${content}
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`
@@ -509,10 +509,10 @@ function wrapBlogPost(title, menu, content) {
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`
@@ -537,10 +537,10 @@ function wrapBlogIndex(content) {
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`
@@ -1026,10 +1026,10 @@ ${rows}
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`
@@ -1185,7 +1185,6 @@ function buildBlogrollHtml(items) {
   }
   .follows-table .site a { 
     font-weight: 600; 
-    text-decoration: none; 
     display: block;
   }
   .follows-table .site a:hover,
@@ -1247,10 +1246,10 @@ ${rows}
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`
@@ -1326,10 +1325,10 @@ function wrapBookshelfPage(content) {
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/">Markdown</a>.
-    Hosted by <a href="https://vercel.com">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
 </body>
 </html>`

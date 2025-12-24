@@ -9,3 +9,6 @@
 This is your captain speaking. We are navigating away from the stormy clouds of the fragmented social media space into the bright blue seas of the uncharted web!
 
 Here, there is room to relax and think. We don’t fill all the space with noise. Every so often, I’ll take the effort to write down my thoughts and post them. If you’d like to get in touch you can find me on Signal with the username p246.01
+
+## Subscribe for new blog posts
+[Web feeds](https://aboutfeeds.com) let you follow blogs and websites without visiting each one. You get updates in one place, control what you see, and avoid algorithm driven feeds. To follow this blog, add [https://blog.thecaptain.dev/feed/](https://blog.thecaptain.dev/feed/) to your feed reader.

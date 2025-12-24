@@ -258,6 +258,9 @@ nav a.mute:focus {
   a {
     color: #e1e1e1;
   }
+  a:visited {
+    color: #8b6fcb;
+  }
   a:hover, a:focus {
     color: #497ef2;
   }

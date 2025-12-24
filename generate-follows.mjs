@@ -114,7 +114,7 @@ ${rows}
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/">No rights reserved</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
   </footer>
 </body>
 </html>`
