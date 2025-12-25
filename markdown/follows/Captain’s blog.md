@@ -1,7 +1,7 @@
 ---
 title: Captain’s blog
 html: https://thecaptain.dev
-rss: https://thecaptain.dev/rss.xml
+rss: https://blog.thecaptain.dev/feed/
 share: true
 favorite: true
 ---

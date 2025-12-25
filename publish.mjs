@@ -1104,13 +1104,12 @@ function buildBlogrollHtml(items) {
       let rssLabel = ''
       try {
         if (item.rss && /^https?:\/\//i.test(item.rss)) {
-          rssLabel = item.rss.replace(/\/$/, '')
+          rssLabel = item.rss
         } else if (item.html && /^https?:\/\//i.test(item.html)) {
-          const url = new URL(item.html)
-          rssLabel = url.hostname + url.pathname.replace(/\/$/, '')
+          rssLabel = item.html.replace(/^https?:\/\//, '')
         }
       } catch (err) {
-        rssLabel = item.rss ? item.rss.replace(/\/$/, '') : ''
+        rssLabel = item.rss || ''
       }
 
       const desc = item.description ? escapeHtml(item.description) : ' (no description provided) '
@@ -1125,11 +1124,9 @@ function buildBlogrollHtml(items) {
       let siteUrlLabel = ''
       try {
         if (item.html && /^https?:\/\//i.test(item.html)) {
-          const url = new URL(item.html)
-          siteUrlLabel = url.hostname + url.pathname.replace(/\/$/, '')
+          siteUrlLabel = item.html.replace(/^https?:\/\//, '')
         } else if (item.rss && /^https?:\/\//i.test(item.rss)) {
-          const url = new URL(item.rss)
-          siteUrlLabel = url.hostname + url.pathname.replace(/\/$/, '')
+          siteUrlLabel = item.rss.replace(/^https?:\/\//, '')
         }
         if (!siteLabel) {
           siteLabel = siteUrlLabel || item.html || ''
