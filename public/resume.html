@@ -7,11 +7,69 @@
 <link rel="stylesheet" href="main.css">
 <style>
   /* Resume layout & components only; base colors/typography from main.css */
+  :root {
+    --resume-accent: #172d86;
+    --resume-border: #ccc;
+    --resume-muted: #555;
+    --resume-pill-bg: #e8ecf8;
+    --resume-pill-fg: #172d86;
+    --resume-pill-border: #172d86;
+    --resume-toggle-bg: #e1e1e1;
+    --resume-toggle-fg: #497ef2;
+    --resume-toggle-hover-fg: #172d86;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --resume-accent: #497ef2;
+      --resume-border: #333;
+      --resume-muted: #aaa;
+      --resume-pill-bg: #0d1a3a;
+      --resume-pill-fg: #7fa8ff;
+      --resume-pill-border: #497ef2;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --resume-accent: #497ef2;
+    --resume-border: #333;
+    --resume-muted: #aaa;
+    --resume-pill-bg: #0d1a3a;
+    --resume-pill-fg: #7fa8ff;
+    --resume-pill-border: #497ef2;
+  }
 
   .page-content {
     padding: 0 0 1em 0;
     width: 100%;
     box-sizing: border-box;
+  }
+
+  .resume-topbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1em;
+  }
+
+  .theme-toggle {
+    margin-bottom: 0;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--resume-toggle-bg);
+    color: var(--resume-toggle-fg);
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    width: auto;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:focus {
+    background-color: var(--resume-toggle-bg);
+    color: var(--resume-toggle-hover-fg);
   }
 
   .resume-section {
@@ -23,17 +81,17 @@
     align-items: center;
     gap: 1.5em;
     padding-bottom: 1em;
-    border-bottom: 1px dashed #ccc;
+    border-bottom: 1px dashed var(--resume-border);
     margin-bottom: 1.5em;
   }
 
   .headshot-wrap {
     flex-shrink: 0;
-    width: 96px;
-    height: 96px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid #172d86;
+    border: 2px solid var(--resume-accent);
   }
 
   .headshot-wrap img {
@@ -47,7 +105,7 @@
     font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #172d86;
+    color: var(--resume-accent);
     margin-bottom: 0.2em;
   }
 
@@ -61,7 +119,7 @@
     display: flex;
     gap: 1.5em;
     flex-wrap: wrap;
-    color: #555;
+    color: var(--resume-muted);
   }
 
   .resume-body {
@@ -87,8 +145,8 @@
     font-weight: bold;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #172d86;
-    border-bottom: 1px dashed #ccc;
+    color: var(--resume-accent);
+    border-bottom: 1px dashed var(--resume-border);
     padding-bottom: 0.3em;
     margin-bottom: 0.6em;
   }
@@ -111,13 +169,13 @@
 
   .skill-pill {
     display: inline-block;
-    background: #e8ecf8;
-    color: #172d86;
+    background: var(--resume-pill-bg);
+    color: var(--resume-pill-fg);
     font-size: 0.85em;
     padding: 1px 6px;
     border-radius: 3px;
     margin: 2px 2px 2px 0;
-    border: 1px solid #172d86;
+    border: 1px solid var(--resume-pill-border);
   }
 
   .edu-item {
@@ -130,7 +188,7 @@
 
   .edu-school,
   .edu-year {
-    color: #555;
+    color: var(--resume-muted);
   }
 
   .edu-year {
@@ -138,13 +196,13 @@
   }
 
   .objective-text {
-    color: #555;
+    color: var(--resume-muted);
   }
 
   .job {
     margin-bottom: 1.1em;
     padding-bottom: 1.1em;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--resume-border);
   }
 
   .job:last-child {
@@ -168,18 +226,18 @@
 
   .job-date {
     font-family: monospace;
-    color: #555;
+    color: var(--resume-muted);
     white-space: nowrap;
   }
 
   .job-org {
-    color: #172d86;
+    color: var(--resume-accent);
     font-weight: bold;
     margin-bottom: 0.1em;
   }
 
   .job-location {
-    color: #555;
+    color: var(--resume-muted);
     margin-bottom: 0.2em;
   }
 
@@ -198,39 +256,6 @@
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    .resume-header,
-    .sidebar-label,
-    .section-label {
-      border-bottom-color: #333;
-    }
-    .job {
-      border-bottom-color: #333;
-    }
-    .contact-row,
-    .edu-school,
-    .edu-year,
-    .job-date,
-    .job-location,
-    .objective-text {
-      color: #aaa;
-    }
-    .header-text .title-tag,
-    .sidebar-label,
-    .section-label,
-    .job-org {
-      color: #497ef2;
-    }
-    .headshot-wrap {
-      border-color: #497ef2;
-    }
-    .skill-pill {
-      background: #0d1a3a;
-      color: #7fa8ff;
-      border-color: #497ef2;
-    }
-  }
-
   @media print {
     nav {
       display: none;
@@ -243,7 +268,9 @@
 </head>
 <body>
 
-  <h1>Resume</h1>
+  <div class="resume-topbar">
+    <h1>Resume</h1>
+  </div>
   <nav>
     <ul class="no-bullets">
       <li><a class="mute" href="/">Home</a></li>
@@ -260,7 +287,7 @@
 
     <div class="resume-header">
       <div class="headshot-wrap">
-        <img src="headshot.jpg" alt="James Spevak">
+        <img src="headshot.png" alt="">
       </div>
       <div class="header-text">
         <div class="title-tag">Aspiring Arborist &amp; Tree Care Professional</div>
@@ -349,7 +376,7 @@
             </div>
             <div class="job-org">Self-Employed</div>
             <div class="job-location">Rockingham County, VA</div>
-            <p class="job-desc">Managed a small working farm raising goats and chickens; oversaw daily animal care, feeding, health monitoring, and habitat maintenance. Developed a practical understanding of land stewardship, seasonal cycles, and how vegetation and animal welfare interact day to day.</p>
+            <p class="job-desc">Own a small working farm with goats, chickens, and rabbits; set priorities and oversaw animal care, feeding, health monitoring, and habitat maintenance through remote planning and periodic site visits rather than living on the property full-time. Forest and stream management, permaculture-oriented planning, and evaluating potential for aquaculture reinforced a practical grasp of land stewardship, seasonal cycles, and how vegetation and animal welfare interact.</p>
           </div>
 
           <div class="job">
@@ -460,6 +487,52 @@
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
+
+<script>
+  (function () {
+    const storageKey = "resume-theme";
+    const root = document.documentElement;
+    const button = document.getElementById("theme-toggle");
+    if (!button) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let override = localStorage.getItem(storageKey);
+
+    const setButtonLabel = (theme) => {
+      button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    };
+
+    const getSystemTheme = () => (media.matches ? "dark" : "light");
+    const getActiveTheme = () => (override === "light" || override === "dark" ? override : getSystemTheme());
+
+    const applyTheme = () => {
+      const activeTheme = getActiveTheme();
+      if (override === "light" || override === "dark") {
+        root.setAttribute("data-theme", override);
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      setButtonLabel(activeTheme);
+    };
+
+    if (override !== "light" && override !== "dark") {
+      override = null;
+      localStorage.removeItem(storageKey);
+    }
+    applyTheme();
+
+    media.addEventListener("change", function () {
+      if (!override) applyTheme();
+    });
+
+    button.addEventListener("click", function () {
+      const currentTheme = getActiveTheme();
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      override = nextTheme;
+      localStorage.setItem(storageKey, nextTheme);
+      applyTheme();
+    });
+  })();
+</script>
 
 </body>
 </html>
