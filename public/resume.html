@@ -6,81 +6,24 @@
 <title>James’ Resume</title>
 <link rel="stylesheet" href="main.css">
 <style>
-  /* ── Site theme variables ── */
-  :root {
-    --width: 800px;
-    --font-main: sans-serif;
-    --font-secondary: sans-serif;
-    --font-scale: 1em;
-    --background-color: #fff;
-    --html-background-color: #dbdbf0;
-    --heading-color: #000;
-    --text-color: #000;
-    --link-color: #172d86;
-    --link-hover-color: #497ef2;
-    --visited-color: #8b6fcb;
-    --accent: #172d86;
-    --accent-light: #e8ecf8;
-    --muted: #555;
-    --border: #ccc;
-  }
+  /* Resume layout & components only; base colors/typography from main.css */
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background-color: #000000;
-      --html-background-color: #1c1636;
-      --heading-color: #e1e1e1;
-      --text-color: #e1e1e1;
-      --link-color: #fff;
-      --link-hover-color: #497ef2;
-      --visited-color: #8b6fcb;
-      --accent: #497ef2;
-      --accent-light: #0d1a3a;
-      --muted: #aaa;
-      --border: #333;
-    }
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { background-color: var(--html-background-color); }
-
-  body {
-    font-family: var(--font-secondary);
-    font-size: var(--font-scale);
-    margin: auto;
-    max-width: var(--width);
-    background-color: var(--background-color);
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    line-height: 1.75;
-    color: var(--text-color);
-  }
-
-  .page-content a { color: var(--link-color); }
-  .page-content a:visited { color: var(--visited-color); }
-  .page-content a:hover,
-  .page-content a:focus { text-decoration: underline; color: var(--link-hover-color); }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-main);
-    color: var(--heading-color);
-  }
-
-  hr { border: 0; border-top: 1px dashed var(--border); }
-
-  /* ── Page padding (body side padding comes from main.css, same as other pages) ── */
   .page-content {
     padding: 0 0 1em 0;
+    width: 100%;
+    box-sizing: border-box;
   }
 
-  /* ── Resume header ── */
+  .resume-section {
+    margin-bottom: 1.5em;
+  }
+
   .resume-header {
     display: flex;
     align-items: center;
     gap: 1.5em;
     padding-bottom: 1em;
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 1px dashed #ccc;
     margin-bottom: 1.5em;
   }
 
@@ -90,7 +33,7 @@
     height: 96px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid var(--accent);
+    border: 2px solid #172d86;
   }
 
   .headshot-wrap img {
@@ -104,7 +47,7 @@
     font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--accent);
+    color: #172d86;
     margin-bottom: 0.2em;
   }
 
@@ -118,80 +61,97 @@
     display: flex;
     gap: 1.5em;
     flex-wrap: wrap;
-    color: var(--muted);
+    color: #555;
   }
 
-  /* ── Two-column layout ── */
   .resume-body {
     display: grid;
-    grid-template-columns: 195px 1fr;
+    grid-template-columns: 195px minmax(0, 1fr);
     gap: 2em;
+    width: 100%;
+    box-sizing: border-box;
   }
 
-  /* ── Sidebar ── */
-  .sidebar-section { margin-bottom: 1.4em; }
+  /* Lets the experience column use the full remaining width inside the 800px body */
+  main.main {
+    min-width: 0;
+  }
 
-  .sidebar-label {
+  .sidebar-section {
+    margin-bottom: 1.4em;
+  }
+
+  .sidebar-label,
+  .section-label {
     font-size: 0.8em;
     font-weight: bold;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px dashed var(--border);
+    color: #172d86;
+    border-bottom: 1px dashed #ccc;
     padding-bottom: 0.3em;
     margin-bottom: 0.6em;
   }
 
-  .skill-group { margin-bottom: 0.75em; }
+  .section-label {
+    margin-bottom: 1em;
+  }
+
+  .skill-group {
+    margin-bottom: 0.75em;
+  }
 
   .skill-group-title {
     font-size: 0.85em;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: var(--heading-color);
     margin-bottom: 0.3em;
   }
 
   .skill-pill {
     display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent);
+    background: #e8ecf8;
+    color: #172d86;
     font-size: 0.85em;
     padding: 1px 6px;
     border-radius: 3px;
     margin: 2px 2px 2px 0;
-    border: 1px solid var(--accent);
+    border: 1px solid #172d86;
   }
 
-  .edu-item { margin-bottom: 0.7em; }
-  .edu-degree { font-weight: bold; color: var(--heading-color); }
-  .edu-school { color: var(--muted); }
-  .edu-year { color: var(--muted); font-family: monospace; }
+  .edu-item {
+    margin-bottom: 0.7em;
+  }
 
-  .objective-text { color: var(--muted); line-height: 1.75; }
-
-  /* ── Main content ── */
-  .section { margin-bottom: 1.5em; }
-
-  .section-label {
-    font-size: 0.8em;
+  .edu-degree {
     font-weight: bold;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 0.3em;
-    margin-bottom: 1em;
+  }
+
+  .edu-school,
+  .edu-year {
+    color: #555;
+  }
+
+  .edu-year {
+    font-family: monospace;
+  }
+
+  .objective-text {
+    color: #555;
   }
 
   .job {
     margin-bottom: 1.1em;
     padding-bottom: 1.1em;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #ccc;
   }
 
-  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .job:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
 
   .job-header {
     display: flex;
@@ -202,62 +162,82 @@
     margin-bottom: 0.1em;
   }
 
-  .job-title { font-weight: bold; color: var(--heading-color); }
+  .job-title {
+    font-weight: bold;
+  }
 
   .job-date {
     font-family: monospace;
-    color: var(--muted);
+    color: #555;
     white-space: nowrap;
   }
 
   .job-org {
-    color: var(--accent);
+    color: #172d86;
     font-weight: bold;
     margin-bottom: 0.1em;
   }
 
-  .job-location { color: var(--muted); margin-bottom: 0.2em; }
-
-  .job-desc { color: var(--text-color); line-height: 1.75; margin-top: 0.3em; margin-bottom: 0; }
-
-  .highlight-note {
-    display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 0.72em;
-    font-weight: bold;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 1px 7px;
-    border-radius: 3px;
-    margin-bottom: 0.3em;
-    border: 1px solid var(--accent);
+  .job-location {
+    color: #555;
+    margin-bottom: 0.2em;
   }
 
-  /* ── Responsive ── */
+  .job-desc {
+    margin-top: 0.3em;
+    margin-bottom: 0;
+  }
+
   @media (max-width: 600px) {
-    .resume-body { grid-template-columns: 1fr; }
-    .resume-header { flex-direction: column; align-items: flex-start; }
-  }
-
-  @media (max-width: 864px) {
-    html { background-color: transparent; }
+    .resume-body {
+      grid-template-columns: 1fr;
+    }
+    .resume-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   @media (prefers-color-scheme: dark) {
-    html { background-color: #1c1636; }
-    body { color: #e1e1e1; background-color: #000; }
-    .page-content a { color: #e1e1e1; }
-    .page-content a:visited { color: #8b6fcb; }
-    .page-content a:hover,
-    .page-content a:focus { color: #497ef2; }
-    .skill-pill { color: #7fa8ff; border-color: #497ef2; }
+    .resume-header,
+    .sidebar-label,
+    .section-label {
+      border-bottom-color: #333;
+    }
+    .job {
+      border-bottom-color: #333;
+    }
+    .contact-row,
+    .edu-school,
+    .edu-year,
+    .job-date,
+    .job-location,
+    .objective-text {
+      color: #aaa;
+    }
+    .header-text .title-tag,
+    .sidebar-label,
+    .section-label,
+    .job-org {
+      color: #497ef2;
+    }
+    .headshot-wrap {
+      border-color: #497ef2;
+    }
+    .skill-pill {
+      background: #0d1a3a;
+      color: #7fa8ff;
+      border-color: #497ef2;
+    }
   }
 
   @media print {
-    nav { display: none; }
-    html, body { background: white; color: black; }
-    .page-content { padding: 1em; }
+    nav {
+      display: none;
+    }
+    .page-content {
+      padding: 1em;
+    }
   }
 </style>
 </head>
@@ -359,8 +339,8 @@
 
       <main class="main">
 
-        <div class="section">
-          <div class="section-label">Relevant Experience</div>
+        <div class="resume-section">
+          <div class="section-label">Experience</div>
 
           <div class="job">
             <div class="job-header">
@@ -369,7 +349,7 @@
             </div>
             <div class="job-org">Self-Employed</div>
             <div class="job-location">Rockingham County, VA</div>
-            <p class="job-desc">Manage a small working farm raising goats and chickens, overseeing daily animal care, feeding, health monitoring, and habitat maintenance. Developed a practical understanding of land stewardship, seasonal cycles, and the relationship between healthy vegetation and animal welfare. This hands-on experience with living systems and outdoor environments reinforces a natural fit for arboricultural work.</p>
+            <p class="job-desc">Managed a small working farm raising goats and chickens; oversaw daily animal care, feeding, health monitoring, and habitat maintenance. Developed a practical understanding of land stewardship, seasonal cycles, and how vegetation and animal welfare interact day to day.</p>
           </div>
 
           <div class="job">
@@ -379,7 +359,6 @@
             </div>
             <div class="job-org">Real Estate Investment &amp; Family Construction Business</div>
             <div class="job-location">Harrisonburg, VA</div>
-            <span class="highlight-note">Most Relevant</span>
             <p class="job-desc">Purchased, upgraded, and managed a single-family investment property, overseeing all aspects of exterior and interior improvement. Worked hands-on with construction crews on home renovation projects — including yard work, drainage, and landscaping. Developed a keen eye for property condition, structural integrity, and outdoor safety. Gained practical experience operating tools, coordinating with tradespeople, and managing projects from planning through completion.</p>
           </div>
 
@@ -390,7 +369,7 @@
             </div>
             <div class="job-org">Exhibits Southwest</div>
             <div class="job-location">Phoenix, AZ</div>
-            <p class="job-desc">Operated CNC machinery in a production environment, cutting and shaping wood components to precise specifications for custom cabinetry. Developed hands-on expertise with wood grain, material behavior, and tooling — directly relevant to understanding tree biology and timber structure. Maintained strict quality standards and performed routine machine maintenance. Also operated a forklift to move heavy material loads throughout the facility, demonstrating comfort with large equipment and the safety discipline that tree work demands — maneuvering heavy machinery in tight spaces with precision and care.</p>
+            <p class="job-desc">Operated CNC machinery in a production environment, cutting and shaping wood components to precise specifications for custom cabinetry. Built practical familiarity with wood grain, material behavior, and tooling. Maintained strict quality standards and performed routine machine maintenance. Operated a forklift to move heavy material through the facility, including careful maneuvering in tight spaces.</p>
           </div>
 
           <div class="job">
@@ -400,7 +379,7 @@
             </div>
             <div class="job-org">Gary Crummett &amp; Sons</div>
             <div class="job-location">Harrisonburg, VA</div>
-            <p class="job-desc">Performed residential custom home framing as part of a skilled framing crew. Work involved heavy physical labor, precise measurement, and safe handling of large lumber throughout all stages of structural framing. Gained deep familiarity with wood species, grain characteristics, and load-bearing properties — knowledge that translates directly to assessing tree structure and health in the field. Reinforced the discipline of working safely at height and coordinating closely with a team on complex, physically demanding tasks.</p>
+            <p class="job-desc">Performed residential custom home framing as part of a skilled framing crew. Work involved heavy physical labor, precise measurement, and safe handling of large lumber through all stages of structural framing. Developed familiarity with wood species, grain characteristics, and how loads move through a frame. Worked at height when required and coordinated closely with the crew on demanding, fast-paced tasks.</p>
           </div>
 
           <div class="job">
@@ -415,7 +394,7 @@
 
         </div>
 
-        <div class="section">
+        <div class="resume-section">
           <div class="section-label">Additional Work History</div>
 
           <div class="job">
@@ -425,7 +404,7 @@
             </div>
             <div class="job-org">Charles Schwab</div>
             <div class="job-location">Austin, TX</div>
-            <p class="job-desc">Developed test automation code in C# for a microservice orchestration application. Refactored the test suite to support parallel test execution, integrated LaunchDarkly to mock downstream service failures, and implemented retry policies using Polly — demonstrating systematic problem-solving, precision under complexity, and a disciplined approach to quality that translates well to any technical field.</p>
+            <p class="job-desc">Developed test automation code in C# for a microservice orchestration application. Refactored the test suite to support parallel test execution, integrated LaunchDarkly to mock downstream service failures, and implemented retry policies using Polly. Focused on systematic debugging, clear expectations for quality, and reliable delivery under complex dependencies.</p>
           </div>
 
           <div class="job">
@@ -435,7 +414,7 @@
             </div>
             <div class="job-org">CSRA (acquired by General Dynamics) in contract with EPA Energy Star Portfolio Manager project</div>
             <div class="job-location">Arlington, VA</div>
-            <p class="job-desc">Full-stack software engineer on the EPA's Energy Star Portfolio Manager — a federal platform used by building owners and managers nationwide to track and reduce energy consumption. Working directly within the EPA's environmental mission provided a meaningful connection to conservation and ecological stewardship that continues to shape a career oriented toward the natural world. Rapidly grew from junior developer to owning complex features, demonstrating initiative, independent learning, and commitment to work that has real environmental impact.</p>
+            <p class="job-desc">Full-stack software engineer on the EPA's Energy Star Portfolio Manager — a federal platform used by building owners and managers nationwide to track and reduce energy consumption. Collaborated in a context where efficiency and environmental reporting were central to the product. Grew from junior developer to owning complex features, with emphasis on initiative, independent learning, and sustained ownership of production systems.</p>
           </div>
 
           <div class="job">
@@ -445,7 +424,7 @@
             </div>
             <div class="job-org">Accenture Federal Services in contract with USPS Product Tracking system</div>
             <div class="job-location">Washington, DC</div>
-            <p class="job-desc">Database-focused development on large-scale government systems. Identified and resolved performance bottlenecks independently, showing analytical thinking and follow-through that translates well to diagnosing tree health and site conditions.</p>
+            <p class="job-desc">Database-focused development on large-scale government systems. Identified and resolved performance bottlenecks independently, tracing issues through layers of legacy logic and data volume.</p>
           </div>
 
           <div class="job">
@@ -455,7 +434,7 @@
             </div>
             <div class="job-org">Wimberley, Inc.</div>
             <div class="job-location">Winchester, VA</div>
-            <p class="job-desc">Performed production duties at a manufacturer of professional camera equipment, working to exacting quality standards. Developed a meticulous attention to detail and a consistent standard of craftsmanship — habits that carry directly into precise, safety-conscious tree care work.</p>
+            <p class="job-desc">Performed production duties at a manufacturer of professional camera equipment, working to exacting quality standards. Emphasized repeatable accuracy, careful handling of finished assemblies, and steady pace without sacrificing precision.</p>
           </div>
 
           <div class="job">
@@ -465,7 +444,7 @@
             </div>
             <div class="job-org">Huffman Trailer Sales</div>
             <div class="job-location">Harrisonburg, VA</div>
-            <p class="job-desc">Assisted customers at the parts counter with identifying components, hardware, and accessories; looked up parts from diagrams and vendor catalogs; pulled and staged orders and maintained organized stock. Worked closely with the service department to supply correct parts on time. Built attention to detail, mechanical vocabulary, and problem-solving when matching parts to real-world trailer and towing setups — relevant to equipment maintenance and safe rigging in hands-on outdoor work.</p>
+            <p class="job-desc">Assisted customers at the parts counter with identifying components, hardware, and accessories; looked up parts from diagrams and vendor catalogs; pulled and staged orders and maintained organized stock. Worked closely with the service department to supply correct parts on time. Learned to translate vague descriptions into the right part numbers and to double-check fitment against real-world trailer and towing configurations.</p>
           </div>
 
         </div>
