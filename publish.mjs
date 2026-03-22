@@ -27,6 +27,7 @@ const NAV_ITEMS = [
   { slug: 'blogroll', label: 'Blogroll' },
   // { slug: 'follows', label: 'Follows' }, // Temporarily removed
   { slug: 'blog', label: 'Blog' },
+  { slug: 'resume', label: 'Resume' },
 ]
 
 const MONTHS = [
