@@ -2,6 +2,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "resume:pdf": "node generate-resume-pdf.mjs",
     "publish": "node publish.mjs",
     "publish:blog": "node publish.mjs --blog-only"
   },
