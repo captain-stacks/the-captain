@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>James’ Resume</title>
+<title>James' Resume</title>
 <link rel="stylesheet" href="main.css">
 <style>
-  /* Resume layout & components only; base colors/typography from main.css */
   :root {
     --resume-accent: #172d86;
     --resume-border: #ccc;
@@ -18,253 +17,55 @@
     --resume-toggle-fg: #497ef2;
     --resume-toggle-hover-fg: #172d86;
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --resume-accent: #497ef2;
-      --resume-border: #333;
-      --resume-muted: #aaa;
-      --resume-pill-bg: #0d1a3a;
-      --resume-pill-fg: #7fa8ff;
-      --resume-pill-border: #497ef2;
+      --resume-accent: #497ef2; --resume-border: #333; --resume-muted: #aaa;
+      --resume-pill-bg: #0d1a3a; --resume-pill-fg: #7fa8ff; --resume-pill-border: #497ef2;
     }
   }
-
   :root[data-theme="dark"] {
-    --resume-accent: #497ef2;
-    --resume-border: #333;
-    --resume-muted: #aaa;
-    --resume-pill-bg: #0d1a3a;
-    --resume-pill-fg: #7fa8ff;
-    --resume-pill-border: #497ef2;
+    --resume-accent: #497ef2; --resume-border: #333; --resume-muted: #aaa;
+    --resume-pill-bg: #0d1a3a; --resume-pill-fg: #7fa8ff; --resume-pill-border: #497ef2;
   }
-
-  .page-content {
-    padding: 0 0 1em 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .resume-topbar {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 1em;
-  }
-
-  .theme-toggle {
-    margin-bottom: 0;
-    padding: 0.5rem 0.75rem;
-    background-color: var(--resume-toggle-bg);
-    color: var(--resume-toggle-fg);
-    border: none;
-    border-radius: 5px;
-    font-size: 1rem;
-    line-height: 1.2;
-    text-align: center;
-    width: auto;
-    cursor: pointer;
-  }
-
-  .theme-toggle:hover,
-  .theme-toggle:focus {
-    background-color: var(--resume-toggle-bg);
-    color: var(--resume-toggle-hover-fg);
-  }
-
-  .resume-section {
-    margin-bottom: 1.5em;
-  }
-
-  .resume-header {
-    display: flex;
-    align-items: center;
-    gap: 1.5em;
-    padding-bottom: 1em;
-    border-bottom: 1px dashed var(--resume-border);
-    margin-bottom: 1.5em;
-  }
-
-  .headshot-wrap {
-    flex-shrink: 0;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid var(--resume-accent);
-  }
-
-  .headshot-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 62%;
-  }
-
-  .header-text .title-tag {
-    font-size: 0.8em;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--resume-accent);
-    margin-bottom: 0.2em;
-  }
-
-  .header-text .resume-name {
-    font-size: 1.7em;
-    margin-bottom: 0.4em;
-    line-height: 1.1;
-  }
-
-  .contact-row {
-    display: flex;
-    gap: 1.5em;
-    flex-wrap: wrap;
-    color: var(--resume-muted);
-  }
-
-  .resume-body {
-    display: grid;
-    grid-template-columns: 195px minmax(0, 1fr);
-    gap: 2em;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* Lets the experience column use the full remaining width inside the 800px body */
-  main.main {
-    min-width: 0;
-  }
-
-  .sidebar-section {
-    margin-bottom: 1.4em;
-  }
-
-  .sidebar-label,
-  .section-label {
-    font-size: 0.8em;
-    font-weight: bold;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--resume-accent);
-    border-bottom: 1px dashed var(--resume-border);
-    padding-bottom: 0.3em;
-    margin-bottom: 0.6em;
-  }
-
-  .section-label {
-    margin-bottom: 1em;
-  }
-
-  .skill-group {
-    margin-bottom: 0.75em;
-  }
-
-  .skill-group-title {
-    font-size: 0.85em;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 0.3em;
-  }
-
-  .skill-pill {
-    display: inline-block;
-    background: var(--resume-pill-bg);
-    color: var(--resume-pill-fg);
-    font-size: 0.85em;
-    padding: 1px 6px;
-    border-radius: 3px;
-    margin: 2px 2px 2px 0;
-    border: 1px solid var(--resume-pill-border);
-  }
-
-  .edu-item {
-    margin-bottom: 0.7em;
-  }
-
-  .edu-degree {
-    font-weight: bold;
-  }
-
-  .edu-school,
-  .edu-year {
-    color: var(--resume-muted);
-  }
-
-  .edu-year {
-    font-family: monospace;
-  }
-
-  .objective-text {
-    color: var(--resume-muted);
-  }
-
-  .job {
-    margin-bottom: 1.1em;
-    padding-bottom: 1.1em;
-    border-bottom: 1px solid var(--resume-border);
-  }
-
-  .job:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5em;
-    flex-wrap: wrap;
-    margin-bottom: 0.1em;
-  }
-
-  .job-title {
-    font-weight: bold;
-  }
-
-  .job-date {
-    font-family: monospace;
-    color: var(--resume-muted);
-    white-space: nowrap;
-  }
-
-  .job-org {
-    color: var(--resume-accent);
-    font-weight: bold;
-    margin-bottom: 0.1em;
-  }
-
-  .job-location {
-    color: var(--resume-muted);
-    margin-bottom: 0.2em;
-  }
-
-  .job-desc {
-    margin-top: 0.3em;
-    margin-bottom: 0;
-  }
-
+  .page-content { padding: 0 0 1em 0; width: 100%; box-sizing: border-box; }
+  .resume-topbar { display: flex; justify-content: flex-start; align-items: center; gap: 1em; }
+  .theme-toggle { margin-bottom: 0; padding: 0.5rem 0.75rem; background-color: var(--resume-toggle-bg); color: var(--resume-toggle-fg); border: none; border-radius: 5px; font-size: 1rem; line-height: 1.2; text-align: center; width: auto; cursor: pointer; }
+  .theme-toggle:hover, .theme-toggle:focus { background-color: var(--resume-toggle-bg); color: var(--resume-toggle-hover-fg); }
+  .resume-section { margin-bottom: 1.5em; }
+  .resume-header { display: flex; align-items: center; gap: 1.5em; padding-bottom: 1em; border-bottom: 1px dashed var(--resume-border); margin-bottom: 1.5em; }
+  .headshot-wrap { flex-shrink: 0; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; border: 2px solid var(--resume-accent); }
+  .headshot-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .header-text .title-tag { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.12em; color: var(--resume-accent); margin-bottom: 0.2em; }
+  .header-text .resume-name { font-size: 1.7em; margin-bottom: 0.4em; line-height: 1.1; }
+  .contact-row { display: flex; gap: 1.5em; flex-wrap: wrap; color: var(--resume-muted); }
+  .resume-body { display: grid; grid-template-columns: 195px minmax(0, 1fr); gap: 2em; width: 100%; box-sizing: border-box; }
+  main.main { min-width: 0; }
+  .sidebar-section { margin-bottom: 1.4em; }
+  .sidebar-label, .section-label { font-size: 0.8em; font-weight: bold; letter-spacing: 0.15em; text-transform: uppercase; color: var(--resume-accent); border-bottom: 1px dashed var(--resume-border); padding-bottom: 0.3em; margin-bottom: 0.6em; }
+  .section-label { margin-bottom: 1em; }
+  .skill-group { margin-bottom: 0.75em; }
+  .skill-group-title { font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.3em; }
+  .skill-pill { display: inline-block; background: var(--resume-pill-bg); color: var(--resume-pill-fg); font-size: 0.85em; padding: 1px 6px; border-radius: 3px; margin: 2px 2px 2px 0; border: 1px solid var(--resume-pill-border); }
+  .edu-item { margin-bottom: 0.7em; }
+  .edu-degree { font-weight: bold; }
+  .edu-school, .edu-year { color: var(--resume-muted); }
+  .edu-year { font-family: monospace; }
+  .objective-text { color: var(--resume-muted); }
+  .job { margin-bottom: 1.1em; padding-bottom: 1.1em; border-bottom: 1px solid var(--resume-border); }
+  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5em; flex-wrap: wrap; margin-bottom: 0.1em; }
+  .job-title { font-weight: bold; }
+  .job-date { font-family: monospace; color: var(--resume-muted); white-space: nowrap; }
+  .job-org { color: var(--resume-accent); font-weight: bold; margin-bottom: 0.1em; }
+  .job-location { color: var(--resume-muted); margin-bottom: 0.2em; }
+  .job-desc { margin-top: 0.3em; margin-bottom: 0; }
   @media (max-width: 600px) {
-    .resume-body {
-      grid-template-columns: 1fr;
-    }
-    .resume-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    .resume-body { grid-template-columns: 1fr; }
+    .resume-header { flex-direction: column; align-items: flex-start; }
   }
-
   @media print {
-    .resume-topbar,
-    nav,
-    body > footer {
-      display: none;
-    }
-    .page-content {
-      padding: 1em;
-    }
+    .resume-topbar, nav, body > footer { display: none; }
+    .page-content { padding: 1em; }
   }
 </style>
 </head>
@@ -314,7 +115,6 @@
 
         <div class="sidebar-section">
           <div class="sidebar-label">Transferable Skills</div>
-
           <div class="skill-group">
             <div class="skill-group-title">Outdoor &amp; Physical</div>
             <span class="skill-pill">Property assessment</span>
@@ -322,7 +122,6 @@
             <span class="skill-pill">Equipment operation</span>
             <span class="skill-pill">Safety awareness</span>
           </div>
-
           <div class="skill-group">
             <div class="skill-group-title">Construction &amp; Trade</div>
             <span class="skill-pill">Home renovation</span>
@@ -332,7 +131,6 @@
             <span class="skill-pill">Hand tools</span>
             <span class="skill-pill">Machine maintenance</span>
           </div>
-
           <div class="skill-group">
             <div class="skill-group-title">Professional</div>
             <span class="skill-pill">Client relations</span>
@@ -343,20 +141,25 @@
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-label">Education</div>
+          <div class="sidebar-label">Hobbies</div>
+          <span class="skill-pill">Fermentation</span>
+          <span class="skill-pill">Vibe coding</span>
+          <span class="skill-pill">Rock climbing</span>
+          <span class="skill-pill">Hiking</span>
+        </div>
 
+        <div class="sidebar-section">
+          <div class="sidebar-label">Education</div>
           <div class="edu-item">
             <div class="edu-degree">Oracle Certified Professional</div>
             <div class="edu-school">Java SE 7 Programmer</div>
             <div class="edu-year">2013</div>
           </div>
-
           <div class="edu-item">
             <div class="edu-degree">B.S. Computer Science</div>
             <div class="edu-school">James Madison University</div>
             <div class="edu-year">2012 · Mathematics Minor</div>
           </div>
-
           <div class="edu-item">
             <div class="edu-degree">A.A.S. Science</div>
             <div class="edu-school">Lord Fairfax Community College</div>
@@ -369,7 +172,17 @@
       <main class="main">
 
         <div class="resume-section">
-          <div class="section-label">Experience</div>
+          <div class="section-label">Most Relevant Experience</div>
+
+          <div class="job">
+            <div class="job-header">
+              <div class="job-title">Cabinet Production CNC Machinist</div>
+              <div class="job-date">Mar 2025 – Apr 2026</div>
+            </div>
+            <div class="job-org">Exhibits Southwest</div>
+            <div class="job-location">Phoenix, AZ</div>
+            <p class="job-desc">Operated CNC machinery in a production environment, cutting and shaping wood components to precise specifications for custom cabinetry. Built practical familiarity with wood grain, material behavior, and tooling. Maintained strict quality standards and performed routine machine maintenance, and worked closely with the edge banding technician to coordinate sequencing and keep production moving efficiently. Operated a forklift to move heavy material through the facility, including careful maneuvering in tight spaces.</p>
+          </div>
 
           <div class="job">
             <div class="job-header">
@@ -386,19 +199,9 @@
               <div class="job-title">Property Owner &amp; Renovator</div>
               <div class="job-date">Jun 2016 – May 2022</div>
             </div>
-            <div class="job-org">Real Estate Investment &amp; Family Construction Business</div>
-            <div class="job-location">Harrisonburg, VA</div>
+            <div class="job-org">Self-Employed</div>
+            <div class="job-location">Rockingham County, VA</div>
             <p class="job-desc">Purchased, upgraded, and managed a single-family investment property, overseeing all aspects of exterior and interior improvement. Worked hands-on with construction crews on home renovation projects — including yard work, drainage, and landscaping. Developed a keen eye for property condition, structural integrity, and outdoor safety. Gained practical experience operating tools, coordinating with tradespeople, and managing projects from planning through completion.</p>
-          </div>
-
-          <div class="job">
-            <div class="job-header">
-              <div class="job-title">Cabinet Production CNC Machinist</div>
-              <div class="job-date">Mar 2025 – Apr 2026</div>
-            </div>
-            <div class="job-org">Exhibits Southwest</div>
-            <div class="job-location">Phoenix, AZ</div>
-            <p class="job-desc">Operated CNC machinery in a production environment, cutting and shaping wood components to precise specifications for custom cabinetry. Built practical familiarity with wood grain, material behavior, and tooling. Maintained strict quality standards and performed routine machine maintenance. Operated a forklift to move heavy material through the facility, including careful maneuvering in tight spaces.</p>
           </div>
 
           <div class="job">
@@ -416,7 +219,7 @@
               <div class="job-title">Construction Labor Volunteer</div>
               <div class="job-date">Mar 2018</div>
             </div>
-            <div class="job-org">Grace Covenant Church — Missionary Trip</div>
+            <div class="job-org">Grace Covenant Church</div>
             <div class="job-location">Puerto Montt, Chile</div>
             <p class="job-desc">Traveled internationally with a mission team to provide construction support. Performed physical labor on an orphanage build site alongside skilled tradespeople, demonstrating initiative, adaptability, and commitment to service in demanding conditions.</p>
           </div>
@@ -438,12 +241,12 @@
 
           <div class="job">
             <div class="job-header">
-              <div class="job-title">Software Engineer</div>
-              <div class="job-date">Jun 2012 – Jan 2017</div>
+              <div class="job-title">Trailer Parts Associate</div>
+              <div class="job-date">Aug 2020 – Jun 2021</div>
             </div>
-            <div class="job-org">CSRA (acquired by General Dynamics) in contract with EPA Energy Star Portfolio Manager project</div>
-            <div class="job-location">Arlington, VA</div>
-            <p class="job-desc">Full-stack software engineer on the EPA's Energy Star Portfolio Manager — a federal platform used by building owners and managers nationwide to track and reduce energy consumption. Collaborated in a context where efficiency and environmental reporting were central to the product. Grew from junior developer to owning complex features, with emphasis on initiative, independent learning, and sustained ownership of production systems.</p>
+            <div class="job-org">Huffman Trailer Sales</div>
+            <div class="job-location">Harrisonburg, VA</div>
+            <p class="job-desc">Assisted customers at the parts counter with identifying components, hardware, and accessories; looked up parts from diagrams and vendor catalogs; pulled and staged orders and maintained organized stock. Worked closely with the service department to supply correct parts on time. Learned to translate vague descriptions into the right part numbers and to double-check fitment against real-world trailer and towing configurations.</p>
           </div>
 
           <div class="job">
@@ -458,22 +261,22 @@
 
           <div class="job">
             <div class="job-header">
+              <div class="job-title">Software Engineer</div>
+              <div class="job-date">Jun 2012 – Jan 2017</div>
+            </div>
+            <div class="job-org">CSRA (acquired by General Dynamics) in contract with EPA Energy Star Portfolio Manager project</div>
+            <div class="job-location">Arlington, VA</div>
+            <p class="job-desc">Full-stack software engineer on the EPA's Energy Star Portfolio Manager — a federal platform used by building owners and managers nationwide to track and reduce energy consumption. Collaborated in a context where efficiency and environmental reporting were central to the product. Grew from junior developer to owning complex features, with emphasis on initiative, independent learning, and sustained ownership of production systems.</p>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
               <div class="job-title">Small Scale Manufacturing Production</div>
               <div class="job-date">Feb 2008 – Aug 2011</div>
             </div>
             <div class="job-org">Wimberley, Inc.</div>
             <div class="job-location">Winchester, VA</div>
             <p class="job-desc">Performed production duties at a manufacturer of professional camera equipment, working to exacting quality standards. Emphasized repeatable accuracy, careful handling of finished assemblies, and steady pace without sacrificing precision.</p>
-          </div>
-
-          <div class="job">
-            <div class="job-header">
-              <div class="job-title">Trailer Parts Associate</div>
-              <div class="job-date">Jun 2006 – Jan 2008</div>
-            </div>
-            <div class="job-org">Huffman Trailer Sales</div>
-            <div class="job-location">Harrisonburg, VA</div>
-            <p class="job-desc">Assisted customers at the parts counter with identifying components, hardware, and accessories; looked up parts from diagrams and vendor catalogs; pulled and staged orders and maintained organized stock. Worked closely with the service department to supply correct parts on time. Learned to translate vague descriptions into the right part numbers and to double-check fitment against real-world trailer and towing configurations.</p>
           </div>
 
         </div>
@@ -498,34 +301,17 @@
     if (!button) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     let override = localStorage.getItem(storageKey);
-
-    const setButtonLabel = (theme) => {
-      button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
-    };
-
+    const setButtonLabel = (theme) => { button.textContent = theme === "dark" ? "Light mode" : "Dark mode"; };
     const getSystemTheme = () => (media.matches ? "dark" : "light");
     const getActiveTheme = () => (override === "light" || override === "dark" ? override : getSystemTheme());
-
     const applyTheme = () => {
       const activeTheme = getActiveTheme();
-      if (override === "light" || override === "dark") {
-        root.setAttribute("data-theme", override);
-      } else {
-        root.removeAttribute("data-theme");
-      }
+      if (override === "light" || override === "dark") { root.setAttribute("data-theme", override); } else { root.removeAttribute("data-theme"); }
       setButtonLabel(activeTheme);
     };
-
-    if (override !== "light" && override !== "dark") {
-      override = null;
-      localStorage.removeItem(storageKey);
-    }
+    if (override !== "light" && override !== "dark") { override = null; localStorage.removeItem(storageKey); }
     applyTheme();
-
-    media.addEventListener("change", function () {
-      if (!override) applyTheme();
-    });
-
+    media.addEventListener("change", function () { if (!override) applyTheme(); });
     button.addEventListener("click", function () {
       const currentTheme = getActiveTheme();
       const nextTheme = currentTheme === "dark" ? "light" : "dark";
