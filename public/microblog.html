@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    .microblog-post {
+      border-bottom: 1px solid #ccc;
+      padding: 1em 0;
+    }
+    .microblog-post:last-child { border-bottom: none; }
+    .microblog-content p { margin: 0 0 0.5em; }
+    .microblog-content p:last-child { margin-bottom: 0; }
+    .microblog-content img { max-width: 100%; display: block; margin: 0.5em 0; border-radius: 4px; }
+    .microblog-meta {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      margin-top: 0.5em;
+      font-size: 0.85rem;
+      color: #666;
+    }
+    @media (prefers-color-scheme: dark) {
+      .microblog-post { border-color: #444; }
+      .microblog-meta { color: #aaa; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Microblog</h1>
+    <nav>
+    <ul class="no-bullets">
+      <li><a class="mute" href="/">Home</a></li>
+      <li><a class="mute" href="now">Now</a></li>
+      <li><a class="mute" href="about">About</a></li>
+      <li><a class="mute" href="bookshelf">Bookshelf</a></li>
+      <li><a class="mute" href="blogroll">Blogroll</a></li>
+      <li><a class="mute" href="https://blog.thecaptain.dev">Blog</a></li>
+      <li class="active">Microblog</li>
+      <li><a class="mute" href="resume">Resume</a></li>
+    </ul>
+  </nav>
+    <section class="microblog" id="posts">
+      <p id="loading">Loading posts&hellip;</p>
+    </section>
+  </main>
+  <footer>
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
+    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
+    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
+  </footer>
+  <script>const NPUB = 'npub1vlprg9j8u5l92az0zd6yd8ks7tl560v8ssepdkn07nwekdl9rs4saccfwp'</script>
+  <script src="microblog.js"></script>
+</body>
+</html>
