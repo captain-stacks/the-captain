@@ -166,7 +166,8 @@ function loadPosts() {
           } else if (msg[1] === noteSubId && e.kind === 1) {
             const isReply = e.tags.some(t => t[0] === 'e')
             const isMention = e.tags.some(t => t[0] === 'p')
-            if (!seen.has(e.id) && !isReply && !isMention && !reactedTo.has(e.id)) {
+            const isQuote = e.tags.some(t => t[0] === 'q')
+            if (!seen.has(e.id) && !isReply && !isMention && !isQuote && !reactedTo.has(e.id)) {
               seen.add(e.id)
               onFirst()
               const article = renderPost(e)
