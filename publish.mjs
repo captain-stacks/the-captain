@@ -1468,6 +1468,53 @@ function noteEncode(hexId) {
   return 'note1' + [...data, ...ckWords].map(v => CHARSET[v]).join('')
 }
 
+function neventEncode(hexId, relayUrl) {
+  const CHARSET = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l'
+  // Build TLV-encoded payload: type 0 (event_id) + type 1 (relay)
+  const tlvData = []
+  // Type 0: event_id (32 bytes)
+  tlvData.push(0) // type
+  tlvData.push(32) // length
+  const eventBytes = hexId.match(/.{2}/g).map(h => parseInt(h, 16))
+  tlvData.push(...eventBytes)
+  // Type 1: relay (optional)
+  if (relayUrl) {
+    tlvData.push(1) // type
+    const relayBytes = new TextEncoder().encode(relayUrl)
+    tlvData.push(relayBytes.length) // length
+    tlvData.push(...relayBytes)
+  }
+  
+  // Convert to 5-bit encoding
+  const data = []
+  let acc = 0, bits = 0
+  for (const b of tlvData) {
+    acc = (acc << 8) | b
+    bits += 8
+    while (bits >= 5) { bits -= 5; data.push((acc >> bits) & 31) }
+  }
+  if (bits > 0) data.push((acc << (5 - bits)) & 31)
+  
+  // Calculate bech32 checksum
+  function polymod(values) {
+    const GEN = [0x3b6a57b2n, 0x26508e6dn, 0x1ea119fan, 0x3d4233ddn, 0x2a1462b3n]
+    let chk = 1n
+    for (const v of values) {
+      const top = chk >> 25n
+      chk = ((chk & 0x1ffffffn) << 5n) ^ BigInt(v)
+      for (let i = 0; i < 5; i++) if ((top >> BigInt(i)) & 1n) chk ^= GEN[i]
+    }
+    return chk
+  }
+  const hrp = 'nevent'
+  const hrpExpand = [...hrp].map(c => c.charCodeAt(0) >> 5)
+    .concat([0], [...hrp].map(c => c.charCodeAt(0) & 31))
+  const checksum = polymod([...hrpExpand, ...data, 0, 0, 0, 0, 0, 0]) ^ 1n
+  const ckWords = []
+  for (let i = 5; i >= 0; i--) ckWords.push(Number((checksum >> BigInt(i * 5)) & 31n))
+  return 'nevent1' + [...data, ...ckWords].map(v => CHARSET[v]).join('')
+}
+
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -1514,10 +1561,10 @@ function insertPost(article) {
   container.appendChild(article)
 }
 
-function renderPost(event) {
+function renderPost(event, relay) {
   const date = new Date(event.created_at * 1000)
   const dateStr = date.toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-  const noteId = noteEncode(event.id)
+  const nevent = neventEncode(event.id, relay)
   const article = document.createElement('article')
   article.className = 'microblog-post'
   article.dataset.ts = event.created_at
@@ -1525,7 +1572,7 @@ function renderPost(event) {
     '<div class="microblog-content"><p>' + renderContent(event.content) + '</p></div>' +
     '<div class="microblog-meta">' +
       '<time datetime="' + date.toISOString() + '">' + dateStr + '</time>' +
-      '<a class="mute" href="https://njump.me/' + noteId + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197;</a>' +
+      '<a class="mute" href="https://njump.me/' + nevent + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197;</a>' +
     '</div>'
   return article
 }
@@ -1584,7 +1631,7 @@ function loadPosts() {
             if (!seen.has(e.id) && !isReply && !isMention && !reactedTo.has(e.id)) {
               seen.add(e.id)
               onFirst()
-              const article = renderPost(e)
+              const article = renderPost(e, url)
               renderedNotes.set(e.id, article)
               insertPost(article)
             }
