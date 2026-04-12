@@ -157,7 +157,7 @@ function renderPost(event, relay) {
     '<div class="microblog-content"><p>' + renderContent(event.content) + '</p></div>' +
     '<div class="microblog-meta">' +
       '<time datetime="' + date.toISOString() + '">' + dateStr + '</time>' +
-      '<a class="mute" href="https://jumble.thecaptain.dev/notes/' + nevent + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197;</a>' +
+      '<a class="mute" href="https://jumble.thecaptain.dev/notes/' + nevent + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197; view on nostr</a>' +
     '</div>'
   return article
 }
