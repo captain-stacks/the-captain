@@ -30,7 +30,6 @@ const NAV_ITEMS = [
   // { slug: 'follows', label: 'Follows' }, // Temporarily removed
   { slug: 'blog', label: 'Blog' },
   { slug: 'microblog', label: 'Microblog' },
-  { slug: 'resume', label: 'Resume' },
 ]
 
 const MONTHS = [

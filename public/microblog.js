@@ -157,105 +157,81 @@ function renderPost(event, relay) {
     '<div class="microblog-content"><p>' + renderContent(event.content) + '</p></div>' +
     '<div class="microblog-meta">' +
       '<time datetime="' + date.toISOString() + '">' + dateStr + '</time>' +
-      '<a class="mute" href="https://jumble.thecaptain.dev/notes/' + nevent + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197; view on nostr</a>' +
+      '<a class="mute" href="https://njump.me/' + nevent + '" target="_blank" rel="noopener noreferrer" title="View on Nostr">&#x2197; view on nostr</a>' +
     '</div>'
   return article
 }
 
 function loadPosts() {
   const pubkey = npubToHex(NPUB)
-  const MIN_POSTS = 20
-  const BATCH_LIMIT = 200
+  const since = Math.floor(Date.now() / 1000) - 14 * 24 * 60 * 60
   const loading = document.getElementById('loading')
   const seen = new Set()
   const reactedTo = new Set()
-  const renderedNotes = new Map()
+  const renderedNotes = new Map() // event id -> article element
+  let eoseCount = 0
   let gotAny = false
-  let minTimestamp = Infinity
 
   function onFirst() {
     if (!gotAny) { gotAny = true; loading.remove() }
   }
 
-  function visibleCount() {
-    return document.getElementById('posts').querySelectorAll('.microblog-post').length
-  }
-
-  function sweepReacted() {
+  function onAllEose() {
+    onFirst()
+    // Sweep for any reacted-to notes that arrived before their reaction
     for (const [id, el] of renderedNotes) {
-      if (reactedTo.has(id)) { el.remove(); renderedNotes.delete(id) }
+      if (reactedTo.has(id)) el.remove()
+    }
+    const container = document.getElementById('posts')
+    if (!container.querySelector('.microblog-post')) {
+      container.innerHTML = '<p>No posts found.</p>'
     }
   }
 
-  function fetchBatch(until) {
-    const noteFilter = { kinds: [1], authors: [pubkey], limit: BATCH_LIMIT }
-    const rxFilter = { kinds: [7], authors: [pubkey], limit: BATCH_LIMIT }
-    if (until) { noteFilter.until = until; rxFilter.until = until }
-    let eoseCount = 0
-    let receivedAny = false
-
-    for (const url of RELAYS) {
-      let notesDone = false, rxDone = false
-      const tryFinish = () => {
-        if (!notesDone || !rxDone) return
-        if (++eoseCount === RELAYS.length) {
-          sweepReacted()
-          if (visibleCount() < MIN_POSTS && receivedAny) {
-            fetchBatch(minTimestamp - 1)
-          } else {
-            onFirst()
-            const container = document.getElementById('posts')
-            if (!container.querySelector('.microblog-post')) {
-              container.innerHTML = '<p>No posts found.</p>'
+  for (const url of RELAYS) {
+    let done = false
+    const finish = () => { if (!done) { done = true; if (++eoseCount === RELAYS.length) onAllEose() } }
+    try {
+      const ws = new WebSocket(url)
+      const rxSubId = 'rx' + Math.random().toString(36).slice(2)
+      const noteSubId = 'mb' + Math.random().toString(36).slice(2)
+      ws.onopen = () => {
+        ws.send(JSON.stringify(['REQ', rxSubId, { kinds: [7], authors: [pubkey], since }]))
+        setTimeout(() => {
+          if (ws.readyState === WebSocket.OPEN)
+            ws.send(JSON.stringify(['REQ', noteSubId, { kinds: [1], authors: [pubkey], since }]))
+        }, 500)
+      }
+      ws.onmessage = ({ data }) => {
+        let msg
+        try { msg = JSON.parse(data) } catch { return }
+        if (msg[0] === 'EVENT') {
+          const e = msg[2]
+          if (msg[1] === rxSubId && e.kind === 7) {
+            const eTag = e.tags.find(t => t[0] === 'e')
+            if (eTag) reactedTo.add(eTag[1])
+          } else if (msg[1] === noteSubId && e.kind === 1) {
+            const isReply = e.tags.some(t => t[0] === 'e')
+            const isMention = e.tags.some(t => t[0] === 'p')
+            if (!seen.has(e.id) && !isReply && !isMention && !reactedTo.has(e.id)) {
+              seen.add(e.id)
+              onFirst()
+              const article = renderPost(e, url)
+              renderedNotes.set(e.id, article)
+              insertPost(article)
             }
           }
+        } else if (msg[0] === 'EOSE' && msg[1] === noteSubId) {
+          ws.close()
+          finish()
         }
       }
-      try {
-        const ws = new WebSocket(url)
-        const noteSubId = 'mb' + Math.random().toString(36).slice(2)
-        const rxSubId = 'rx' + Math.random().toString(36).slice(2)
-        ws.onopen = () => {
-          ws.send(JSON.stringify(['REQ', noteSubId, noteFilter]))
-          ws.send(JSON.stringify(['REQ', rxSubId, rxFilter]))
-        }
-        ws.onmessage = ({ data }) => {
-          let msg
-          try { msg = JSON.parse(data) } catch { return }
-          if (msg[0] === 'EVENT') {
-            const e = msg[2]
-            if (msg[1] === rxSubId && e.kind === 7) {
-              const eTag = e.tags.find(t => t[0] === 'e')
-              if (eTag) reactedTo.add(eTag[1])
-            } else if (msg[1] === noteSubId && e.kind === 1) {
-              receivedAny = true
-              if (e.created_at < minTimestamp) minTimestamp = e.created_at
-              const isReply = e.tags.some(t => t[0] === 'e')
-              const isMention = e.tags.some(t => t[0] === 'p')
-              const isQuote = e.tags.some(t => t[0] === 'q')
-              if (!seen.has(e.id) && !isReply && !isMention && !isQuote && !reactedTo.has(e.id)) {
-                seen.add(e.id)
-                onFirst()
-                const article = renderPost(e, url)
-                renderedNotes.set(e.id, article)
-                insertPost(article)
-              }
-            }
-          } else if (msg[0] === 'EOSE') {
-            if (msg[1] === noteSubId) { notesDone = true; tryFinish() }
-            else if (msg[1] === rxSubId) { rxDone = true; tryFinish() }
-          }
-        }
-        const onClose = () => { notesDone = true; rxDone = true; tryFinish() }
-        ws.onerror = onClose
-        ws.onclose = onClose
-      } catch (_) {
-        eoseCount++
-      }
+      ws.onerror = finish
+      ws.onclose = finish
+    } catch (_) {
+      finish()
     }
   }
-
-  fetchBatch()
 
   setTimeout(() => {
     if (!gotAny) loading.textContent = 'Failed to load posts.'

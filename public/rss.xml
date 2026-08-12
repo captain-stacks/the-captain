@@ -4,9 +4,9 @@
         <description><![CDATA[Captain’s personal blog]]></description>
         <link>https://thecaptain.dev</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Tue, 31 Mar 2026 00:18:07 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 12 Aug 2026 15:54:24 GMT</lastBuildDate>
         <atom:link href="https://thecaptain.dev/rss.xml" rel="self" type="application/rss+xml"/>
-        <pubDate>Tue, 31 Mar 2026 00:18:07 GMT</pubDate>
+        <pubDate>Wed, 12 Aug 2026 15:54:24 GMT</pubDate>
         <language><![CDATA[en]]></language>
         <item>
             <title><![CDATA[Moving to Bear]]></title>
