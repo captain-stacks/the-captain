@@ -2,7 +2,6 @@
 import path from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
 import { marked } from 'marked'
-import RSS from 'rss'
 import { parseStringPromise, Builder } from 'xml2js'
 import { promises as fs } from 'fs'
 
@@ -16,7 +15,7 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'rss', 'follows', 'bookshelf', 'blogroll']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'feed', 'follows', 'bookshelf', 'blogroll']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
@@ -63,7 +62,7 @@ export async function publishSite(options = {}) {
   }
 
   let blogEntries = []
-  if (tasks.includes('index') || tasks.includes('rss')) {
+  if (tasks.includes('index') || tasks.includes('feed')) {
     blogEntries = await collectBlogEntries(verbose)
   }
 
@@ -71,8 +70,8 @@ export async function publishSite(options = {}) {
     await writeBlogIndex(blogEntries, verbose)
   }
 
-  if (tasks.includes('rss')) {
-    await writeRssFeed(blogEntries, verbose)
+  if (tasks.includes('feed')) {
+    await writeAtomFeed(blogEntries, verbose)
   }
 
   if (tasks.includes('follows')) {
@@ -181,30 +180,30 @@ async function generateBlogPosts(verbose) {
 
 async function collectBlogEntries(verbose) {
   if (!(await pathExists(BLOG_PUBLIC_DIR))) {
-    console.warn('Blog output directory missing, skipping blog index/RSS.')
+    console.warn('Blog output directory missing, skipping blog index/feed.')
     return []
   }
 
-  // Read existing RSS feed to get dates for ordering
-  const rssDates = new Map()
-  const rssPath = path.join(PUBLIC_DIR, 'rss.xml')
-  if (await pathExists(rssPath)) {
+  // Read the existing Atom feed to get dates for ordering
+  const feedDates = new Map()
+  const feedPath = path.join(BLOG_PUBLIC_DIR, 'feed.xml')
+  if (await pathExists(feedPath)) {
     try {
-      const existingXml = await readFile(rssPath, 'utf8')
+      const existingXml = await readFile(feedPath, 'utf8')
       const parsed = await parseStringPromise(existingXml)
-      
-      if (parsed?.rss?.channel?.[0]?.item) {
-        for (const item of parsed.rss.channel[0].item) {
-          const guid = item.guid?.[0]?._ || item.guid?.[0] || item.link?.[0]
-          const pubDate = item.pubDate?.[0]
-          if (guid && pubDate) {
-            rssDates.set(guid, new Date(pubDate))
+
+      if (parsed?.feed?.entry) {
+        for (const item of parsed.feed.entry) {
+          const id = item.id?.[0]
+          const published = item.published?.[0]
+          if (id && published) {
+            feedDates.set(id, new Date(published))
           }
         }
       }
     } catch (err) {
       if (verbose) {
-        console.warn(`Could not parse existing RSS feed for dates: ${err.message}`)
+        console.warn(`Could not parse existing Atom feed for dates: ${err.message}`)
       }
     }
   }
@@ -232,11 +231,11 @@ async function collectBlogEntries(verbose) {
       // Fall back to HTML file mtime if markdown doesn't exist
     }
     
-    // Use RSS date if available, otherwise derive from path/mtime
+    // Use the feed's published date if available, otherwise derive from path/mtime
     const href = relPath.replace(/\.html$/, '')
     const url = `${SITE_URL}/${href}`
-    const rssDate = rssDates.get(url)
-    const date = rssDate || deriveDate(relPath, new Date(mtime))
+    const feedDate = feedDates.get(url)
+    const date = feedDate || deriveDate(relPath, new Date(mtime))
     
     entries.push({
       title,
@@ -309,98 +308,97 @@ async function writeBlogIndex(entries, verbose) {
   }
 }
 
-async function writeRssFeed(entries, verbose) {
-  const outputPath = path.join(PUBLIC_DIR, 'rss.xml')
-  
-  // Read existing RSS feed to preserve dates for existing entries
+// Atom feed, replacing the RSS feed Bear Blog used to serve at
+// blog.thecaptain.dev/feed/ (still advertised on the homepage and in
+// follows.html; a redirect chain in next.config.js gets old subscribers
+// here). No RSS-style <guid>; Atom's <id> plays that role and, unlike guid,
+// is fine matching the visible link.
+async function writeAtomFeed(entries, verbose) {
+  const outputPath = path.join(BLOG_PUBLIC_DIR, 'feed.xml')
+
+  // Preserve exact published timestamps for entries already in the feed;
+  // freshly published entries fall back to "now".
   const existingDates = new Map()
   if (await pathExists(outputPath)) {
     try {
       const existingXml = await readFile(outputPath, 'utf8')
       const parsed = await parseStringPromise(existingXml)
-      
-      if (parsed?.rss?.channel?.[0]?.item) {
-        const items = Array.isArray(parsed.rss.channel[0].item) 
-          ? parsed.rss.channel[0].item 
-          : [parsed.rss.channel[0].item]
-        for (const item of items) {
-          // GUID can be stored as text content or in _ property when it has attributes like isPermaLink
-          let guid = null
-          if (item.guid) {
-            const guidValue = Array.isArray(item.guid) ? item.guid[0] : item.guid
-            guid = (typeof guidValue === 'object' && guidValue._) ? guidValue._ : guidValue
-          }
-          if (!guid && item.link) {
-            guid = Array.isArray(item.link) ? item.link[0] : item.link
-          }
-          const pubDate = item.pubDate ? (Array.isArray(item.pubDate) ? item.pubDate[0] : item.pubDate) : null
-          if (guid && pubDate) {
-            existingDates.set(guid, new Date(pubDate))
+
+      if (parsed?.feed?.entry) {
+        for (const item of parsed.feed.entry) {
+          const id = item.id?.[0]
+          const published = item.published?.[0]
+          if (id && published) {
+            existingDates.set(id, new Date(published))
           }
         }
       }
     } catch (err) {
       if (verbose) {
-        console.warn(`Could not parse existing RSS feed: ${err.message}`)
+        console.warn(`Could not parse existing Atom feed: ${err.message}`)
       }
     }
   }
-  
-  const feed = new RSS({
-    title: "Captain’s blog",
-    description: 'Captain’s personal blog',
-    feed_url: `${SITE_URL}/rss.xml`,
-    site_url: SITE_URL,
-    language: 'en',
-    pubDate: new Date().toUTCString(),
-  })
 
   const latest = entries.slice(0, 20)
   const now = new Date()
-  
-  // Create items with their dates, ensuring reverse chronological order
+
   const items = latest.map(entry => {
     const url = `${SITE_URL}/${entry.href}`
-    // Use existing date if available, otherwise use current time for new entries
     const pubDate = existingDates.get(url) || now
-    return {
-      entry,
-      url,
-      pubDate,
-    }
+    return { entry, url, pubDate }
   })
-  
-  // Sort by pubDate in reverse chronological order (newest first)
+
+  // Reverse chronological order (newest first)
   items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
-  
-  // Add items to feed in reverse chronological order
-  items.forEach(({ entry, url, pubDate }) => {
-    const contentHtml = entry.sectionHtml || entry.excerptHtml || '';
+
+  const feedUpdated = items.length ? items[0].pubDate : now
+
+  const entriesXml = items.map(({ entry, url, pubDate }) => {
+    const contentHtml = entry.sectionHtml || entry.excerptHtml || ''
     const absoluteContentHtml = contentHtml.replace(/src="([^"]*)"/g, (match, src) => {
       if (!src || src.startsWith('http') || src.startsWith('//') || src.startsWith('data:')) {
-        return match;
+        return match
       }
       try {
-        const imageUrl = new URL(src, url).href;
-        return `src="${imageUrl}"`;
-      } catch (e) {
-        return match; // if URL parsing fails, better to keep original
+        return `src="${new URL(src, url).href}"`
+      } catch {
+        return match // if URL parsing fails, better to keep original
       }
-    });
-
-    feed.item({
-      title: entry.title,
-      description: absoluteContentHtml,
-      url,
-      guid: url,
-      date: pubDate,
     })
-  })
 
-  const xml = feed.xml({ indent: true })
+    return `  <entry>
+    <id>${escapeHtml(url)}</id>
+    <title>${escapeHtml(entry.title)}</title>
+    <updated>${pubDate.toISOString()}</updated>
+    <author>
+      <name>Captain</name>
+    </author>
+    <content type="html">${escapeHtml(absoluteContentHtml)}</content>
+    <link href="${escapeHtml(url)}" rel="alternate"/>
+    <published>${pubDate.toISOString()}</published>
+  </entry>`
+  }).join('\n')
+
+  const xml = `<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>${SITE_URL}/blog</id>
+  <title>Captain’s blog</title>
+  <updated>${feedUpdated.toISOString()}</updated>
+  <author>
+    <name>Captain</name>
+  </author>
+  <link href="${SITE_URL}/blog" rel="alternate"/>
+  <link href="${SITE_URL}/blog/feed.xml" rel="self"/>
+  <subtitle>Captain’s personal blog</subtitle>
+${entriesXml}
+</feed>
+`
+
+  await ensureDir(BLOG_PUBLIC_DIR)
   await writeFile(outputPath, xml, 'utf8')
   if (verbose) {
-    console.log(`• Updated RSS feed → ${relativeToRoot(outputPath)}`)
+    console.log(`• Updated Atom feed → ${relativeToRoot(outputPath)}`)
   }
 }
 
@@ -444,11 +442,9 @@ function buildMenu(activeSlug, { absolute } = { absolute: false }) {
   const items = NAV_ITEMS.map(item => {
     const href = item.slug === 'index'
       ? '/'
-      : item.slug === 'blog'
-        ? 'https://blog.thecaptain.dev'
-        : absolute
-          ? `/${item.slug}`
-          : item.slug
+      : absolute
+        ? `/${item.slug}`
+        : item.slug
     // Blog link: active on blog index page, but clickable (not active) on blog post pages
     if (item.slug === activeSlug) {
       if (item.slug === 'blog' && absolute) {
@@ -535,7 +531,7 @@ function wrapBlogIndex(content) {
     <h1>Blog</h1>
     ${menu}
     <section>
-      <p>This blog has moved to <a href="https://blog.thecaptain.dev">https://blog.thecaptain.dev</a>.</p>
+      ${content}
     </section>
   </main>
   <footer>
@@ -1344,11 +1340,11 @@ function parseCliTasks(argv) {
   if (!argv || !argv.length) return null
 
   if (argv.includes('--blog-only')) {
-    return ['blog', 'index', 'rss']
+    return ['blog', 'index', 'feed']
   }
 
   const singularFlags = argv
-    .filter(arg => /^--(pages|blog|index|rss|follows)$/.test(arg))
+    .filter(arg => /^--(pages|blog|index|feed|follows)$/.test(arg))
     .map(arg => arg.slice(2))
 
   if (singularFlags.length) {
