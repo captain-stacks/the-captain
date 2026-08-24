@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://thecaptain.dev/blog</id>
   <title>Captain’s blog</title>
-  <updated>2026-08-21T23:33:57.617Z</updated>
+  <updated>2026-03-07T13:22:00.000Z</updated>
   <author>
     <name>Captain</name>
   </author>
@@ -12,7 +12,7 @@
   <entry>
     <id>https://thecaptain.dev/blog/2026/march/memory</id>
     <title>Memento</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2026-03-07T13:22:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -21,26 +21,12 @@
 &lt;p&gt;As the collection of external memories piles up, a subtle shift in the psyche occurs. We seek novelty to fill the treasure chest while losing grasp of the living memory that we carry in our souls. We find ourselves living like the protagonist in the film Memento, relying ever more on notes, photos, and screenshots just to navigate daily life.&lt;/p&gt;
 &lt;p&gt;This is a call to return to the present moment, where true memory lives.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2026/march/memory" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
-  </entry>
-  <entry>
-    <id>https://thecaptain.dev/blog/2026/january/enjoyment</id>
-    <title>How I enjoy my life</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
-    <author>
-      <name>Captain</name>
-    </author>
-    <content type="html">&lt;p&gt;To a child, there is no difference between pleasure and enjoyment. The developing psyche is completely immersed in the present moment. As we mature, the tracks of pleasure and enjoyment diverge. Now we confront the reality of constant change, and the impermanence of everything. Some create suffering by resisting change, while others accept change passively. Some are blessed to put themselves in the driver&amp;#39;s seat, changing themselves and the environment around them at will.&lt;/p&gt;
-&lt;p&gt;It is so easy to get stuck in a rut pre-determined by your nature and nurture, but I like to remind myself that I am not a product of my environment, but my environment is a product of me.&lt;/p&gt;
-&lt;p&gt;I wrote previously using the metaphor of life as a book. Boredom is the result of inattention, and manifests as mindless page turning. What I&amp;#39;m advocating now is to stop letting everyone else fill in the pages for you.&lt;/p&gt;
-&lt;p&gt;If your life is a book, what do you want to write in this chapter?&lt;/p&gt;</content>
-    <link href="https://thecaptain.dev/blog/2026/january/enjoyment" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2026-03-07T13:22:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2026/january/coffee</id>
     <title>Recipe: milk coffee</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2026-01-25T22:51:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -54,31 +40,26 @@
 &lt;/ul&gt;
 &lt;p&gt;The resulting coffee is bold and agressive, it’s very hot and hits like a slap on the face to wake you up in the morning. I realize that not everyone likes coffee as intense as I do, and if that’s the case with you, any of the parameters can be adjusted for a milder brew.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2026/january/coffee" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2026-01-25T22:51:00.000Z</published>
   </entry>
   <entry>
-    <id>https://thecaptain.dev/blog/2025/december/bear</id>
-    <title>Moving to Bear</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <id>https://thecaptain.dev/blog/2026/january/enjoyment</id>
+    <title>How I enjoy my life</title>
+    <updated>2026-01-16T02:47:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
-    <content type="html">&lt;p&gt;For this Christmas, I bought myself the gift of a one year Bear Blog subscription. As a former software engineer, I am capable of creating my own blogging website, and have already done so. Why, then, would I choose to host my blog on Bear? Here are my reasons:&lt;/p&gt;
-&lt;h2&gt;Focus on the writing&lt;/h2&gt;
-&lt;p&gt;I’ve spent much more time fiddling with my code than actually writing words. My website has more than just a blog, but I’ve decided to press pause on the other features now and just focus on writing.&lt;/p&gt;
-&lt;h2&gt;Taking a break from AI&lt;/h2&gt;
-&lt;p&gt;I’ve written in the past about weaning myself off AI so I can write without those training wheels. I’ve still used AI to look for mistakes and clean up my writing. Besides that, all of my coding is AI assisted. For now, I’d like to go for a time with no AI at all. That means putting my computer away where I can’t get to it. Without access to my development environment, Bear provides the simple interface I need to get posts from my phone onto the web.&lt;/p&gt;
-&lt;h2&gt;Discovery&lt;/h2&gt;
-&lt;p&gt;Having quit social media, there aren’t many ways for people to find my blog. On the free service tier, Bear provides hosting without discovery or custom domains. I want to keep my domain and have my posts appear on the Bear &lt;a href="https://bearblog.dev/discover/"&gt;Discovery feed&lt;/a&gt;. The trending feed is sort of a quasi-social media algorithm as upvotes determine ranking, but the toxic elements of social media are abscent.&lt;/p&gt;
-&lt;h2&gt;Giving back to the IndieWeb&lt;/h2&gt;
-&lt;p&gt;As I compiled my blogroll, I was struck by just how many of my favorite feeds are hosted by Bear (and that surprisingly few are on Substack). This made it clear how important Bear is to the IndieWeb. I’m happy to give something back for all the benefit I’ve received as a reader.&lt;/p&gt;</content>
-    <link href="https://thecaptain.dev/blog/2025/december/bear" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <content type="html">&lt;p&gt;To a child, there is no difference between pleasure and enjoyment. The developing psyche is completely immersed in the present moment. As we mature, the tracks of pleasure and enjoyment diverge. Now we confront the reality of constant change, and the impermanence of everything. Some create suffering by resisting change, while others accept change passively. Some are blessed to put themselves in the driver&amp;#39;s seat, changing themselves and the environment around them at will.&lt;/p&gt;
+&lt;p&gt;It is so easy to get stuck in a rut pre-determined by your nature and nurture, but I like to remind myself that I am not a product of my environment, but my environment is a product of me.&lt;/p&gt;
+&lt;p&gt;I wrote previously using the metaphor of life as a book. Boredom is the result of inattention, and manifests as mindless page turning. What I&amp;#39;m advocating now is to stop letting everyone else fill in the pages for you.&lt;/p&gt;
+&lt;p&gt;If your life is a book, what do you want to write in this chapter?&lt;/p&gt;</content>
+    <link href="https://thecaptain.dev/blog/2026/january/enjoyment" rel="alternate"/>
+    <published>2026-01-16T02:47:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/december/resolutions</id>
     <title>No new year’s resolutions this year</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-12-22T00:41:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -86,12 +67,12 @@
 &lt;p&gt;I am not setting any for 2026. My reasoning is that I feel they emphasize quantity over quality. Another framework for viewing this distinction is in comparing lateral change to vertical change. A vertical change is climbing the ladder: getting bigger (or smaller), stronger, faster, wealthier, etc. There is cost to pay for every rung, and diminishing rewards as you go. Lateral change, on the other hand, is about exploration rather than exploitation. A typical new year’s resolution might be to read a certain number of books. A lateral approach would ignore the number of books, but might involve reading different books than one normally would, a change of quality that can’t be expressed in quantity.&lt;/p&gt;
 &lt;p&gt;Anyone else rejecting new year’s resolutions this year? There is still time to cancel them now before the new year begins!&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/december/resolutions" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-12-22T00:41:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/december/review</id>
     <title>2025 in review</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-12-15T02:20:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -111,12 +92,12 @@
 &lt;h2&gt;Other reflections&lt;/h2&gt;
 &lt;p&gt;Turning my focus now to the wider world, the second term of Donald Trump and the government shutdown gained a lot of attention in the news this past year. At least that’s what I gathered, as I don’t follow the news directly. In my opinion, there is nothing surprising about either of these events. As I see the unfolding of world history, we stand in the midst of a decades long decline of the American Empire. A morally and increasingly financially bankrupt empire. It’s a bumpy road for sure, but the options to veer to the left or to the right appear illusory. The only controls are the gas and brakes: are we going for a crash landing or a nosedive? Also, the voters don’t have their hands on these control. The ballot box offers a &lt;a href="https://en.wikipedia.org/wiki/Placebo_button"&gt;placebo button&lt;/a&gt;. Technology will play a major role in the political reorganization that is underway. The bloat of the system itself produces millions of bullshit jobs, increasing automation will eliminate millions of non-bullshit jobs. Everyone is fighting over scraps, trying to own a piece of a bankrupt future so they can keep their hamster wheel of consumption spinning. Sometimes, the only winning move is not to play.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/december/review" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-12-15T02:20:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/november/prison</id>
     <title>The prison of the present</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-11-21T22:20:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -126,25 +107,12 @@
 &lt;p&gt;I’d like to have a gym routine in the evening after work, but when I get home, I want all the food now, and I’m too tired after eating it. I’d like to go for a walk, but the ever glowing screen seizes my attention now.&lt;/p&gt;
 &lt;p&gt;The day is over, and all I accomplished was the bare minimum. That would be fine if it was to slow down for a spell of relaxing, but this is something different. I’m running from my own shadow, a day late and a dollar short. Too poor to pay attention while my life slips away. Holding on to the chains of the present with white knuckles.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/november/prison" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
-  </entry>
-  <entry>
-    <id>https://thecaptain.dev/blog/2025/november/snowbird</id>
-    <title>One thought on snowbirding</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
-    <author>
-      <name>Captain</name>
-    </author>
-    <content type="html">&lt;p&gt;I’ve been wanting to make a post about snowbirding for a while now, but I held back because there were so many thoughts I wanted to include and it would take a lot of work to put them all together into a coherent whole. Today I came across &lt;a href="https://www.amitgawande.com/blog/2025/one-thought/"&gt;One Thought&lt;/a&gt; that changed my mind.&lt;/p&gt;
-&lt;p&gt;Here is one thought about snowbirding that I’ve had for a while. It’s that the typical idea of a snowbird as a person who maximizes their consumption to achieve a desired lifestyle—who has two houses full of stuff, only one of which is occupied at a given time—leaves room for the possibility of its counterpart. A reverse snowbird: someone who lives with minimal expense by occupying the undesired spacetime coordinates left vacant in the wealthy snowbird’s pursuit of comfort.&lt;/p&gt;
-&lt;p&gt;As much as I appreciate the Sonoran desert’s mild winter, and recoil at the thought of returning to struggle against subfreezing temperatures, ice and snow, there is a part of me that wants to embrace those challenges, face the heat again under the burning summer sun of the desert, and occupy this little known and mostly unexplored path in life.&lt;/p&gt;</content>
-    <link href="https://thecaptain.dev/blog/2025/november/snowbird" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-11-21T22:20:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/october/facts</id>
     <title>Ten pointless facts about me</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-10-19T23:25:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -171,12 +139,12 @@
 &lt;h3&gt;As a child, what was your aspiration for adulthood?&lt;/h3&gt;
 &lt;p&gt;To build my own house and fly airplanes.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/october/facts" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-10-19T23:25:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/september/budget</id>
     <title>My approach to budgeting</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-09-21T16:06:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -230,12 +198,12 @@
 &lt;p&gt;The main drawback is less visibility during the month. Overspending could sneak up before the tally is done. A rollover budget helps: spend too much and the next month tightens, spend less and gain a surplus for later. The rhythm balances itself.&lt;/p&gt;
 &lt;p&gt;This is all theoretical for now, but in October I will test it in practice. I plan to post a follow-up to report how it works. I hope this experiment inspires others to try new approaches to budgeting and share what they learn.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/september/budget" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-09-21T16:06:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/september/turning</id>
     <title>Turning the page</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-09-07T23:27:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -243,12 +211,12 @@
 &lt;p&gt;Sometimes when we read a book, it’s easy to lose mindfulness and read whole paragraphs that don’t leave their mark. At least with a book, it’s easy to go back and pick up what you missed the first time (that’s why I prefer reading over listening to audiobooks). You don’t get that chance in life!&lt;/p&gt;
 &lt;p&gt;So next time rambling fever strikes, I will look for something I missed on the page that I’m at. Sitting here now on South Mountain, with the setting sun in my eyes and feeling the relief from the blazing heat of Phoenix summer as fall approaches, I won’t be turning the page again just yet.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/september/turning" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-09-07T23:27:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/august/ai</id>
     <title>Pulling the plug on AI</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-08-11T02:52:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -256,28 +224,12 @@
 &lt;p&gt;The captivating duo of AI and social media are the perfect recipe for brain rot. Now that the social media monster has been safely caged, it is time for me reach for a higher level of mental functioning that can only be achieved by writing words by myself. This means I’m taking a break from AI. I’ll still use it for some simple coding tasks, but during this phase for personal growth and development, I will practice writing raw, like was normal just a few years ago.&lt;/p&gt;
 &lt;p&gt;The allure of AI is that it can churn out perfectly written statements that I agree with. It pursues an argument down different paths than I would have taken. It functions as a research engine, quickly finding information to support my claims. But without also prompting it to generate an opposing argument, I am presenting its findings with an air of neutrality that is false. Ultimately, I lose my own voice as the skill of writing itself atrophies. So I’ll be writing unassisted for a while. Just my thoughts and a text editor.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/august/ai" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
-  </entry>
-  <entry>
-    <id>https://thecaptain.dev/blog/2025/august/social-media</id>
-    <title>Pulling the plug on social media</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
-    <author>
-      <name>Captain</name>
-    </author>
-    <content type="html">&lt;p&gt;I’ve been torn for a while about the proper role of social media in a healthy life. Part of me wants to believe it can be redeemed. I like the idea of building a new internet, one that isn’t run by corporations, one where people connect directly instead of through the choke points of big tech companies. That’s why I’ve followed projects like nostr and other decentralized networks. It feels like the internet’s original spirit: open, messy, and human.&lt;/p&gt;
-&lt;p&gt;But there’s another side to the story, one I can’t ignore. Many smart people have pointed out that social media, by its nature, creates &lt;em&gt;para-social&lt;/em&gt; relationships. These aren’t real friendships or genuine community; they’re simulations. The platforms give you the &lt;em&gt;feeling&lt;/em&gt; of connection without the substance of it. And just like fast food gives you the &lt;em&gt;feeling&lt;/em&gt; of nourishment without the nutrition, social media leaves you hollow over time.&lt;/p&gt;
-&lt;p&gt;I even tried my own experiment. I forked a popular nostr client and stripped out some of the dopamine traps, no infinite scrolling, no engagement counters, no little red badges. It helped, but it didn’t fix the core issue. The short-format posting style itself encourages shallow interaction. You skim, you react, you move on. It’s not a conversation. It’s not even much of a thought. And it’s hard to build anything resembling deep human connection in that environment.&lt;/p&gt;
-&lt;p&gt;The truth is, the problem isn’t just corporate control. It’s the medium itself. Short bursts of content, even on a decentralized network, still pull us toward quick takes and reactive thinking. They still compete for our attention in a way that nudges us away from presence in our own lives.&lt;/p&gt;
-&lt;p&gt;So maybe the answer isn’t to “fix” social media at all. Maybe it’s to walk away from it, at least the part of it that tries to mimic human relationships while hollowing them out. That doesn’t mean abandoning the internet. There are better ways to use it: long-form discussion boards, private group chats, direct one-on-one messages, even old-fashioned email. These may not have the same addictive pull, but that’s exactly the point.&lt;/p&gt;
-&lt;p&gt;If we’re serious about real connection, we have to pull the plug on the cheap substitute. Social media, whether centralized or decentralized, keeps us in the fast-food version of human interaction. The longer we stay there, the more we forget what real community even tastes like.&lt;/p&gt;</content>
-    <link href="https://thecaptain.dev/blog/2025/august/social-media" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-08-11T02:52:00.000Z</published>
   </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2025/june/don't</id>
     <title>Unconventional choices: common things I skip</title>
-    <updated>2026-08-21T23:33:57.617Z</updated>
+    <updated>2025-06-25T23:45:00.000Z</updated>
     <author>
       <name>Captain</name>
     </author>
@@ -321,6 +273,6 @@
 &lt;p&gt;This isn’t a manifesto, it’s just a snapshot of one person’s quiet edits to modern life. You don’t have to agree with any of it. But if it gets you thinking about what you might stop doing, then it’s already served its purpose.&lt;/p&gt;
 &lt;p&gt;Thanks for reading! I hope this inspires more people to share their don’t lists.&lt;/p&gt;</content>
     <link href="https://thecaptain.dev/blog/2025/june/don't" rel="alternate"/>
-    <published>2026-08-21T23:33:57.617Z</published>
+    <published>2025-06-25T23:45:00.000Z</published>
   </entry>
 </feed>

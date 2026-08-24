@@ -5,7 +5,7 @@ import { marked } from 'marked'
 import { parseStringPromise, Builder } from 'xml2js'
 import { promises as fs } from 'fs'
 
-const { readdir, readFile, writeFile, mkdir, copyFile, stat } = fs
+const { readdir, readFile, writeFile, mkdir, copyFile, stat, unlink, rmdir } = fs
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname)
@@ -46,6 +46,7 @@ export async function publishSite(options = {}) {
     pages: 0,
     blogPosts: 0,
     blogAssets: 0,
+    blogPostsRemoved: 0,
     follows: 0,
     bookshelf: 0,
     blogroll: 0,
@@ -59,6 +60,7 @@ export async function publishSite(options = {}) {
     const result = await generateBlogPosts(verbose)
     summary.blogPosts = result.posts
     summary.blogAssets = result.assets
+    summary.blogPostsRemoved = result.removed
   }
 
   let blogEntries = []
@@ -175,7 +177,70 @@ async function generateBlogPosts(verbose) {
   }
 
   await recurse(BLOG_MARKDOWN_DIR, BLOG_PUBLIC_DIR)
-  return { posts, assets }
+  const removed = await pruneBlogPosts(verbose)
+  return { posts, assets, removed }
+}
+
+// Removes files under public/blog that no longer have a corresponding
+// source file under markdown/blog (e.g. a post's .md was deleted), then
+// cleans up any directories left empty by that removal. feed.xml is
+// generated, not mirrored from markdown, so it's left alone.
+async function pruneBlogPosts(verbose) {
+  const files = []
+  await gatherAllFiles(BLOG_PUBLIC_DIR, files)
+
+  let removed = 0
+  for (const filePath of files) {
+    const relPath = path.relative(BLOG_PUBLIC_DIR, filePath)
+    if (relPath === 'feed.xml') continue
+
+    const srcRelPath = relPath.endsWith('.html')
+      ? relPath.replace(/\.html$/, '.md')
+      : relPath
+    const srcPath = path.join(BLOG_MARKDOWN_DIR, srcRelPath)
+
+    if (!(await pathExists(srcPath))) {
+      await unlink(filePath)
+      removed++
+      if (verbose) {
+        console.log(`• Removed stale ${relativeToRoot(filePath)}`)
+      }
+    }
+  }
+
+  if (removed) {
+    await removeEmptyDirs(BLOG_PUBLIC_DIR, true)
+  }
+
+  return removed
+}
+
+async function gatherAllFiles(dir, bucket) {
+  if (!(await pathExists(dir))) return
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      await gatherAllFiles(fullPath, bucket)
+    } else {
+      bucket.push(fullPath)
+    }
+  }
+}
+
+async function removeEmptyDirs(dir, isRoot) {
+  const entries = await readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      await removeEmptyDirs(path.join(dir, entry.name), false)
+    }
+  }
+  if (!isRoot) {
+    const remaining = await readdir(dir)
+    if (remaining.length === 0) {
+      await rmdir(dir)
+    }
+  }
 }
 
 async function collectBlogEntries(verbose) {
@@ -231,11 +296,19 @@ async function collectBlogEntries(verbose) {
       // Fall back to HTML file mtime if markdown doesn't exist
     }
     
-    // Use the feed's published date if available, otherwise derive from path/mtime
+    // The year/month folder a post lives in is the source of truth for
+    // ordering. The feed's preserved date only refines that (e.g. distinguishing
+    // two posts in the same month) when it actually falls within that month —
+    // otherwise a stale or batch-written feed date (several old posts sharing
+    // one feed-generation timestamp) would wrongly override real month order.
     const href = relPath.replace(/\.html$/, '')
     const url = `${SITE_URL}/${href}`
+    const derivedDate = deriveDate(relPath, new Date(mtime))
     const feedDate = feedDates.get(url)
-    const date = feedDate || deriveDate(relPath, new Date(mtime))
+    const sameMonth = feedDate
+      && feedDate.getUTCFullYear() === derivedDate.getUTCFullYear()
+      && feedDate.getUTCMonth() === derivedDate.getUTCMonth()
+    const date = sameMonth ? feedDate : derivedDate
     
     entries.push({
       title,
@@ -270,36 +343,18 @@ async function collectBlogEntries(verbose) {
 
 async function writeBlogIndex(entries, verbose) {
   const outputPath = path.join(PUBLIC_DIR, 'blog.html')
-  const grouped = groupEntries(entries)
 
-  let body = ''
-  const years = Array.from(grouped.keys()).sort((a, b) => b.localeCompare(a))
-  for (const year of years) {
-    body += `<h2>${year}</h2>\n`
-    const months = grouped.get(year)
-    const monthKeys = Array.from(months.keys()).sort((a, b) => {
-      const ma = months.get(a)
-      const mb = months.get(b)
-      if (ma.monthIndex >= 0 && mb.monthIndex >= 0) {
-        return mb.monthIndex - ma.monthIndex
-      }
-      if (ma.monthIndex >= 0) return -1
-      if (mb.monthIndex >= 0) return 1
-      return mb.monthLabel.localeCompare(ma.monthLabel)
-    })
-    for (const key of monthKeys) {
-      const bucket = months.get(key)
-      body += `<h3>${bucket.monthLabel}</h3>\n<ul>\n`
-      bucket.entries.forEach(entry => {
-        body += `  <li><a href="${entry.href}">${entry.title}</a></li>\n`
-      })
-      body += `</ul>\n`
-    }
-  }
+  const rows = entries.map(entry => {
+    const dateLabel = formatArchiveDate(entry.date)
+    return `      <div class="row">
+        <div class="date">${dateLabel}</div>
+        <div class="title"><a href="${entry.href}">${entry.title}</a></div>
+      </div>`
+  }).join('\n')
 
-  if (!body) {
-    body = '<p>No blog entries yet.</p>'
-  }
+  const body = entries.length
+    ? `<div class="archive">\n${rows}\n</div>`
+    : '<p>No blog entries yet.</p>'
 
   const html = wrapBlogIndex(body)
   await writeFile(outputPath, html, 'utf8')
@@ -341,18 +396,20 @@ async function writeAtomFeed(entries, verbose) {
   }
 
   const latest = entries.slice(0, 20)
-  const now = new Date()
 
   const items = latest.map(entry => {
     const url = `${SITE_URL}/${entry.href}`
-    const pubDate = existingDates.get(url) || now
+    // Fall back to the entry's own (month-derived) date rather than "now" —
+    // otherwise every post swept into the feed for the first time would look
+    // like it was just published today.
+    const pubDate = existingDates.get(url) || entry.date
     return { entry, url, pubDate }
   })
 
   // Reverse chronological order (newest first)
   items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
 
-  const feedUpdated = items.length ? items[0].pubDate : now
+  const feedUpdated = items.length ? items[0].pubDate : new Date()
 
   const entriesXml = items.map(({ entry, url, pubDate }) => {
     const contentHtml = entry.sectionHtml || entry.excerptHtml || ''
@@ -525,6 +582,18 @@ function wrapBlogIndex(content) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
   <title>Captain's website</title>
   <link rel="stylesheet" href="main.css">
+  <style>
+  .archive .row {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 1em;
+  }
+  .archive .date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  </style>
 </head>
 <body>
   <main>
@@ -587,9 +656,17 @@ function parseYearMonth(relPath) {
 function deriveDate(relPath, fallback) {
   const { year, monthIndex } = parseYearMonth(relPath)
   if (/^\d{4}$/.test(year) && monthIndex >= 0) {
-    return new Date(Number(year), monthIndex, 1)
+    // UTC, not local time, so this lines up with the UTC-instant dates
+    // recovered from the feed regardless of the build machine's timezone.
+    return new Date(Date.UTC(Number(year), monthIndex, 1))
   }
   return new Date(fallback)
+}
+
+function formatArchiveDate(date) {
+  const day = date.getUTCDate().toString().padStart(2, '0')
+  const month = MONTHS[date.getUTCMonth()].slice(0, 3)
+  return `${day} ${month}, ${date.getUTCFullYear()}`
 }
 
 async function gatherHtmlFiles(dir, bucket) {
@@ -686,37 +763,6 @@ Blog posts about changes to this page:
 ${items}
 </ul>
 `
-}
-
-function groupEntries(entries) {
-  const grouped = new Map()
-  entries.forEach(entry => {
-    if (!grouped.has(entry.year)) {
-      grouped.set(entry.year, new Map())
-    }
-    const months = grouped.get(entry.year)
-    if (!months.has(entry.monthKey)) {
-      months.set(entry.monthKey, {
-        monthLabel: entry.monthLabel,
-        monthIndex: entry.monthIndex,
-        entries: [],
-      })
-    }
-    months.get(entry.monthKey).entries.push(entry)
-  })
-  for (const months of grouped.values()) {
-    months.forEach(bucket => {
-      bucket.entries.sort((a, b) => {
-        // Primary sort: by date (reverse chronological)
-        if (b.date.getTime() !== a.date.getTime()) {
-          return b.date.getTime() - a.date.getTime()
-        }
-        // Secondary sort: by file modification time (newest first)
-        return b.mtime - a.mtime
-      })
-    })
-  }
-  return grouped
 }
 
 function normalizeTasks(input) {
