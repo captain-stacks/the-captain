@@ -15,7 +15,7 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'feed', 'follows', 'bookshelf', 'blogroll']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'feed', 'bookshelf', 'blogroll']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
@@ -47,7 +47,6 @@ export async function publishSite(options = {}) {
     blogPosts: 0,
     blogAssets: 0,
     blogPostsRemoved: 0,
-    follows: 0,
     bookshelf: 0,
     blogroll: 0,
   }
@@ -74,10 +73,6 @@ export async function publishSite(options = {}) {
 
   if (tasks.includes('feed')) {
     await writeAtomFeed(blogEntries, verbose)
-  }
-
-  if (tasks.includes('follows')) {
-    summary.follows = await generateFollows(verbose)
   }
 
   if (tasks.includes('bookshelf')) {
@@ -842,47 +837,6 @@ async function generateBookshelf(verbose) {
   return items.length
 }
 
-async function generateFollows(verbose) {
-  if (!(await pathExists(FOLLOWS_MARKDOWN_DIR))) {
-    console.warn('Follows markdown directory missing, skipping follows generation.')
-    return 0
-  }
-
-  const files = await readdir(FOLLOWS_MARKDOWN_DIR)
-  const mdFiles = files.filter(f => f.endsWith('.md'))
-  
-  if (!mdFiles.length) {
-    return 0
-  }
-
-  const items = []
-  for (const file of mdFiles) {
-    const filePath = path.join(FOLLOWS_MARKDOWN_DIR, file)
-    const content = await readFile(filePath, 'utf8')
-    const parsed = parseFollowsFrontmatter(content, file)
-    if (parsed) {
-      items.push(parsed)
-    }
-  }
-
-  // Sort alphabetically by title
-  items.sort((a, b) => {
-    const titleA = (a.title || '').toLowerCase()
-    const titleB = (b.title || '').toLowerCase()
-    return titleA.localeCompare(titleB)
-  })
-
-  const html = buildFollowsHtml(items)
-  const outputPath = path.join(PUBLIC_DIR, 'follows.html')
-  await writeFile(outputPath, html, 'utf8')
-  
-  if (verbose) {
-    console.log(`• Generated follows page → ${relativeToRoot(outputPath)} (${items.length} items)`)
-  }
-
-  return items.length
-}
-
 async function generateBlogroll(verbose) {
   if (!(await pathExists(FOLLOWS_MARKDOWN_DIR))) {
     console.warn('Follows markdown directory missing, skipping blogroll generation.')
@@ -910,7 +864,7 @@ async function generateBlogroll(verbose) {
   const outputPath = path.join(PUBLIC_DIR, 'blogroll.html')
   await writeFile(outputPath, html, 'utf8')
   
-  const sharedItems = items.filter(item => item.share === true)
+  const sharedItems = items.filter(item => item.share === true && !item.deleted)
   if (verbose) {
     console.log(`• Generated blogroll page → ${relativeToRoot(outputPath)} (${sharedItems.length} items)`)
   }
@@ -932,6 +886,7 @@ function parseFollowsFrontmatter(content, filename) {
   const htmlMatch = frontmatter.match(/^html:\s*(.+)$/m)
   const rssMatch = frontmatter.match(/^rss:\s*(.+)$/m)
   const shareMatch = frontmatter.match(/^share:\s*(.+)$/m)
+  const deleteMatch = frontmatter.match(/^delete:\s*(.+)$/m)
   // Description is the text content after the frontmatter
   const afterFrontmatter = content.slice(frontmatterMatch[0].length).trim()
   const description = afterFrontmatter || ''
@@ -939,6 +894,7 @@ function parseFollowsFrontmatter(content, filename) {
   const html = htmlMatch ? htmlMatch[1].trim() : ''
   const rss = rssMatch ? rssMatch[1].trim() : ''
   const share = shareMatch ? shareMatch[1].trim().toLowerCase() === 'true' : false
+  const deleted = deleteMatch ? deleteMatch[1].trim().toLowerCase() === 'true' : false
 
   // Use title from frontmatter if available, otherwise filename, otherwise hostname
   let title = titleMatch ? titleMatch[1].trim() : path.basename(filename, '.md')
@@ -964,120 +920,9 @@ function parseFollowsFrontmatter(content, filename) {
     html,
     rss,
     share,
+    deleted,
     description,
   }
-}
-
-function buildFollowsHtml(items) {
-  const rows = items
-    .filter(item => item.share !== false) // Only include items with share: true or undefined
-    .map(item => {
-      let rssLabel = ''
-      try {
-        if (item.rss && /^https?:\/\//i.test(item.rss)) {
-          rssLabel = item.rss
-        } else if (item.html && /^https?:\/\//i.test(item.html)) {
-          rssLabel = new URL(item.html).pathname
-        }
-      } catch (err) {
-        rssLabel = item.rss || ''
-      }
-
-      const desc = item.description ? escapeHtml(item.description) : ' (no description provided) '
-      const siteHref = (item.html && /^https?:\/\//i.test(item.html)) 
-        ? item.html 
-        : (item.rss && /^https?:\/\//i.test(item.rss) ? item.rss : '#')
-      const rssHref = (item.rss && /^https?:\/\//i.test(item.rss)) 
-        ? item.rss 
-        : (item.html && /^https?:\/\//i.test(item.html) ? item.html : '#')
-
-      return `        <div class="row">\n          <div class="site"><a href="${siteHref}" target="_blank" rel="noopener">${escapeHtml(item.title || item.html)}</a></div>\n          <div class="rss"><a href="${rssHref}" target="_blank" rel="noopener">${escapeHtml(rssLabel)}</a></div>\n        </div>\n        <div class="row desc">${desc}</div>`
-    })
-    .join('\n\n')
-
-  const menu = buildMenu('follows', { absolute: false })
-  
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <title>Captain's website</title>
-  <link rel="stylesheet" href="main.css">
-  <style>
-  /* inline styles for follows table */
-  .follows-table { 
-    width: 100%; 
-    margin: 2rem 0; 
-  }
-  .follows-table .row { 
-    display: grid; 
-    grid-template-columns: 1fr 1fr; 
-    gap: 1rem; 
-    align-items: start; 
-    padding: 1rem 0.5rem; 
-    border-bottom: 1px solid rgba(225, 225, 225, 0.2); 
-  }
-  .follows-table .row:last-child {
-    border-bottom: none;
-  }
-  .follows-table .desc { 
-    grid-column: 1 / -1; 
-    padding: 0.75rem 0.5rem 1rem 0.5rem; 
-    color: #e1e1e1; 
-    font-size: 0.9rem; 
-    line-height: 1.6;
-    opacity: 0.9;
-  }
-  .follows-table .site a { 
-    font-weight: 600; 
-    color: #e1e1e1; 
-    text-decoration: none; 
-  }
-  .follows-table .site a:hover,
-  .follows-table .site a:focus {
-    color: #2976d3;
-  }
-  .follows-table .rss a { 
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace; 
-    color: #e1e1e1; 
-    text-decoration: none; 
-    font-size: 0.85rem;
-    opacity: 0.8;
-  }
-  .follows-table .rss a:hover,
-  .follows-table .rss a:focus {
-    color: #2976d3;
-    opacity: 1;
-  }
-  .muted { 
-    color: #e1e1e1; 
-  }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Follows</h1>
-    ${menu}
-    <section>
-      <p>Feeds I follow (RSS / Atom). Site link on the left, feed link on the right. Every other row is a description spanning both columns.</p>
-
-      <div class="follows-table">
-
-${rows}
-
-      </div>
-
-    </section>
-  </main>
-  <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
-    Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
-    DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
-  </footer>
-</body>
-</html>`
 }
 
 async function generateBlogrollOpml(items, verbose) {
@@ -1113,6 +958,9 @@ async function generateBlogrollOpml(items, verbose) {
       body: {
         outline: feeds.map(feed => ({
           $: {
+            text: feed.title || feed.html || feed.rss,
+            title: feed.title || feed.html || feed.rss,
+            type: 'rss',
             xmlUrl: feed.rss,
             htmlUrl: feed.html || feed.rss
           }
@@ -1134,7 +982,7 @@ async function generateBlogrollOpml(items, verbose) {
 
 function buildBlogrollHtml(items) {
   const rows = items
-    .filter(item => item.share === true) // Only include items with share: true
+    .filter(item => item.share === true && !item.deleted) // Only include items with share: true, excluding deleted
     .sort((a, b) => {
       const titleA = (a.title || '').toLowerCase().trim()
       const titleB = (b.title || '').toLowerCase().trim()
@@ -1390,7 +1238,7 @@ function parseCliTasks(argv) {
   }
 
   const singularFlags = argv
-    .filter(arg => /^--(pages|blog|index|feed|follows)$/.test(arg))
+    .filter(arg => /^--(pages|blog|index|feed)$/.test(arg))
     .map(arg => arg.slice(2))
 
   if (singularFlags.length) {

@@ -4,6 +4,6 @@ html: https://ashk.au
 rss: https://ashk.au/atom.xml
 share: false
 favorite: false
-delete: false
+delete: true
 ---
 

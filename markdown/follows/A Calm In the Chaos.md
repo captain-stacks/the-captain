@@ -1,7 +1,7 @@
 ---
 title: A Calm In the Chaos
-html: https://iam.skoo.bz
-rss: https://iam.skoo.bz/rss/
+html: https://acalminthechaos.net
+rss: https://acalminthechaos.net/rss/
 share: true
 favorite: true
 ---

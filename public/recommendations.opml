@@ -4,58 +4,28 @@
     <title>Blogroll Recommendations</title>
   </head>
   <body>
-    <outline xmlUrl="https://iam.skoo.bz/rss/" htmlUrl="https://iam.skoo.bz"/>
-    <outline xmlUrl="https://aworkinglibrary.com/feed/index.xml" htmlUrl="https://aworkinglibrary.com"/>
-    <outline xmlUrl="https://blog.absurdpirate.com/feed/" htmlUrl="https://blog.absurdpirate.com"/>
-    <outline xmlUrl="https://anniemueller.com/posts_feed" htmlUrl="https://anniemueller.com"/>
-    <outline xmlUrl="https://blog.avas.space/feed/" htmlUrl="https://blog.avas.space"/>
-    <outline xmlUrl="https://axxuy.xyz/blog/feed.xml" htmlUrl="https://axxuy.xyz"/>
-    <outline xmlUrl="https://www.ben-evans.com/benedictevans?format=rss" htmlUrl="https://www.ben-evans.com"/>
-    <outline xmlUrl="https://blueberrylemonade.pika.page/posts_feed" htmlUrl="https://blueberrylemonade.pika.page"/>
-    <outline xmlUrl="https://arbesman.substack.com/feed" htmlUrl="https://arbesman.substack.com"/>
-    <outline xmlUrl="https://thecaptain.dev/blog/feed.xml" htmlUrl="https://thecaptain.dev/blog"/>
-    <outline xmlUrl="https://carlbarenbrug.com/feed/rss" htmlUrl="https://carlbarenbrug.com"/>
-    <outline xmlUrl="https://cassidoo.co/rss.xml" htmlUrl="https://cassidoo.co"/>
-    <outline xmlUrl="https://commodorian.org/rss.xml" htmlUrl="https://commodorian.org"/>
-    <outline xmlUrl="https://www.cozynet.org/feed/feed.xml" htmlUrl="https://www.cozynet.org"/>
-    <outline xmlUrl="https://crisblog.bearblog.dev/feed/" htmlUrl="https://crisblog.bearblog.dev"/>
-    <outline xmlUrl="https://sive.rs/en.atom" htmlUrl="https://sive.rs"/>
-    <outline xmlUrl="https://divergentrays.com/blog/blogfeed.xml" htmlUrl="https://divergentrays.com"/>
-    <outline xmlUrl="https://focustivity.blog/feed.xml" htmlUrl="https://focustivity.blog"/>
-    <outline xmlUrl="https://forkingmad.blog/feed/" htmlUrl="https://forkingmad.blog"/>
-    <outline xmlUrl="https://gabe.rocks/rss" htmlUrl="https://gabe.rocks"/>
-    <outline xmlUrl="https://glory2godforallthings.com/feed/" htmlUrl="https://glory2godforallthings.com"/>
-    <outline xmlUrl="https://herman.bearblog.dev/feed/" htmlUrl="https://herman.bearblog.dev"/>
-    <outline xmlUrl="https://hlomen.bearblog.dev/feed/" htmlUrl="https://hlomen.bearblog.dev"/>
-    <outline xmlUrl="https://idiomdrottning.org/feed.xml" htmlUrl="https://idiomdrottning.org"/>
-    <outline xmlUrl="https://imperfect.bearblog.dev/feed/" htmlUrl="https://imperfect.bearblog.dev"/>
-    <outline xmlUrl="https://interconnected.org/home/feed" htmlUrl="https://interconnected.org"/>
-    <outline xmlUrl="https://jamesg.blog/feeds/posts.xml" htmlUrl="https://jamesg.blog"/>
-    <outline xmlUrl="https://jeffdelp.bearblog.dev/feed/" htmlUrl="https://jeffdelp.bearblog.dev"/>
-    <outline xmlUrl="https://karpathy.bearblog.dev/feed/" htmlUrl="https://karpathy.bearblog.dev"/>
-    <outline xmlUrl="https://kevquirk.com/feed.xml" htmlUrl="https://kevquirk.com"/>
-    <outline xmlUrl="https://blog.lauramichet.com/feed/" htmlUrl="https://blog.lauramichet.com"/>
-    <outline xmlUrl="https://lukesmith.xyz/index.xml" htmlUrl="https://lukesmith.xyz"/>
-    <outline xmlUrl="https://maaikebrinkhof.nl/tag/it/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/it/"/>
-    <outline xmlUrl="https://maaikebrinkhof.nl/tag/life/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/life/"/>
-    <outline xmlUrl="https://manuelmoreale.com/feed/rss" htmlUrl="https://manuelmoreale.com"/>
-    <outline xmlUrl="https://neuronetch.com/feed/" htmlUrl="https://neuronetch.com"/>
-    <outline xmlUrl="https://bass2nick.com/rss.xml" htmlUrl="https://bass2nick.com"/>
-    <outline xmlUrl="https://nikhil.bearblog.dev/feed/" htmlUrl="https://nikhil.bearblog.dev"/>
-    <outline xmlUrl="https://raccoon.bearblog.dev/feed/" htmlUrl="https://racc.blog"/>
-    <outline xmlUrl="https://bookswithnoelle.wordpress.com/feed/" htmlUrl="https://bookswithnoelle.wordpress.com"/>
-    <outline xmlUrl="https://reginainthewild.substack.com/feed" htmlUrl="https://reginainthewild.substack.com"/>
-    <outline xmlUrl="https://rejectcomplexity.com/rss.xml" htmlUrl="https://rejectcomplexity.com"/>
-    <outline xmlUrl="https://buttondown.com/cassidoo/rss" htmlUrl="https://buttondown.com/cassidoo/archive"/>
-    <outline xmlUrl="https://rscottjones.com/feed/" htmlUrl="https://rscottjones.com"/>
-    <outline xmlUrl="https://sizeof.life/index.xml" htmlUrl="https://sizeof.life"/>
-    <outline xmlUrl="https://smallcypress.bearblog.dev/feed/" htmlUrl="https://smallcypress.bearblog.dev"/>
-    <outline xmlUrl="https://tala.bearblog.dev/feed/" htmlUrl="https://tala.bearblog.dev"/>
-    <outline xmlUrl="https://shkspr.mobi/blog/feed/atom/" htmlUrl="https://shkspr.mobi"/>
-    <outline xmlUrl="https://thu-le.com/feed.xml" htmlUrl="https://thu-le.com"/>
-    <outline xmlUrl="https://tracydurnell.com/feed/" htmlUrl="https://tracydurnell.com"/>
-    <outline xmlUrl="https://treadingmyownpath.com/feed/" htmlUrl="https://treadingmyownpath.com"/>
-    <outline xmlUrl="https://xkcd.com/rss.xml" htmlUrl="https://xkcd.com"/>
-    <outline xmlUrl="https://zoia.org/posts/index.xml" htmlUrl="https://zoia.org"/>
+    <outline text="A Calm In the Chaos" title="A Calm In the Chaos" type="rss" xmlUrl="https://acalminthechaos.net/rss/" htmlUrl="https://acalminthechaos.net"/>
+    <outline text="A Working Library" title="A Working Library" type="rss" xmlUrl="https://aworkinglibrary.com/feed/index.xml" htmlUrl="https://aworkinglibrary.com"/>
+    <outline text="Cabinet of Wonders" title="Cabinet of Wonders" type="rss" xmlUrl="https://arbesman.substack.com/feed" htmlUrl="https://arbesman.substack.com"/>
+    <outline text="Captain’s blog" title="Captain’s blog" type="rss" xmlUrl="https://thecaptain.dev/feed" htmlUrl="https://thecaptain.dev/blog"/>
+    <outline text="Carl Barenbrug" title="Carl Barenbrug" type="rss" xmlUrl="https://carlbarenbrug.com/feed/rss" htmlUrl="https://carlbarenbrug.com"/>
+    <outline text="Cris" title="Cris" type="rss" xmlUrl="https://crisblog.bearblog.dev/feed/" htmlUrl="https://crisblog.bearblog.dev"/>
+    <outline text="Derek Sivers blog" title="Derek Sivers blog" type="rss" xmlUrl="https://sive.rs/feed.xml" htmlUrl="https://sive.rs"/>
+    <outline text="Focustivity" title="Focustivity" type="rss" xmlUrl="https://focustivity.blog/rss/" htmlUrl="https://focustivity.blog"/>
+    <outline text="Glory to God For All Things" title="Glory to God For All Things" type="rss" xmlUrl="https://glory2godforallthings.com/feed/" htmlUrl="https://glory2godforallthings.com"/>
+    <outline text="Herman’s blog" title="Herman’s blog" type="rss" xmlUrl="https://herman.bearblog.dev/feed/" htmlUrl="https://herman.bearblog.dev"/>
+    <outline text="Luke Smith" title="Luke Smith" type="rss" xmlUrl="https://lukesmith.xyz/index.xml" htmlUrl="https://lukesmith.xyz"/>
+    <outline text="Maaike Brinkhof’s blog (IT)" title="Maaike Brinkhof’s blog (IT)" type="rss" xmlUrl="https://maaikebrinkhof.nl/tag/it/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/it/"/>
+    <outline text="Maaike Brinkhof’s blog (life)" title="Maaike Brinkhof’s blog (life)" type="rss" xmlUrl="https://maaikebrinkhof.nl/tag/life/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/life/"/>
+    <outline text="Manuel Moreale" title="Manuel Moreale" type="rss" xmlUrl="https://manuelmoreale.com/feed/rss" htmlUrl="https://manuelmoreale.com"/>
+    <outline text="Neuron Etch" title="Neuron Etch" type="rss" xmlUrl="https://neuronetch.com/feed/" htmlUrl="https://neuronetch.com"/>
+    <outline text="Raccoon’s Trash Can" title="Raccoon’s Trash Can" type="rss" xmlUrl="https://raccoon.bearblog.dev/feed/" htmlUrl="https://racc.blog"/>
+    <outline text="Raptitude" title="Raptitude" type="rss" xmlUrl="https://raptitude.com/feed/" htmlUrl="https://raptitude.com"/>
+    <outline text="regina in the wild" title="regina in the wild" type="rss" xmlUrl="https://reginainthewild.substack.com/feed" htmlUrl="https://reginainthewild.substack.com"/>
+    <outline text="reject complexity" title="reject complexity" type="rss" xmlUrl="https://rejectcomplexity.com/rss.xml" htmlUrl="https://rejectcomplexity.com"/>
+    <outline text="tala" title="tala" type="rss" xmlUrl="https://tala.bearblog.dev/feed/" htmlUrl="https://tala.bearblog.dev"/>
+    <outline text="The Abbey of Misrule" title="The Abbey of Misrule" type="rss" xmlUrl="https://paulkingsnorth.substack.com/feed" htmlUrl="https://paulkingsnorth.substack.com"/>
+    <outline text="Thu Le" title="Thu Le" type="rss" xmlUrl="https://thu-le.com/feed.xml" htmlUrl="https://thu-le.com"/>
+    <outline text="zoia.org" title="zoia.org" type="rss" xmlUrl="https://zoia.org/posts/index.xml" htmlUrl="https://zoia.org"/>
   </body>
 </opml>

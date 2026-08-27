@@ -1,7 +1,7 @@
 ---
 title: Focustivity
 html: https://focustivity.blog
-rss: https://focustivity.blog/feed.xml
+rss: https://focustivity.blog/rss/
 share: true
 favorite: true
 ---

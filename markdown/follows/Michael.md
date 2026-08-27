@@ -1,7 +1,9 @@
 ---
 title: Michael
-html: https://www.michaelponders.com/
-rss: https://www.michaelponders.com/feeds/posts/default
+html: https://michaelponders.com
+rss: https://michaelponders.com/feeds/posts/default
 share: false
+favorite: false
+delete: true
 ---
 My personal and sometimes non-sense thoughts.

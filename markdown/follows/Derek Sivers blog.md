@@ -1,7 +1,7 @@
 ---
 title: Derek Sivers blog
 html: https://sive.rs
-rss: https://sive.rs/en.atom
+rss: https://sive.rs/feed.xml
 share: true
 favorite: true
 ---

@@ -1,7 +1,7 @@
 ---
 title: Random Notes
 html: https://scottnesbitt.online
-rss: https://scottnesbitt.online/feed.xml
+rss: https://scottnesbitt.net/blog/feed.xml
 share: false
 favorite: true
 ---
