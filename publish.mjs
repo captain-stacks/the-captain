@@ -291,19 +291,9 @@ async function collectBlogEntries(verbose) {
       // Fall back to HTML file mtime if markdown doesn't exist
     }
     
-    // The year/month folder a post lives in is the source of truth for
-    // ordering. The feed's preserved date only refines that (e.g. distinguishing
-    // two posts in the same month) when it actually falls within that month —
-    // otherwise a stale or batch-written feed date (several old posts sharing
-    // one feed-generation timestamp) would wrongly override real month order.
     const href = relPath.replace(/\.html$/, '')
     const url = `${SITE_URL}/${href}`
-    const derivedDate = deriveDate(relPath, new Date(mtime))
-    const feedDate = feedDates.get(url)
-    const sameMonth = feedDate
-      && feedDate.getUTCFullYear() === derivedDate.getUTCFullYear()
-      && feedDate.getUTCMonth() === derivedDate.getUTCMonth()
-    const date = sameMonth ? feedDate : derivedDate
+    const date = resolvePostDate({ relPath, mtime, feedDate: feedDates.get(url) })
     
     entries.push({
       title,
@@ -394,10 +384,11 @@ async function writeAtomFeed(entries, verbose) {
 
   const items = latest.map(entry => {
     const url = `${SITE_URL}/${entry.href}`
-    // Fall back to the entry's own (month-derived) date rather than "now" —
-    // otherwise every post swept into the feed for the first time would look
-    // like it was just published today.
-    const pubDate = existingDates.get(url) || entry.date
+    const pubDate = resolvePostDate({
+      relPath: entry.relPath,
+      mtime: entry.mtime,
+      feedDate: existingDates.get(url),
+    })
     return { entry, url, pubDate }
   })
 
@@ -656,6 +647,37 @@ function deriveDate(relPath, fallback) {
     return new Date(Date.UTC(Number(year), monthIndex, 1))
   }
   return new Date(fallback)
+}
+
+function dateInSameUtcMonth(date, derivedDate) {
+  return Boolean(
+    date
+    && derivedDate
+    && date.getUTCFullYear() === derivedDate.getUTCFullYear()
+    && date.getUTCMonth() === derivedDate.getUTCMonth()
+  )
+}
+
+function isMonthSentinel(date, derivedDate) {
+  return Boolean(date && derivedDate && date.getTime() === derivedDate.getTime())
+}
+
+// Year/month folders are the source of truth for which month a post belongs
+// to. A real Atom <published> timestamp refines the day within that month.
+// The 1st-of-month midnight UTC value is only a placeholder, so new posts
+// (and posts that were stamped with that placeholder) use markdown mtime
+// when it falls in the same month.
+function resolvePostDate({ relPath, mtime, feedDate }) {
+  const derivedDate = deriveDate(relPath, new Date(mtime))
+  const fileDate = new Date(mtime)
+
+  if (dateInSameUtcMonth(feedDate, derivedDate) && !isMonthSentinel(feedDate, derivedDate)) {
+    return feedDate
+  }
+  if (dateInSameUtcMonth(fileDate, derivedDate)) {
+    return fileDate
+  }
+  return derivedDate
 }
 
 function formatArchiveDate(date) {
