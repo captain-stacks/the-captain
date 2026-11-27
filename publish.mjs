@@ -410,13 +410,18 @@ async function writeAtomFeed(entries, verbose) {
       }
     })
 
+    const summaryText = htmlToPlainText(entry.excerptHtml)
+    const summaryXml = summaryText
+      ? `\n    <summary type="text">${escapeHtml(summaryText)}</summary>`
+      : ''
+
     return `  <entry>
     <id>${escapeHtml(url)}</id>
     <title>${escapeHtml(entry.title)}</title>
     <updated>${pubDate.toISOString()}</updated>
     <author>
       <name>Captain</name>
-    </author>
+    </author>${summaryXml}
     <content type="html">${escapeHtml(absoluteContentHtml)}</content>
     <link href="${escapeHtml(url)}" rel="alternate"/>
     <published>${pubDate.toISOString()}</published>
@@ -1250,6 +1255,29 @@ function wrapBookshelfPage(content) {
 
 function escapeHtml(s) {
   return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+function decodeCodePoint(code, fallback) {
+  if (!Number.isInteger(code) || code < 0 || code > 0x10FFFF) return fallback
+  try {
+    return String.fromCodePoint(code)
+  } catch {
+    return fallback
+  }
+}
+
+function htmlToPlainText(html) {
+  const withoutTags = (html || '').replace(/<[^>]+>/g, ' ')
+  const decoded = withoutTags
+    .replace(/&#x([0-9a-f]+);/gi, (match, hex) => decodeCodePoint(Number.parseInt(hex, 16), match))
+    .replace(/&#(\d+);/g, (match, dec) => decodeCodePoint(Number.parseInt(dec, 10), match))
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+  return decoded.replace(/\s+/g, ' ').trim()
 }
 
 function parseCliTasks(argv) {
