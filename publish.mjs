@@ -15,13 +15,14 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public')
 const BLOG_PUBLIC_DIR = path.join(PUBLIC_DIR, 'blog')
 const SITE_URL = (process.env.SITE_URL || 'https://thecaptain.dev').replace(/\/+$/, '')
 
-const DEFAULT_TASKS = ['pages', 'blog', 'index', 'feed', 'bookshelf', 'blogroll']
+const DEFAULT_TASKS = ['pages', 'blog', 'index', 'feed', 'bookshelf', 'blogroll', 'photos']
 const VALID_TASKS = new Set(DEFAULT_TASKS)
 
 const NAV_ITEMS = [
   { slug: 'index', label: 'Home' },
   { slug: 'now', label: 'Now' },
   { slug: 'about', label: 'About' },
+  { slug: 'photos', label: 'Photos' },
   { slug: 'bookshelf', label: 'Bookshelf' },
   { slug: 'blogroll', label: 'Blogroll' },
   // { slug: 'follows', label: 'Follows' }, // Temporarily removed
@@ -49,6 +50,7 @@ export async function publishSite(options = {}) {
     blogPostsRemoved: 0,
     bookshelf: 0,
     blogroll: 0,
+    photos: 0,
   }
 
   if (tasks.includes('pages')) {
@@ -81,6 +83,10 @@ export async function publishSite(options = {}) {
 
   if (tasks.includes('blogroll')) {
     summary.blogroll = await generateBlogroll(verbose)
+  }
+
+  if (tasks.includes('photos')) {
+    summary.photos = await generatePhotosPage(verbose)
   }
 
   if (verbose) {
@@ -1253,6 +1259,243 @@ function wrapBookshelfPage(content) {
 </html>`
 }
 
+async function generatePhotosPage(verbose) {
+  const photosDir = path.join(PUBLIC_DIR, 'photos')
+  if (!(await pathExists(photosDir))) {
+    console.warn('Photos directory missing, skipping photos page generation.')
+    return 0
+  }
+
+  const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'])
+  const files = []
+
+  async function collectImages(dir) {
+    const entries = await readdir(dir, { withFileTypes: true })
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        await collectImages(fullPath)
+      } else if (imageExtensions.has(path.extname(entry.name).toLowerCase())) {
+        files.push(fullPath)
+      }
+    }
+  }
+
+  await collectImages(photosDir)
+  files.sort((a, b) => b.localeCompare(a))
+
+  const grouped = new Map()
+  for (const filePath of files) {
+    const relativePath = path.relative(PUBLIC_DIR, filePath)
+    const parts = toPosix(relativePath).split('/')
+    const year = parts.length > 2 ? parts[1] : 'Other'
+    if (!grouped.has(year)) grouped.set(year, [])
+
+    const href = parts.map((part, index) => index === 0 ? part : encodeURIComponent(part)).join('/')
+    const filename = path.basename(filePath, path.extname(filePath))
+    grouped.get(year).push({ href, filename })
+  }
+
+  const sections = Array.from(grouped.entries())
+    .sort(([a], [b]) => b.localeCompare(a, undefined, { numeric: true }))
+    .map(([year, photos]) => `
+      <section class="photo-year" aria-labelledby="year-${escapeHtml(year)}">
+        <h2 id="year-${escapeHtml(year)}">${escapeHtml(year)}</h2>
+        <div class="photo-grid">
+          ${photos.map(photo => `
+          <a class="photo" href="${escapeHtml(photo.href)}" target="_blank" rel="noopener">
+            <img src="${escapeHtml(photo.href)}" alt="${escapeHtml(photo.filename)}" loading="lazy">
+          </a>`).join('')}
+        </div>
+      </section>`)
+    .join('\n')
+
+  const html = wrapPhotosPage(sections)
+  await writeFile(path.join(PUBLIC_DIR, 'photos.html'), html, 'utf8')
+  if (verbose) {
+    console.log(`• Page photos → ${relativeToRoot(path.join(PUBLIC_DIR, 'photos.html'))} (${files.length} images)`)
+  }
+  return files.length
+}
+
+function wrapPhotosPage(content) {
+  const menu = buildMenu('photos', { absolute: false })
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Captain's website</title>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    .photo-year {
+      margin: 2.5rem 0;
+    }
+    .photo-year h2 {
+      margin-bottom: 0.75rem;
+    }
+    .photo-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .photo {
+      display: block;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #e5e5e5;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .photo:hover img,
+    .photo:focus img {
+      opacity: 0.88;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.96);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-image {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+    }
+    .lightbox-button {
+      position: absolute;
+      z-index: 2;
+      border: 0;
+      width: 3.25rem;
+      height: 3.25rem;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      font-size: 1.75rem;
+      line-height: 1;
+      text-align: center;
+    }
+    .lightbox-prev {
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .lightbox-next {
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .lightbox-close {
+      right: 1.25rem;
+      top: 1.25rem;
+      font-size: 1.5rem;
+    }
+    @media (max-width: 700px) {
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Photos</h1>
+    ${menu}
+    <section>
+      ${content || '<p>No photos found.</p>'}
+    </section>
+  </main>
+  <footer>
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.\nPowered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.\nHosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.\nDNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
+  </footer>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="lightbox-button lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+    <button class="lightbox-button lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+    <img class="lightbox-image" src="" alt="">
+    <button class="lightbox-button lightbox-next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <script>
+    (() => {
+      const links = Array.from(document.querySelectorAll('.photo'));
+      const lightbox = document.querySelector('.lightbox');
+      const image = document.querySelector('.lightbox-image');
+      const closeButton = document.querySelector('.lightbox-close');
+      const prevButton = document.querySelector('.lightbox-prev');
+      const nextButton = document.querySelector('.lightbox-next');
+      let currentIndex = 0;
+      let previousFocus = null;
+
+      function show(index) {
+        currentIndex = (index + links.length) % links.length;
+        const link = links[currentIndex];
+        const source = link.querySelector('img');
+        image.src = link.href;
+        image.alt = source.alt;
+      }
+
+      function open(index) {
+        previousFocus = document.activeElement;
+        show(index);
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const fullscreenTarget = document.documentElement;
+        if (fullscreenTarget.requestFullscreen && !document.fullscreenElement) {
+          fullscreenTarget.requestFullscreen().catch(() => {});
+        }
+        closeButton.focus();
+      }
+
+      function close() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        image.src = '';
+        document.body.style.overflow = '';
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        if (previousFocus) previousFocus.focus();
+      }
+
+      links.forEach((link, index) => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          open(index);
+        });
+      });
+
+      closeButton.addEventListener('click', close);
+      prevButton.addEventListener('click', () => show(currentIndex - 1));
+      nextButton.addEventListener('click', () => show(currentIndex + 1));
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) close();
+      });
+      document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(currentIndex - 1);
+        if (event.key === 'ArrowRight') show(currentIndex + 1);
+      });
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && lightbox.classList.contains('open')) close();
+      });
+    })();
+  </script>
+</body>
+</html>`
+}
+
 function escapeHtml(s) {
   return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -1288,7 +1531,7 @@ function parseCliTasks(argv) {
   }
 
   const singularFlags = argv
-    .filter(arg => /^--(pages|blog|index|feed)$/.test(arg))
+    .filter(arg => /^--(pages|blog|index|feed|photos)$/.test(arg))
     .map(arg => arg.slice(2))
 
   if (singularFlags.length) {
