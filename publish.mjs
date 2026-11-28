@@ -1351,6 +1351,20 @@ function wrapPhotosPage(content) {
       width: 100%;
       height: auto;
     }
+    @media (min-width: 701px) {
+      .photo.is-portrait {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        background: transparent;
+      }
+      .photo img.is-portrait {
+        width: auto;
+        max-width: 100%;
+        max-height: 95vh;
+        margin: 0 auto;
+      }
+    }
     .photo:hover img,
     .photo:focus img {
       opacity: 0.88;
@@ -1374,6 +1388,13 @@ function wrapPhotosPage(content) {
       max-height: none;
       object-fit: contain;
     }
+    @media (max-width: 700px), (max-height: 500px) {
+      .lightbox-image.is-landscape {
+        width: 100vh;
+        height: 100vw;
+        transform: rotate(90deg);
+      }
+    }
     .lightbox-button {
       position: absolute;
       z-index: 2;
@@ -1388,6 +1409,11 @@ function wrapPhotosPage(content) {
       font-size: 1.75rem;
       line-height: 1;
       text-align: center;
+    }
+    .lightbox-prev:disabled,
+    .lightbox-next:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
     .lightbox-prev {
       left: 1.25rem;
@@ -1404,7 +1430,41 @@ function wrapPhotosPage(content) {
       top: 1.25rem;
       font-size: 1.5rem;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+      .lightbox-prev {
+        left: 1.25rem;
+        right: auto;
+        top: auto;
+        bottom: 1.25rem;
+        transform: none;
+      }
+      .lightbox-next {
+        left: auto;
+        right: 1.25rem;
+        top: auto;
+        bottom: 1.25rem;
+        transform: none;
+      }
+      .lightbox.is-landscape .lightbox-prev {
+        left: 50%;
+        right: auto;
+        top: 1.25rem;
+        bottom: auto;
+        transform: translateX(-50%) rotate(90deg);
+      }
+      .lightbox.is-landscape .lightbox-next {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: 1.25rem;
+        transform: translateX(-50%) rotate(90deg);
+      }
+      .lightbox.is-landscape .lightbox-close {
+        left: auto;
+        right: 1.25rem;
+        top: auto;
+        bottom: 1.25rem;
+      }
     }
   </style>
 </head>
@@ -1436,13 +1496,35 @@ function wrapPhotosPage(content) {
       let currentIndex = 0;
       let previousFocus = null;
 
+      links.forEach(link => {
+        const thumbnail = link.querySelector('img');
+        const markPortrait = () => {
+          const isPortrait = thumbnail.naturalHeight > thumbnail.naturalWidth;
+          thumbnail.classList.toggle('is-portrait', isPortrait);
+          link.classList.toggle('is-portrait', isPortrait);
+        };
+        thumbnail.addEventListener('load', markPortrait);
+        if (thumbnail.complete && thumbnail.naturalWidth > 0) markPortrait();
+      });
+
       function show(index) {
-        currentIndex = (index + links.length) % links.length;
+        if (index < 0 || index >= links.length) return;
+        currentIndex = index;
+        prevButton.disabled = currentIndex === 0;
+        nextButton.disabled = currentIndex === links.length - 1;
         const link = links[currentIndex];
         const source = link.querySelector('img');
+        image.classList.remove('is-landscape');
+        lightbox.classList.remove('is-landscape');
         image.src = link.href;
         image.alt = source.alt;
       }
+
+      image.addEventListener('load', () => {
+        const isLandscape = image.naturalWidth > image.naturalHeight;
+        image.classList.toggle('is-landscape', isLandscape);
+        lightbox.classList.toggle('is-landscape', isLandscape);
+      });
 
       function open(index) {
         previousFocus = document.activeElement;
@@ -1478,9 +1560,6 @@ function wrapPhotosPage(content) {
       closeButton.addEventListener('click', close);
       prevButton.addEventListener('click', () => show(currentIndex - 1));
       nextButton.addEventListener('click', () => show(currentIndex + 1));
-      lightbox.addEventListener('click', event => {
-        if (event.target === lightbox) close();
-      });
       document.addEventListener('keydown', event => {
         if (!lightbox.classList.contains('open')) return;
         if (event.key === 'Escape') close();
