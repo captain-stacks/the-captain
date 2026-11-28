@@ -1,6 +1,6 @@
 # Now
 ## What I’m doing now
-_(last updated November 19, 2026)_
+_(last updated November 27, 2026)_
 
 - Enjoying the cooler weather and trying to spend time exploring the nearby mountains.
 - Working a full time hotel maintenance job.
@@ -11,7 +11,7 @@ Below is a non-exhaustive list of the tools and technologies that I use regularl
 
 ### Hardware
 - **Laptop:** HP Victus laptop running MX Linux Xfce
-- **Smartphone:** Pixel 6 Pro running GrapheneOS
+- **Smartphone:** Google Pixel 6 Pro
 
 ### Software
 - **Notes:** Obsidian
