@@ -5,11 +5,8 @@
   </head>
   <body>
     <outline text="A Calm In the Chaos" title="A Calm In the Chaos" type="rss" xmlUrl="https://acalminthechaos.net/rss/" htmlUrl="https://acalminthechaos.net"/>
-    <outline text="A Working Library" title="A Working Library" type="rss" xmlUrl="https://aworkinglibrary.com/feed/index.xml" htmlUrl="https://aworkinglibrary.com"/>
     <outline text="Cabinet of Wonders" title="Cabinet of Wonders" type="rss" xmlUrl="https://arbesman.substack.com/feed" htmlUrl="https://arbesman.substack.com"/>
     <outline text="Captain’s blog" title="Captain’s blog" type="rss" xmlUrl="https://thecaptain.dev/feed" htmlUrl="https://thecaptain.dev/blog"/>
-    <outline text="Carl Barenbrug" title="Carl Barenbrug" type="rss" xmlUrl="https://carlbarenbrug.com/feed/rss" htmlUrl="https://carlbarenbrug.com"/>
-    <outline text="Cris" title="Cris" type="rss" xmlUrl="https://crisblog.bearblog.dev/feed/" htmlUrl="https://crisblog.bearblog.dev"/>
     <outline text="Derek Sivers blog" title="Derek Sivers blog" type="rss" xmlUrl="https://sive.rs/feed.xml" htmlUrl="https://sive.rs"/>
     <outline text="Focustivity" title="Focustivity" type="rss" xmlUrl="https://focustivity.blog/rss/" htmlUrl="https://focustivity.blog"/>
     <outline text="Glory to God For All Things" title="Glory to God For All Things" type="rss" xmlUrl="https://glory2godforallthings.com/feed/" htmlUrl="https://glory2godforallthings.com"/>
@@ -18,14 +15,12 @@
     <outline text="Maaike Brinkhof’s blog (IT)" title="Maaike Brinkhof’s blog (IT)" type="rss" xmlUrl="https://maaikebrinkhof.nl/tag/it/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/it/"/>
     <outline text="Maaike Brinkhof’s blog (life)" title="Maaike Brinkhof’s blog (life)" type="rss" xmlUrl="https://maaikebrinkhof.nl/tag/life/rss/" htmlUrl="https://maaikebrinkhof.nl/tag/life/"/>
     <outline text="Manuel Moreale" title="Manuel Moreale" type="rss" xmlUrl="https://manuelmoreale.com/feed/rss" htmlUrl="https://manuelmoreale.com"/>
+    <outline text="Marc Jenkins" title="Marc Jenkins" type="rss" xmlUrl="https://marcjenkins.co.uk/feed/feed.xml" htmlUrl="https://marcjenkins.co.uk"/>
     <outline text="Neuron Etch" title="Neuron Etch" type="rss" xmlUrl="https://neuronetch.com/feed/" htmlUrl="https://neuronetch.com"/>
     <outline text="Raccoon’s Trash Can" title="Raccoon’s Trash Can" type="rss" xmlUrl="https://raccoon.bearblog.dev/feed/" htmlUrl="https://racc.blog"/>
     <outline text="Raptitude" title="Raptitude" type="rss" xmlUrl="https://raptitude.com/feed/" htmlUrl="https://raptitude.com"/>
     <outline text="regina in the wild" title="regina in the wild" type="rss" xmlUrl="https://reginainthewild.substack.com/feed" htmlUrl="https://reginainthewild.substack.com"/>
     <outline text="reject complexity" title="reject complexity" type="rss" xmlUrl="https://rejectcomplexity.com/rss.xml" htmlUrl="https://rejectcomplexity.com"/>
-    <outline text="tala" title="tala" type="rss" xmlUrl="https://tala.bearblog.dev/feed/" htmlUrl="https://tala.bearblog.dev"/>
-    <outline text="The Abbey of Misrule" title="The Abbey of Misrule" type="rss" xmlUrl="https://paulkingsnorth.substack.com/feed" htmlUrl="https://paulkingsnorth.substack.com"/>
-    <outline text="Thu Le" title="Thu Le" type="rss" xmlUrl="https://thu-le.com/feed.xml" htmlUrl="https://thu-le.com"/>
     <outline text="zoia.org" title="zoia.org" type="rss" xmlUrl="https://zoia.org/posts/index.xml" htmlUrl="https://zoia.org"/>
   </body>
 </opml>
