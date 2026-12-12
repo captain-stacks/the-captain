@@ -290,9 +290,11 @@ async function collectBlogEntries(verbose) {
     // Try to get mtime from source markdown file for more accurate ordering
     const mdPath = file.replace(/\.html$/, '.md').replace(PUBLIC_DIR, MARKDOWN_DIR)
     let mtime = metadata.mtime.getTime()
+    let hidden = false
     try {
       const mdStat = await stat(mdPath)
       mtime = mdStat.mtime.getTime()
+      hidden = isTruthy(parseFrontmatter(await readFile(mdPath, 'utf8')).data.hidden)
     } catch {
       // Fall back to HTML file mtime if markdown doesn't exist
     }
@@ -313,6 +315,7 @@ async function collectBlogEntries(verbose) {
       monthIndex,
       date,
       mtime,
+      hidden,
     })
   }
 
@@ -334,6 +337,10 @@ async function collectBlogEntries(verbose) {
 
 async function writeBlogIndex(entries, verbose) {
   const outputPath = path.join(PUBLIC_DIR, 'blog.html')
+
+  // Posts with `hidden: true` in their frontmatter are still published at
+  // their URL, just not listed here.
+  entries = entries.filter(entry => !entry.hidden)
 
   const rows = entries.map(entry => {
     const dateLabel = formatArchiveDate(entry.date)
@@ -361,6 +368,9 @@ async function writeBlogIndex(entries, verbose) {
 // is fine matching the visible link.
 async function writeAtomFeed(entries, verbose) {
   const outputPath = path.join(BLOG_PUBLIC_DIR, 'feed.xml')
+
+  // Hidden posts (`hidden: true` frontmatter) stay out of the feed too.
+  entries = entries.filter(entry => !entry.hidden)
 
   // Preserve exact published timestamps for entries already in the feed;
   // freshly published entries fall back to "now".
@@ -457,7 +467,7 @@ ${entriesXml}
 }
 
 async function convertMarkdownToBlog(srcPath, destPath, verbose) {
-  const md = await readFile(srcPath, 'utf8')
+  const md = parseFrontmatter(await readFile(srcPath, 'utf8')).body
   const title = extractMarkdownTitle(md)
   const body = stripFirstHeading(md)
   const menu = buildMenu('blog', { absolute: true })
@@ -608,6 +618,23 @@ function wrapBlogIndex(content) {
   </footer>
 </body>
 </html>`
+}
+
+// Splits optional YAML-style frontmatter (simple `key: value` lines between
+// `---` fences at the very top of the file) from the markdown body.
+function parseFrontmatter(mdContent) {
+  const match = mdContent.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
+  if (!match) return { data: {}, body: mdContent }
+  const data = {}
+  for (const line of match[1].split(/\r?\n/)) {
+    const kv = line.match(/^(\w+):\s*(.*)$/)
+    if (kv) data[kv[1]] = kv[2].trim()
+  }
+  return { data, body: mdContent.slice(match[0].length) }
+}
+
+function isTruthy(value) {
+  return /^(true|yes|1)$/i.test(String(value ?? '').trim())
 }
 
 function extractMarkdownTitle(mdContent) {
