@@ -545,7 +545,7 @@ function wrapStaticPage(title, menu, content) {
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Source on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
@@ -572,7 +572,7 @@ function wrapBlogPost(title, menu, content) {
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Source on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
@@ -612,7 +612,7 @@ function wrapBlogIndex(content) {
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Source on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
@@ -1198,7 +1198,7 @@ ${rows}
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Source on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
@@ -1278,7 +1278,7 @@ function wrapBookshelfPage(content) {
   </main>
   <footer>
     <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.
-    Powered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.
+    Source on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.
     Hosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.
     DNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
@@ -1504,7 +1504,7 @@ function wrapPhotosPage(content) {
     </section>
   </main>
   <footer>
-    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.\nPowered by <a href="https://daringfireball.net/projects/markdown/" target="_blank" rel="noopener noreferrer">Markdown</a>.\nHosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.\nDNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
+    <a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">No rights reserved</a>.\nSource on <a href="https://github.com/captain-stacks/the-captain/" target="_blank" rel="noopener noreferrer">GitHub</a>.\nHosted by <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>.\nDNS by <a href="https://freedns.afraid.org" target="_blank" rel="noopener noreferrer">FreeDNS</a>.
   </footer>
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
     <button class="lightbox-button lightbox-close" type="button" aria-label="Close photo viewer">×</button>
