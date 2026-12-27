@@ -2,13 +2,31 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://thecaptain.dev/blog</id>
   <title>Captain’s blog</title>
-  <updated>2026-11-27T09:18:47.634Z</updated>
+  <updated>2026-12-25T20:00:00.000Z</updated>
   <author>
     <name>Captain</name>
   </author>
   <link href="https://thecaptain.dev/blog" rel="alternate"/>
   <link href="https://thecaptain.dev/blog/feed.xml" rel="self"/>
   <subtitle>Captain’s personal blog</subtitle>
+  <entry>
+    <id>https://thecaptain.dev/blog/2026/december/debut</id>
+    <title>Musical debut</title>
+    <updated>2026-12-25T20:00:00.000Z</updated>
+    <author>
+      <name>Captain</name>
+    </author>
+    <summary type="text">Merry Christmas! Today marks the debut of my first song, Christ is born into a world of madness. I made it with Suno, and it comes in two versions: the original and a slowed + reverb take.</summary>
+    <content type="html">&lt;p&gt;Merry Christmas! Today marks the debut of my first song, &lt;em&gt;Christ is born into a world of madness&lt;/em&gt;. I made it with &lt;a href="https://suno.com"&gt;Suno&lt;/a&gt;, and it comes in two versions: the original and a slowed + reverb take.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Original&lt;/strong&gt;
+&lt;audio controls preload="metadata" src="https://thecaptain.dev/blog/2026/december/Christ%20is%20born%20into%20a%20world%20of%20madness.mp3" style="width: 100%;"&gt;&lt;/audio&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Slowed + reverb&lt;/strong&gt;
+&lt;audio controls preload="metadata" src="https://thecaptain.dev/blog/2026/december/Christ%20is%20born%20into%20a%20world%20of%20madness%20(slow).mp3" style="width: 100%;"&gt;&lt;/audio&gt;&lt;/p&gt;
+&lt;h2&gt;Paradise Metal&lt;/h2&gt;
+&lt;p&gt;If this kind of music appeals to you, also check out &lt;a href="https://heatcrimes.bandcamp.com/album/paradise-metal"&gt;&lt;em&gt;Paradise Metal&lt;/em&gt;&lt;/a&gt;, which came out this year. It’s the debut album of Father Dionysios Tabakis, a Greek Orthodox priest from Nafplio who has been posting his musical experiments on YouTube since 2012. Despite the name, it has little to do with conventional metal: he combines slow, heavy drones with traditional instruments like the ney, oud and lyra. The idea is a kind of ancient trance music for depression, alienation and isolation.&lt;/p&gt;</content>
+    <link href="https://thecaptain.dev/blog/2026/december/debut" rel="alternate"/>
+    <published>2026-12-25T20:00:00.000Z</published>
+  </entry>
   <entry>
     <id>https://thecaptain.dev/blog/2026/november/coffee</id>
     <title>Against the coffee machine</title>
@@ -165,7 +183,7 @@
     <author>
       <name>Captain</name>
     </author>
-    <summary type="text">This challenge was started by Forking Mad+ .</summary>
+    <summary type="text">This challenge was started by Forking Mad+.</summary>
     <content type="html">&lt;p&gt;&lt;a href="https://forkingmad.blog/ten-pointless-facts-about-me/"&gt;This challenge&lt;/a&gt; was started by &lt;a href="https://forkingmad.blog"&gt;Forking Mad+&lt;/a&gt;.&lt;/p&gt;
 &lt;h3&gt;Do you floss your teeth?&lt;/h3&gt;
 &lt;p&gt;Yes, for me it is the foundation of dental care, as I rarely brush my teeth. I carry floss picks everywhere I go, and reuse them until they break. Before I took the floss pick pill, I never flossed consistently because it was annoying. Now I would feel naked leaving my house without a floss pick.&lt;/p&gt;

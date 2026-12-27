@@ -1616,7 +1616,11 @@ function decodeCodePoint(code, fallback) {
 }
 
 function htmlToPlainText(html) {
-  const withoutTags = (html || '').replace(/<[^>]+>/g, ' ')
+  // Only tags that visually separate text become spaces; inline tags such as
+  // <em> and <a> are dropped so "<em>word</em>." doesn't become "word .".
+  const withoutTags = (html || '')
+    .replace(/<\/?(?:p|div|br|hr|li|ul|ol|h[1-6]|blockquote|pre|table|tr|td|th|img|audio|video|figure|figcaption|section)\b[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
   const decoded = withoutTags
     .replace(/&#x([0-9a-f]+);/gi, (match, hex) => decodeCodePoint(Number.parseInt(hex, 16), match))
     .replace(/&#(\d+);/g, (match, dec) => decodeCodePoint(Number.parseInt(dec, 10), match))
